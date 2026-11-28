@@ -1,4 +1,4 @@
-\chapter{Worst-Case Safety and the Last-Wolf Rule}
+\chapter[Worst-Case Safety and the Last-Wolf Rule]{Worst-Case Safety and the Last-Wolf Rule}
 \label{ch:lastwolf}
 
 \section{Eating only when nobody can bite back}
@@ -97,9 +97,11 @@ states reachable when everybody follows $\rho$ & $\Reach_{\rho}$\\
 \begin{lemma}[Information sets under $\Oex$]\label{lem:exist_info_sets}
 \plain{Under the existence sensor, value 0 means the wolf is alone and value 1 means company; with two or more wolves both values occur.}
 \uses{def:info_set,def:observation_classes,lem:views_count,lem:initial_valid,def:iverson}
-\[
-\mathcal O=\Oex\ \rightarrow\ \forall w\in W\;\Bigl(\mathcal K_w(0)=\{s\in\St\mid W(s)=\{w\}\}\ \wedge\ \mathcal K_w(1)=\{s\in\St\mid w\in W(s)\wedge\card{W(s)}\geq2\}\ \wedge\ \bigl(\card{W}\geq2\rightarrow\mathcal K_w(0)\neq\emptyset\wedge\mathcal K_w(1)\neq\emptyset\bigr)\Bigr)
-\]
+\begin{align*}
+\mathcal O=\Oex\ \rightarrow\ \forall w\in W\;\Bigl[\;&\mathcal K_w(0)=\{s\in\St\mid W(s)=\{w\}\}\\
+\wedge\;&\mathcal K_w(1)=\{s\in\St\mid w\in W(s)\wedge\card{W(s)}\geq2\}\\
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\mathcal K_w(0)\neq\emptyset\wedge\mathcal K_w(1)\neq\emptyset\bigr)\;\Bigr]
+\end{align*}
 \end{lemma}
 \begin{fitchproof}
 \fline{1}{\mathcal O=\Oex\wedge w\in W}{Prem}
@@ -144,15 +146,15 @@ states reachable when everybody follows $\rho$ & $\Reach_{\rho}$\\
 \fline{15}{\fa\,s_0\in\Reach_{\rho_{\mathrm{last}}}}{D\ref{def:run_semantics}}
 \fline{16}{\fa\,\forall w\in W(s_0)\;\bigl(\mathrm{view}_w(s_0)=1\wedge\rho_{\mathrm{last}}(1)=\WAIT\bigr)}{L\ref{lem:initial_valid},\ref{lem:exist_info_sets}; 14}
 \fline{17}{\fa\,\neg\exists s'\;\mathrm{Step}_{\rho_{\mathrm{last}}}(s_0,s')}{D\ref{def:run_semantics}; 16}
-\fline{18}{\fa\,\{s_0\}\ \text{closed under}\ \mathrm{Step}_{\rho_{\mathrm{last}}}}{17}
+\fline{18}{\fa\,\forall s\in\{s_0\}\;\forall s'\,(\mathrm{Step}_{\rho_{\mathrm{last}}}(s,s')\rightarrow s'\in\{s_0\})}{17}
 \fline{19}{\fa\,\Reach_{\rho_{\mathrm{last}}}\subseteq\{s_0\}}{D\ref{def:run_semantics}; 18}
 \fline{20}{\fa\,\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\sigma(s_0)=\sigma_0}{15,19; L\ref{lem:initial_valid}}
 \fline{21}{\card{W}\geq2\rightarrow\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\forall s\in\Reach_{\rho_{\mathrm{last}}}\,(\sigma(s)=\sigma_0)}{CP 14--20}
-\fline{22}{\text{(9)}\wedge\text{(13)}\wedge\text{(21)}}{$\wedge$I}
+\fline{22}{(9)\wedge(13)\wedge(21)}{$\wedge$I}
 \end{fitchproof}
 \end{formalbox}
 
-\chapter{The Four Traps of Paralysis}
+\chapter[The Four Traps of Paralysis]{The Four Traps of Paralysis: Coffman Deadlock, Starvation and Collision}
 \label{ch:deadlock}
 
 \section{Everybody waits for everybody}
@@ -208,7 +210,8 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \uses{def:wait_for_graph,def:apply,def:run_semantics}
 \begin{align*}
 \mathrm{C}_1(s)&:\Longleftrightarrow\forall w\in W(s)\;\exists!\,u\in W(s)\;(u=\mathrm{holder}(r_w))\qquad\mathrm{holder}(r_w):=w\\
-\mathrm{C}_2(\rho,s)&:\Longleftrightarrow\forall w\in W(s)\;\bigl(\rho(\mathrm{view}_w(s))=\WAIT\rightarrow s(w)=\WOLF\wedge\exists u\in W(s)\,((w,u)\in E_s)\bigr)\\
+\mathrm{C}_2(\rho,s)&:\Longleftrightarrow\forall w\in W(s)\;\bigl(\rho(\mathrm{view}_w(s))=\WAIT\\
+&\qquad\rightarrow s(w)=\WOLF\wedge\exists u\in W(s)\,((w,u)\in E_s)\bigr)\\
 \mathrm{C}_3(s)&:\Longleftrightarrow\forall w,u\in W(s)\;\bigl(w\neq u\rightarrow u\in W(\apply(s,\eatact{w}))\bigr)\\
 \mathrm{C}_4(\rho,s)&:\Longleftrightarrow\exists w\in W(s)\;\bigl((w,w)\in E_s^{+}\bigr)\\
 \mathrm{Dead}(\rho,s)&:\Longleftrightarrow W(s)\neq\emptyset\wedge\neg\exists s'\;\mathrm{Step}_{\rho}(s,s')
@@ -240,9 +243,10 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \begin{lemma}[Complete wait-for graph]\label{lem:wait_for_complete}
 \plain{If two or more wolves all wait, each waits for every other, so there is a cycle.}
 \uses{def:wait_for_graph,def:coffman_conditions}
-\[
-\card{W(s)}\geq2\wedge\forall w\in W(s)\,(\rho(\mathrm{view}_w(s))=\WAIT)\ \rightarrow\ E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}\wedge\mathrm{C}_4(\rho,s)
-\]
+\begin{align*}
+\card{W(s)}\geq2\wedge\forall w\in W(s)\,(\rho(\mathrm{view}_w(s))=\WAIT)\ \rightarrow\ &E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}\\
+&\wedge\ \mathrm{C}_4(\rho,s)
+\end{align*}
 \end{lemma}
 \begin{fitchproof}
 \fline{1}{\card{W(s)}\geq2\wedge\forall w\in W(s)\,(\rho(\mathrm{view}_w(s))=\WAIT)}{Prem}
@@ -259,10 +263,11 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \begin{formalbox}{Deadlock with grass}
 \begin{theorem}[Coffman deadlock with grass]\label{thm:coffman_deadlock_with_grass}
 \plain{With grass, two or more wolves following the last-wolf rule satisfy all four Coffman conditions in every reachable state, nothing ever happens, and the sheep is never eaten.}
-\uses{thm:last_wolf_optimality,lem:c1_c3_always,lem:wait_for_complete,def:coffman_conditions,lem:initial_valid}
-\[
-\mathcal O=\Oex\wedge\card{W}\geq2\ \rightarrow\ \forall s\in\Reach_{\rho_{\mathrm{last}}}\;\Bigl(\mathrm{C}_1(s)\wedge\mathrm{C}_2(\rho_{\mathrm{last}},s)\wedge\mathrm{C}_3(s)\wedge\mathrm{C}_4(\rho_{\mathrm{last}},s)\wedge\mathrm{Dead}(\rho_{\mathrm{last}},s)\wedge\sigma(s)=\sigma_0\Bigr)
-\]
+\uses{thm:last_wolf_optimality,lem:exist_info_sets,lem:c1_c3_always,lem:wait_for_complete,def:coffman_conditions,lem:initial_valid}
+\begin{align*}
+\mathcal O=\Oex\wedge\card{W}\geq2\ \rightarrow\ \forall s\in\Reach_{\rho_{\mathrm{last}}}\;\Bigl(&\mathrm{C}_1(s)\wedge\mathrm{C}_2(\rho_{\mathrm{last}},s)\wedge\mathrm{C}_3(s)\wedge\mathrm{C}_4(\rho_{\mathrm{last}},s)\\
+&\wedge\ \mathrm{Dead}(\rho_{\mathrm{last}},s)\wedge\sigma(s)=\sigma_0\Bigr)
+\end{align*}
 \end{theorem}
 \begin{fitchproof}
 \fline{1}{\mathcal O=\Oex\wedge\card{W}\geq2}{Prem}
@@ -287,7 +292,8 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \begin{align*}
 \Sigma_{X}&:=\Sigma\cup\{\STARVED\}\\
 \St_{X}&:=\{\,s\in\Sigma_{X}^{E}\mid s(\sigma_0)\neq\WOLF\wedge\exists!\,e\in E\,(s(e)=\SHEEP)\,\}\\
-\mathrm{Starv}(s,s')&:\Longleftrightarrow s\in\St_{X}\wedge W(s)\neq\emptyset\wedge\Eat(s)=\emptyset\wedge\forall w\in W(s)\,(s'(w)=\STARVED)\wedge\forall e\in E\setminus W(s)\,(s'(e)=s(e))\\
+\mathrm{Starv}(s,s')&:\Longleftrightarrow s\in\St_{X}\wedge W(s)\neq\emptyset\wedge\Eat(s)=\emptyset\\
+&\qquad\wedge\ \forall w\in W(s)\,(s'(w)=\STARVED)\wedge\forall e\in E\setminus W(s)\,(s'(e)=s(e))\\
 \mathrm{Legal}(s)&:\Longleftrightarrow\card{\Eat(s)}\leq1
 \end{align*}
 \end{definition}
@@ -313,6 +319,6 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \fline{8}{\fa\,\Eat(s_0)\neq\emptyset}{Hyp}
 \fline{9}{\fa\,\card{\Eat(s_0)}\geq2}{2,8}
 \fline{10}{\fa\,\neg\,\mathrm{Legal}(s_0)}{D\ref{def:grassless_model}; 9}
-\fline{11}{\text{both claims}}{CP 3--7, 8--10; $\wedge$I}
+\fline{11}{(7)\wedge(10)}{CP 3--7, 8--10; $\wedge$I}
 \end{fitchproof}
 \end{formalbox}

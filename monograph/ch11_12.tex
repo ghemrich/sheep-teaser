@@ -1,0 +1,389 @@
+\chapter{Game Trees and Admissibility of Backward Induction}
+\label{ch:gametrees}
+
+\section{When is backward induction allowed to run?}
+
+\beat{Beat 1 --- Intuition}{beat:game1}
+Backward induction is a recipe, and like any recipe it needs ingredients. Imagine a board game
+solved from the last move backwards: ``if we reach this position, the player to move would choose
+\ldots''. That sentence only makes sense if (i) the position names \emph{who} is to move, and (ii)
+that player \emph{knows which position it is}. The first requirement is called
+\textbf{single mover}, the second \textbf{perfect information}. This chapter checks, with a
+proof, exactly when the island satisfies both.
+
+\beat{Beat 2 --- Toy island ($n=3$)}{beat:game2}
+With tickets Alpha $\prec$ Beta $\prec$ Gamma, the game is a path: Alpha moves with three wolves
+alive, then Beta with two, then Gamma with one. Alpha is the mover at the first position, and the
+three positions are different states. Does Alpha know it is at the first position? With the
+head-count view, yes: it sees $3$. With the existence sensor it sees ``yes'', and Beta, one step later, also
+sees ``yes''. Alpha cannot tell positions apart, so the information set contains two positions
+and perfect information fails. For $n=2$ the existence sensor is enough, since the values $1$ and
+$0$ differ; for $n\geq3$ only the count works.
+
+\beat{Beat 3 --- Dictionary}{beat:game3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+a finite game: positions, movers, what movers can tell apart & $\Gamma=(D,\mu,\mathcal I)$\\
+every position has a mover & $\mathrm{SingleMover}(\Gamma)$\\
+every mover knows the position & $\mathrm{PerfInfo}(\Gamma)$\\
+backward induction can run & $\mathrm{Def}(\mathcal{BI}(\Gamma))$\\
+reshufflings that keep the queue intact & $\mathrm{Aut}(\Mm^{*})$\\
+a turn rule that picks a wolf who is alive & $\mathrm{Sel}(\tau)$\\
+the positions actually played & $\mathrm{Path}_{\tau}$\\
+the vision tells all head-counts apart & $\mathcal O\succeq\Ocnt$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:game4}
+\begin{formalbox}{Game tree}
+\begin{definition}[Game tree]\label{def:game_tree}
+\syms{\Gamma|\mathrm{SingleMover}|\mathrm{PerfInfo}|\mathrm{Def}(\mathcal{BI})}
+\plain{A finite set of positions with a partial mover function and a partition into information sets; backward induction is defined when every position has a mover and every information set is a single position.}
+\uses{def:entity_set}
+\begin{align*}
+\Gamma&=(D,\mu,\mathcal I)\qquad D\ \mathrm{finite},\ \ \mu:D\rightharpoonup W,\ \ \mathcal I\ \mathrm{partition\ of}\ D\\
+\mathrm{SingleMover}(\Gamma)&:\Longleftrightarrow\forall h\in D\;\bigl(\mu(h)\in W\bigr)\\
+\mathrm{PerfInfo}(\Gamma)&:\Longleftrightarrow\forall I\in\mathcal I\;\bigl(\card{I}=1\bigr)\\
+\mathrm{Def}(\mathcal{BI}(\Gamma))&:\Longleftrightarrow\mathrm{SingleMover}(\Gamma)\wedge\mathrm{PerfInfo}(\Gamma)
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Selectors}
+\begin{definition}[Selector and played path]\label{def:selector_path}
+\syms{\mathrm{Sel}(\tau)|s^{\tau}_{j}|\mathrm{Path}_{\tau}}
+\plain{A selector names a living wolf in every state with wolves; the played path starts at the initial state and repeatedly lets the selected wolf eat.}
+\uses{def:equivariant_scheduler,def:apply,def:initial_state}
+\begin{align*}
+\mathrm{Sel}(\tau)&:\Longleftrightarrow\tau\in W^{\St^{+}}\wedge\forall s\in\St^{+}\;\bigl(\tau(s)\in W(s)\bigr)\\
+s^{\tau}_{0}&:=s_0\qquad s^{\tau}_{j+1}:=\apply\bigl(s^{\tau}_{j},\eatact{\tau(s^{\tau}_{j})}\bigr)\\
+\mathrm{Path}_{\tau}&:=\{\,s^{\tau}_{j}\mid 0\leq j\leq\card{W}\,\}
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Symmetries of the extended model}
+\begin{definition}[Automorphisms of $\Mm^{*}$]\label{def:aut_model}
+\syms{\mathrm{Aut}(\Mm^{*})|\mathrm{Equiv}_{G}(\tau)}
+\plain{All reshufflings if there is no queue, and only those that keep the queue if there is one.}
+\uses{def:extended_model,def:sym_action,def:equivariant_scheduler}
+\begin{align*}
+\mathrm{Aut}(\Mm^{*})&:=\begin{cases}\Sym(W) & \mathrm{ord}=\bot\\ \{\,\pi\in\Sym(W)\mid\forall u,v\in W\,(u\ordW v\leftrightarrow\pi(u)\ordW\pi(v))\,\} & \mathrm{ord}=\ordW\end{cases}\\
+\mathrm{Equiv}_{G}(\tau)&:\Longleftrightarrow\forall\pi\in G\;\forall s\in\St^{+}\;\bigl(\tau(\pi\cdot s)=\pi(\tau(s))\bigr)
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The game played on the island}
+\begin{definition}[Game of the extended model]\label{def:model_game}
+\syms{\Gamma(\Mm^{*},\tau)}
+\plain{Positions are the played states with wolves; the mover is the selected wolf; two positions are in one information set when that wolf sees the same value.}
+\uses{def:selector_path,def:game_tree,def:observation_classes}
+\[
+\Gamma(\Mm^{*},\tau):=\bigl(D_{\tau},\ \tau|_{D_{\tau}},\ \{\,I_{v}\mid v\in V,\ I_{v}\neq\emptyset\,\}\bigr)\qquad
+D_{\tau}:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\mathrm{view}_{\tau(s)}(s)=v\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Admissibility}
+\begin{definition}[Backward induction admissible]\label{def:bi_admissible}
+\syms{\mathrm{Def}(\mathcal{BI}(\Mm^{*}))}
+\plain{Backward induction is defined for the model if some turn rule is invariant under all symmetries of the model and gives a game with single movers and perfect information.}
+\uses{def:aut_model,def:model_game,def:selector_path,def:game_tree}
+\[
+\mathrm{Def}(\mathcal{BI}(\Mm^{*})):\Longleftrightarrow\exists\tau\;\bigl(\mathrm{Sel}(\tau)\wedge\mathrm{Equiv}_{\mathrm{Aut}(\Mm^{*})}(\tau)\wedge\mathrm{Def}(\mathcal{BI}(\Gamma(\Mm^{*},\tau)))\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Count-resolving vision}
+\begin{definition}[At least as informative as the count]\label{def:count_resolving}
+\syms{\mathcal O\succeq\Ocnt}
+\plain{The vision gives different values for different head-counts.}
+\uses{def:observation_classes}
+\[
+\mathcal O\succeq\Ocnt\;:\Longleftrightarrow\;\forall k,k'\in\{1,\dots,\card{W}\}\;\bigl(g_{\mathcal O}(k)=g_{\mathcal O}(k')\rightarrow k=k'\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Symmetries of the model}
+\begin{lemma}[Automorphism group]\label{lem:aut_trivial}
+\plain{Without a queue every reshuffling is a symmetry; with a queue only the identity is.}
+\uses{def:aut_model,def:sto,ax:o1,ax:o2,def:sym_action}
+\[
+\bigl(\mathrm{ord}=\bot\rightarrow\mathrm{Aut}(\Mm^{*})=\Sym(W)\bigr)\wedge\bigl(\mathrm{STO}(W,\ordW)\rightarrow\mathrm{Aut}(\Mm^{*})=\{\mathrm{id}_W\}\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\mathrm{ord}=\bot\rightarrow\mathrm{Aut}(\Mm^{*})=\Sym(W)}{D\ref{def:aut_model}}
+\fline{2}{\fa\,\mathrm{STO}(W,\ordW)\wedge\pi\in\mathrm{Aut}(\Mm^{*})\wedge\pi\neq\mathrm{id}_W}{Hyp}
+\fline{3}{\fa\,\exists u\in W\,(\pi(u)\neq u)}{2}
+\fline{4}{\fa\,\exists m\geq1\,(\pi^{m}=\mathrm{id}_W)}{D\ref{def:sym_action}; $\Sym(W)$ finite}
+\fline{5}{\fa\,u\ordW\pi(u)\vee\pi(u)\ordW u}{Ax\,\ref{ax:o3}; 3}
+\fline{6}{\fa\,\fa\,u\ordW\pi(u)}{Hyp}
+\fline{7}{\fa\,\fa\,\forall k\geq1\;(\pi^{k}(u)\ordW\pi^{k+1}(u))}{D\ref{def:aut_model}; IND 6}
+\fline{8}{\fa\,\fa\,\forall k\geq1\;(u\ordW\pi^{k}(u))}{Ax\,\ref{ax:o2}; IND 6,7}
+\fline{9}{\fa\,\fa\,u\ordW u}{4,8; Subst}
+\fline{10}{\fa\,\fa\,\bot}{Ax\,\ref{ax:o1}; 9}
+\fline{11}{\fa\,\fa\,\pi(u)\ordW u}{Hyp}
+\fline{12}{\fa\,\fa\,\forall k\geq1\;(\pi^{k+1}(u)\ordW\pi^{k}(u))}{D\ref{def:aut_model}; IND 11}
+\fline{13}{\fa\,\fa\,\forall k\geq1\;(\pi^{k}(u)\ordW u)}{Ax\,\ref{ax:o2}; IND 11,12}
+\fline{14}{\fa\,\fa\,u\ordW u}{4,13; Subst}
+\fline{15}{\fa\,\fa\,\bot}{Ax\,\ref{ax:o1}; 14}
+\fline{16}{\fa\,\bot}{Cases 5,6--10,11--15}
+\fline{17}{\mathrm{STO}(W,\ordW)\rightarrow\mathrm{Aut}(\Mm^{*})\subseteq\{\mathrm{id}_W\}}{RAA 2--16}
+\fline{18}{\mathrm{Aut}(\Mm^{*})=\{\mathrm{id}_W\}}{17; D\ref{def:sym_action}}
+\fline{19}{(1)\wedge(18)}{$\wedge$I}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{The played path is a chain}
+\begin{lemma}[Path counts]\label{lem:path_counts}
+\plain{Along the played path the wolf count falls by one at each step, so a state on the path is determined by its wolf count.}
+\uses{def:selector_path,lem:wolf_count_decrement,lem:initial_valid}
+\[
+\mathrm{Sel}(\tau)\rightarrow\Bigl(\forall j\leq\card{W}\;\bigl(s^{\tau}_{j}\in\St\wedge\card{W(s^{\tau}_{j})}=\card{W}-j\bigr)\ \wedge\ \forall s,s'\in\mathrm{Path}_{\tau}\;\bigl(\card{W(s)}=\card{W(s')}\rightarrow s=s'\bigr)\Bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\mathrm{Sel}(\tau)}{Prem}
+\fline{2}{s^{\tau}_{0}\in\St\wedge\card{W(s^{\tau}_{0})}=\card{W}-0}{L\ref{lem:initial_valid}}
+\fline{3}{\fa\,s^{\tau}_{j}\in\St\wedge\card{W(s^{\tau}_{j})}=\card{W}-j\wedge j<\card{W}}{Hyp (IH)}
+\fline{4}{\fa\,s^{\tau}_{j}\in\St^{+}\wedge\tau(s^{\tau}_{j})\in W(s^{\tau}_{j})}{D\ref{def:selector_path}; 1,3}
+\fline{5}{\fa\,s^{\tau}_{j+1}\in\St\wedge\card{W(s^{\tau}_{j+1})}=\card{W(s^{\tau}_{j})}-1}{L\ref{lem:wolf_count_decrement}; 4}
+\fline{6}{\fa\,\card{W(s^{\tau}_{j+1})}=\card{W}-(j+1)}{3,5}
+\fline{7}{\forall j\leq\card{W}\,(s^{\tau}_{j}\in\St\wedge\card{W(s^{\tau}_{j})}=\card{W}-j)}{IND 2,3--6}
+\fline{8}{\fa\,s=s^{\tau}_{j}\wedge s'=s^{\tau}_{j'}\wedge\card{W(s)}=\card{W(s')}}{Hyp}
+\fline{9}{\fa\,\card{W}-j=\card{W}-j'}{7,8}
+\fline{10}{\fa\,j=j'\wedge s=s'}{9; Subst}
+\fline{11}{(7)\wedge\forall s,s'\in\mathrm{Path}_{\tau}\,(\card{W(s)}=\card{W(s')}\rightarrow s=s')}{$\wedge$I 7,8--10}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{When backward induction can run}
+\begin{theorem}[Admissibility equivalence]\label{thm:bi_admissibility_iff}
+\plain{For two or more wolves, backward induction is defined exactly when the model has a queue and the vision resolves the head-count.}
+\uses{def:bi_admissible,def:count_resolving,lem:aut_trivial,lem:path_counts,thm:no_equivariant_scheduler,lem:scheduler_exists_unique,lem:views_count,def:scheduler}
+\[
+\card{W}\geq2\ \rightarrow\ \Bigl(\mathrm{Def}(\mathcal{BI}(\Mm^{*}))\ \longleftrightarrow\ \mathrm{ord}\neq\bot\ \wedge\ \mathcal O\succeq\Ocnt\Bigr)
+\]
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\card{W}\geq2}{Prem}
+\fline{2}{\fa\,\mathrm{Def}(\mathcal{BI}(\Mm^{*}))}{Hyp}
+\fline{3}{\fa\,\mathrm{Sel}(\tau)\wedge\mathrm{Equiv}_{\mathrm{Aut}}(\tau)\wedge\mathrm{Def}(\mathcal{BI}(\Gamma(\Mm^{*},\tau)))}{D\ref{def:bi_admissible}; EE 2}
+\fline{4}{\fa\,\fa\,\mathrm{ord}=\bot}{Hyp}
+\fline{5}{\fa\,\fa\,\mathrm{Aut}(\Mm^{*})=\Sym(W)\wedge\mathrm{Equiv}(\tau)}{L\ref{lem:aut_trivial}; 3,4}
+\fline{6}{\fa\,\fa\,\bot}{T\ref{thm:no_equivariant_scheduler}; 1,5}
+\fline{7}{\fa\,\mathrm{ord}\neq\bot}{RAA 4--6}
+\fline{8}{\fa\,\fa\,k,k'\in\{1,\dots,\card{W}\}\wedge g_{\mathcal O}(k)=g_{\mathcal O}(k')}{Hyp}
+\fline{9}{\fa\,\fa\,s:=s^{\tau}_{\card{W}-k},\ s':=s^{\tau}_{\card{W}-k'}\in D_{\tau}}{L\ref{lem:path_counts}; 3,8}
+\fline{10}{\fa\,\fa\,\card{W(s)}=k\wedge\card{W(s')}=k'}{L\ref{lem:path_counts}; 9}
+\fline{11}{\fa\,\fa\,\mathrm{view}_{\tau(s)}(s)=g_{\mathcal O}(k)=g_{\mathcal O}(k')=\mathrm{view}_{\tau(s')}(s')}{L\ref{lem:views_count}; 3,8,10}
+\fline{12}{\fa\,\fa\,s=s'}{D\ref{def:game_tree}; 3,11}
+\fline{13}{\fa\,\fa\,k=k'}{L\ref{lem:path_counts}; 10,12}
+\fline{14}{\fa\,\mathcal O\succeq\Ocnt}{D\ref{def:count_resolving}; CP 8--13; UG}
+\fline{15}{\mathrm{Def}(\mathcal{BI}(\Mm^{*}))\rightarrow\mathrm{ord}\neq\bot\wedge\mathcal O\succeq\Ocnt}{CP 2--14}
+\fline{16}{\fa\,\mathrm{ord}=\ordW\wedge\mathrm{STO}(W,\ordW)\wedge\mathcal O\succeq\Ocnt}{Hyp}
+\fline{17}{\fa\,\tau:=\min_{\prec_W}\ \wedge\ \mathrm{Sel}(\tau)}{D\ref{def:scheduler}; L\ref{lem:scheduler_exists_unique}; 16}
+\fline{18}{\fa\,\mathrm{Aut}(\Mm^{*})=\{\mathrm{id}_W\}\wedge\mathrm{Equiv}_{\mathrm{Aut}(\Mm^{*})}(\tau)}{L\ref{lem:aut_trivial}; 16,17}
+\fline{19}{\fa\,\fa\,s,s'\in D_{\tau}\wedge\mathrm{view}_{\tau(s)}(s)=\mathrm{view}_{\tau(s')}(s')}{Hyp}
+\fline{20}{\fa\,\fa\,g_{\mathcal O}(\card{W(s)})=g_{\mathcal O}(\card{W(s')})}{L\ref{lem:views_count}; 19}
+\fline{21}{\fa\,\fa\,\card{W(s)},\card{W(s')}\in\{1,\dots,\card{W}\}}{L\ref{lem:path_counts}; 19}
+\fline{22}{\fa\,\fa\,\card{W(s)}=\card{W(s')}\wedge s=s'}{D\ref{def:count_resolving}; L\ref{lem:path_counts}; 16,20,21}
+\fline{23}{\fa\,\mathrm{SingleMover}(\Gamma)\wedge\mathrm{PerfInfo}(\Gamma)}{D\ref{def:game_tree},\ref{def:model_game}; 17,19--22}
+\fline{24}{\fa\,\mathrm{Def}(\mathcal{BI}(\Mm^{*}))}{D\ref{def:bi_admissible}; EI 17,18,23}
+\fline{25}{(\mathrm{ord}\neq\bot\wedge\mathcal O\succeq\Ocnt)\rightarrow\mathrm{Def}(\mathcal{BI}(\Mm^{*}))}{CP 16--24}
+\fline{26}{\mathrm{Def}(\mathcal{BI}(\Mm^{*}))\leftrightarrow\mathrm{ord}\neq\bot\wedge\mathcal O\succeq\Ocnt}{$\wedge$I 15,25}
+\end{fitchproof}
+\end{formalbox}
+
+\chapter[Inside the Wolf's Mind and the Regime Map]{Inside the Wolf's Mind and the Complete Regime Map}
+\label{ch:regimes}
+
+\section{Running the induction the wolves would run}
+
+\beat{Beat 1 --- Intuition}{beat:reg1}
+Now that the recipe is allowed to run, let us run it. Each wolf asks one question: ``if I eat, how
+will I end up, and is that better than staying a wolf?'' Its answer depends only on the number of
+wolves, since the next mover will ask the same question with one fewer. The result is the famous
+parity pattern, now as a theorem and not as a pattern.
+
+\beat{Beat 2 --- Toy island ($n=1,2,3$)}{beat:reg2}
+One wolf (Alpha): eating ends with Alpha as the sheep and nobody left, the best outcome, so eat.
+Two wolves (Alpha, Beta): if Alpha eats, Beta (the only wolf) eats Alpha; so Alpha ends eaten and
+waits. Three: if Alpha eats, Beta and Gamma remain, and the two-wolf case says nobody eats;
+Alpha ends as a safe sheep and eats. The sequence of decisions is eat, wait, eat, wait, \dots.
+Which of these four regimes you are in depends on which of the two extensions you accept:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Regime} & \textbf{Queue $\ordW$} & \textbf{Vision $\mathcal O$} & \textbf{What happens (with $\card{W}\geq2$)}\\
+\midrule
+$\mathrm{R}_1$ & absent & any & no game; all eat (collision) or all wait (deadlock)\\
+$\mathrm{R}_2$ & present & $\Ocnt$ & parity: the sheep is eaten if and only if $\card{W}$ is odd\\
+$\mathrm{R}_3$ & present & $\Oex$ & last-wolf rule; the sheep is never eaten\\
+$\mathrm{R}_4$ & present & $\Oemp$ & blind wolves; the sheep is never eaten\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 3 --- Dictionary}{beat:reg3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+what a wolf ends as, if it eats / waits with $k$ wolves & $\Phi(k,\EAT)$ / $\Phi(k,\WAIT)$\\
+what a rational wolf decides with $k$ wolves & $\mathrm{dec}(k)$\\
+the head-count rule from backward induction & $\rho_{\mathcal{BI}}$\\
+the first mover's choice eats the original sheep & $\mathrm{Eaten}(\tau,\rho)$\\
+which of the four situations we are in & $\mathrm{reg}(\mathrm{ord},\mathcal O)$\\
+$k$ leaves remainder 1 when divided by 2 & $k\bmod2=1$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:reg4}
+\begin{formalbox}{Internal outcome evaluator}
+\begin{definition}[Outcome evaluator and rational choice]\label{def:outcome_evaluator}
+\syms{\Phi|\mathrm{dec}}
+\plain{The status a wolf ends with if it eats or waits when k wolves are alive, given that all later movers choose rationally.}
+\uses{def:preference,def:status_alphabet}
+\begin{align*}
+\Phi(k,\WAIT)&:=\WOLF\qquad\Phi(1,\EAT):=\SHEEP\\
+\Phi(k+1,\EAT)&:=\begin{cases}\EATEN & \mathrm{dec}(k)=\EAT\\ \SHEEP & \mathrm{dec}(k)=\WAIT\end{cases}\\
+\mathrm{dec}(k)&:=\begin{cases}\EAT & \Phi(k,\EAT)\succ\Phi(k,\WAIT)\\ \WAIT & \neg\bigl(\Phi(k,\EAT)\succ\Phi(k,\WAIT)\bigr)\end{cases}
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The recurrence}
+\begin{lemma}[Decision recurrence]\label{lem:decide_recurrence}
+\plain{A wolf eats with one more wolf around exactly when the previous case waits.}
+\uses{def:outcome_evaluator,def:preference}
+\[
+\mathrm{dec}(1)=\EAT\ \wedge\ \forall k\geq1\;\bigl(\mathrm{dec}(k+1)=\EAT\leftrightarrow\mathrm{dec}(k)=\WAIT\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\Phi(1,\EAT)=\SHEEP\succ\WOLF=\Phi(1,\WAIT)}{D\ref{def:outcome_evaluator},\ref{def:preference}}
+\fline{2}{\mathrm{dec}(1)=\EAT}{D\ref{def:outcome_evaluator}; 1}
+\fline{3}{\fa\,k\geq1}{Hyp}
+\fline{4}{\fa\,\Phi(k+1,\EAT)=\SHEEP\leftrightarrow\mathrm{dec}(k)=\WAIT}{D\ref{def:outcome_evaluator}; D\ref{def:status_alphabet}}
+\fline{5}{\fa\,\Phi(k+1,\EAT)\succ\WOLF\leftrightarrow\Phi(k+1,\EAT)=\SHEEP}{D\ref{def:preference}}
+\fline{6}{\fa\,\mathrm{dec}(k+1)=\EAT\leftrightarrow\Phi(k+1,\EAT)\succ\WOLF}{D\ref{def:outcome_evaluator}}
+\fline{7}{\fa\,\mathrm{dec}(k+1)=\EAT\leftrightarrow\mathrm{dec}(k)=\WAIT}{4,5,6}
+\fline{8}{\forall k\geq1\,(\mathrm{dec}(k+1)=\EAT\leftrightarrow\mathrm{dec}(k)=\WAIT)}{UG 3--7}
+\fline{9}{\mathrm{dec}(1)=\EAT\wedge\forall k\geq1\,(\ldots)}{$\wedge$I 2,8}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{The parity theorem}
+\begin{theorem}[Internal parity]\label{thm:internal_parity}
+\plain{A rational wolf with k wolves alive eats exactly when k is odd.}
+\uses{lem:decide_recurrence,def:outcome_evaluator}
+\[
+\forall k\geq1\;\bigl(\mathrm{dec}(k)=\EAT\ \longleftrightarrow\ k\bmod2=1\bigr)
+\]
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\mathrm{dec}(1)=\EAT\wedge1\bmod2=1}{L\ref{lem:decide_recurrence}}
+\fline{2}{\mathrm{dec}(1)=\EAT\leftrightarrow1\bmod2=1}{1}
+\fline{3}{\fa\,k\geq1\wedge(\mathrm{dec}(k)=\EAT\leftrightarrow k\bmod2=1)}{Hyp (IH)}
+\fline{4}{\fa\,\mathrm{dec}(k+1)=\EAT\leftrightarrow\mathrm{dec}(k)=\WAIT}{L\ref{lem:decide_recurrence}; 3}
+\fline{5}{\fa\,\mathrm{dec}(k)=\WAIT\leftrightarrow\neg(\mathrm{dec}(k)=\EAT)}{D\ref{def:outcome_evaluator}}
+\fline{6}{\fa\,\neg(k\bmod2=1)\leftrightarrow(k+1)\bmod2=1}{Arithmetic}
+\fline{7}{\fa\,\mathrm{dec}(k+1)=\EAT\leftrightarrow(k+1)\bmod2=1}{3,4,5,6}
+\fline{8}{\forall k\geq1\,(\mathrm{dec}(k)=\EAT\leftrightarrow k\bmod2=1)}{IND 2,3--7}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Outcome of the scheduled run}
+\begin{definition}[Scheduled run and eaten sheep]\label{def:scheduled_run}
+\syms{\rho_{\mathcal{BI}}|\mathrm{Step}_{\rho,\tau}|\mathrm{Eaten}(\tau,\rho)}
+\plain{The scheduled wolf moves if its rule says eat; the original sheep is eaten if some scheduled step turns it into eaten.}
+\uses{def:outcome_evaluator,def:selector_path,def:anonymous_policy,def:initial_state}
+\begin{align*}
+\rho_{\mathcal{BI}}(k)&:=\mathrm{dec}(k)\qquad(V=\mathbb N)\\
+\mathrm{Step}_{\rho,\tau}(s,s')&:\Longleftrightarrow s\in\St^{+}\wedge\rho(\mathrm{view}_{\tau(s)}(s))=\EAT\wedge s'=\apply(s,\eatact{\tau(s)})\\
+\mathrm{Eaten}(\tau,\rho)&:\Longleftrightarrow\exists s'\;\bigl(\mathrm{Step}_{\rho,\tau}(s_0,s')\wedge s'(\sigma_0)=\EATEN\bigr)
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The first move decides}
+\begin{lemma}[Eaten iff the first mover eats]\label{lem:eaten_iff_first_eat}
+\plain{The original sheep is eaten along the scheduled run exactly when the first scheduled wolf chooses to eat.}
+\uses{def:scheduled_run,def:apply,lem:initial_valid,lem:wolf_count_decrement}
+\[
+\card{W}\geq1\wedge\mathrm{Sel}(\tau)\ \rightarrow\ \bigl(\mathrm{Eaten}(\tau,\rho)\leftrightarrow\rho(\mathrm{view}_{\tau(s_0)}(s_0))=\EAT\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\card{W}\geq1\wedge\mathrm{Sel}(\tau)}{Prem}
+\fline{2}{s_0\in\St^{+}\wedge\sigma(s_0)=\sigma_0}{L\ref{lem:initial_valid}; 1}
+\fline{3}{\fa\,\mathrm{Eaten}(\tau,\rho)}{Hyp}
+\fline{4}{\fa\,\rho(\mathrm{view}_{\tau(s_0)}(s_0))=\EAT}{D\ref{def:scheduled_run}; EE 3}
+\fline{5}{\fa\,\rho(\mathrm{view}_{\tau(s_0)}(s_0))=\EAT}{Hyp}
+\fline{6}{\fa\,s':=\apply(s_0,\eatact{\tau(s_0)})\wedge\mathrm{Step}_{\rho,\tau}(s_0,s')}{D\ref{def:scheduled_run}; 2,5}
+\fline{7}{\fa\,s'(\sigma(s_0))=\EATEN}{D\ref{def:apply}; 6}
+\fline{8}{\fa\,\mathrm{Eaten}(\tau,\rho)}{D\ref{def:scheduled_run}; EI 2,6,7}
+\fline{9}{\mathrm{Eaten}(\tau,\rho)\leftrightarrow\rho(\mathrm{view}_{\tau(s_0)}(s_0))=\EAT}{CP 3--4, 5--8; $\wedge$I}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Regime map}
+\begin{definition}[Regime]\label{def:regime}
+\syms{\mathrm{reg}(\mathrm{ord},\mathcal O)}
+\plain{Four situations: no queue; a queue with the count; a queue with the existence sensor; a queue with blind wolves.}
+\uses{def:extended_model}
+\[
+\mathrm{reg}(\mathrm{ord},\mathcal O):=\begin{cases}
+\mathrm{R}_1 & \mathrm{ord}=\bot\\
+\mathrm{R}_2 & \mathrm{ord}\neq\bot\wedge\mathcal O=\Ocnt\\
+\mathrm{R}_3 & \mathrm{ord}\neq\bot\wedge\mathcal O=\Oex\\
+\mathrm{R}_4 & \mathrm{ord}\neq\bot\wedge\mathcal O=\Oemp
+\end{cases}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The classification}
+\begin{theorem}[Regime classification]\label{thm:regime_classification}
+\plain{For two or more wolves the four regimes give: no game, parity, no meal under the existence sensor, no meal for blind wolves.}
+\uses{def:regime,thm:bi_admissibility_iff,cor:all_or_nothing,thm:internal_parity,lem:eaten_iff_first_eat,thm:last_wolf_optimality,lem:exist_info_sets,def:maximin_policy,lem:scheduler_exists_unique,def:scheduler,lem:views_count,lem:initial_valid,lem:aut_trivial,thm:no_equivariant_scheduler}
+\begin{align*}
+\card{W}\geq2\ \rightarrow\ \Bigl[\;&\bigl(\mathrm{reg}=\mathrm{R}_1\rightarrow\neg\,\mathrm{Def}(\mathcal{BI}(\Mm^{*}))\wedge(\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2)\bigr)\\
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_2\rightarrow(\mathrm{Eaten}(\tau,\rho_{\mathcal{BI}})\leftrightarrow\card{W}\bmod2=1)\bigr)\\
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_3\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\\
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_4\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\;\Bigr]
+\end{align*}
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\card{W}\geq2}{Prem}
+\fline{2}{\fa\,\mathrm{reg}=\mathrm{R}_1}{Hyp}
+\fline{3}{\fa\,\neg\,\mathrm{Def}(\mathcal{BI}(\Mm^{*}))}{T\ref{thm:bi_admissibility_iff}; 1,2}
+\fline{4}{\fa\,\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2}{Cor\,\ref{cor:all_or_nothing}; 1}
+\fline{5}{\fa\,\mathrm{reg}=\mathrm{R}_2\wedge\tau:=\min_{\prec_W}\wedge\mathrm{Sel}(\tau)}{D\ref{def:scheduler}; L\ref{lem:scheduler_exists_unique}}
+\fline{6}{\fa\,\mathrm{view}_{\tau(s_0)}(s_0)=\card{W(s_0)}=\card{W}}{L\ref{lem:views_count},\ref{lem:initial_valid}; 5}
+\fline{7}{\fa\,\mathrm{Eaten}(\tau,\rho_{\mathcal{BI}})\leftrightarrow\mathrm{dec}(\card{W})=\EAT}{L\ref{lem:eaten_iff_first_eat}; 5,6}
+\fline{8}{\fa\,\mathrm{Eaten}(\tau,\rho_{\mathcal{BI}})\leftrightarrow\card{W}\bmod2=1}{T\ref{thm:internal_parity}; 7}
+\fline{9}{\fa\,\mathrm{reg}=\mathrm{R}_3\wedge\mathrm{MM}(\rho)\wedge\mathrm{Sel}(\tau)}{Hyp}
+\fline{10}{\fa\,\mathrm{view}_{\tau(s_0)}(s_0)=1\wedge\mathcal K_{\tau(s_0)}(1)\neq\emptyset}{L\ref{lem:exist_info_sets},\ref{lem:initial_valid}; 1,9}
+\fline{11}{\fa\,\rho(1)=\rho_{\mathrm{last}}(1)=\WAIT}{T\ref{thm:last_wolf_optimality}; 9,10}
+\fline{12}{\fa\,\neg\,\mathrm{Eaten}(\tau,\rho)}{L\ref{lem:eaten_iff_first_eat}; 10,11}
+\fline{13}{\fa\,\mathrm{reg}=\mathrm{R}_4\wedge\mathrm{MM}(\rho)\wedge\mathrm{Sel}(\tau)}{Hyp}
+\fline{14}{\fa\,s_0\in\mathcal K_w(\star)\wedge\apply(s_0,\eatact{w})\in\mathrm{Out}_w(\star)\wedge W(\apply(s_0,\eatact{w}))\neq\emptyset}{L\ref{lem:wolf_count_decrement},\ref{lem:initial_valid}; 1}
+\fline{15}{\fa\,\neg\,\mathrm{Safe}_w(\star,\EAT)\wedge\rho(\star)=\WAIT}{D\ref{def:maximin_policy}; 13,14}
+\fline{16}{\fa\,\neg\,\mathrm{Eaten}(\tau,\rho)}{L\ref{lem:eaten_iff_first_eat}; 15}
+\fline{17}{(3)\wedge(4)\wedge(8)\wedge(12)\wedge(16)}{$\wedge$I; CP; UG}
+\end{fitchproof}
+\end{formalbox}
