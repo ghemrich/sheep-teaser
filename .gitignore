@@ -1,0 +1,25 @@
+# LaTeX build output
+monograph/*.aux
+monograph/*.log
+monograph/*.toc
+monograph/*.out
+monograph/*.fls
+monograph/*.fdb_latexmk
+monograph/*.synctex.gz
+monograph/main.pdf
+
+# Lean 4 / Lake
+lean/.lake/
+lean/build/
+
+# Node / Python tooling
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/

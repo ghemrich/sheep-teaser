@@ -1,0 +1,42 @@
+# sheep-teaser
+
+A formal reconstruction of the *"99 Wolves and 1 Sheep"* (and *"100 Tigers and 1 Sheep"*) brain teaser.
+
+## Thesis
+
+The textbook solution ("odd number of wolves: the sheep is eaten; even: it survives") uses backward induction.
+That method is only defined if the puzzle is extended in **two independent ways**:
+
+1. **Structural:** a strict total order on the wolves, so that it is always defined whose turn it is.
+2. **Epistemic:** every wolf can observe the exact number of wolves (perfect information).
+
+Without the order, symmetric wolves either all wait (deadlock) or all eat (collision).
+With the order but only an "is another wolf alive?" sensor, the rational policy is the *last-wolf rule* and the sheep survives for every n ≥ 2.
+
+The informal argument is in [docs/source/argument.md](docs/source/argument.md).
+
+## Deliverables
+
+| Stage | Output | Location | Status |
+|---|---|---|---|
+| 1 | LaTeX monograph (13 chapters) + `registry.json` | [monograph/](monograph) | planned |
+| 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean) | planned |
+| 3 | Dependency DAG + interactive web reader | [web/](web), [data/](data) | planned |
+
+See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow.
+
+## Repository layout
+
+```
+docs/source/     original informal argument (md, pdf)
+docs/pipeline/   prompt-program specifications for each stage
+monograph/       LaTeX sources and Makefile
+lean/            Lean 4 project
+web/             static web reader
+data/            registry.json, lean_proof_manifest.json, dependency_graph.*
+scripts/         validation and build helpers
+```
+
+## License
+
+Code: [MIT](LICENSE). Text, documentation and the monograph: [CC BY 4.0](LICENSE-TEXT.txt).

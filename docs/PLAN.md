@@ -1,0 +1,58 @@
+# Project plan
+
+## Source material
+
+| File | Role |
+|---|---|
+| [source/argument.md](source/argument.md), [source/argument.pdf](source/argument.pdf) | Informal argument; the content the monograph formalizes |
+| [pipeline/00_ORCHESTRATOR_AND_README.md](pipeline/00_ORCHESTRATOR_AND_README.md) | Thesis, data contracts, run order |
+| [pipeline/01_latex_monograph.md](pipeline/01_latex_monograph.md) | Stage 1 spec |
+| [pipeline/02_lean4_verification.md](pipeline/02_lean4_verification.md) | Stage 2 spec |
+| [pipeline/03_dependency_and_web_reader.md](pipeline/03_dependency_and_web_reader.md) | Stage 3 spec |
+
+## Path mapping
+
+The stage specs name their outputs relative to a flat repository root. The files are placed as follows
+(the specs themselves are kept unmodified):
+
+| Spec path | Repository path |
+|---|---|
+| `main.tex`, `ch*.tex`, `Makefile` | `monograph/` |
+| `registry.json` | `data/registry.json` |
+| `lakefile.lean`, `lean-toolchain`, `WolvesSheep/*.lean` | `lean/` |
+| `lean_proof_manifest.json` | `data/lean_proof_manifest.json` |
+| `dependency_graph.json`, `dependency_graph.mmd` | `data/` |
+| `web_reader/*` | `web/` |
+
+## Data flow
+
+```
+argument.md -> [Stage 1] monograph/*.tex -> data/registry.json
+data/registry.json -> [Stage 2] lean/WolvesSheep/*.lean -> data/lean_proof_manifest.json
+registry + manifest -> [Stage 3] data/dependency_graph.* + web/
+```
+
+## Milestones
+
+Each milestone is one GitHub issue, developed on a feature branch and merged through a pull request.
+
+1. **M0 Scaffold:** layout, licenses, CI skeleton (this commit set).
+2. **M1 Monograph:** STEP_01..STEP_08 (preamble, 13 chapters, Makefile, registry).
+3. **M2 Lean:** LEAN_STEP_01..06 (project, symmetry, impossibility, deadlock, parity and regimes, manifest).
+4. **M3 Web reader:** WEB_STEP_01..04 (DAG with cycle validation, shell, hover engine, audit).
+5. **M4 Release:** CI for all stages, GitHub Pages deployment of `web/`, tagged `v0.1.0`.
+
+## Conventions
+
+- Branches: `feat/<topic>`, `fix/<topic>`, `docs/<topic>`; `main` is protected by CI once it exists.
+- Commits: Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
+- Cross-stage identifiers are the LaTeX labels (`thm:...`, `def:...`); see the contracts in
+  [pipeline/00_ORCHESTRATOR_AND_README.md](pipeline/00_ORCHESTRATOR_AND_README.md).
+- Quality gates: `main.pdf` builds, `lake build` passes with no `sorry`/`axiom`, the DAG has no cycles
+  or forward references, and the web reader loads without console errors.
+
+## Open points
+
+- The specs target an LLM executor with checkpoint gates; they are used here as requirements and
+  work breakdown, and each step is reviewed through a pull request instead.
+- The Lean toolchain in the specs (`v4.14.0`) may be pinned to a newer stable release together with a matching Mathlib revision.
