@@ -5,9 +5,10 @@ Checks:
   1. every \\ref / \\uses target exists, and labels are unique;
   2. definition-before-use: every dependency of an item appears earlier in the book;
   3. no natural language inside formal boxes (statements and Fitch proofs);
-  4. every chapter 2..12 has the five beats, in order;
+  4. every chapter 2..12 has the five parts \\beat{1}..\\beat{5}, in order (numbers are hidden markers);
   5. every \\sketchfig names an existing TikZ file, has alt text and a built web SVG, and no figure is unused;
-  6. lightness: no prose paragraph is longer than MAX_WORDS words.
+  6. lightness: no prose paragraph is longer than MAX_WORDS words;
+  7. no meta-talk: the text must not describe itself or print the writer's scaffolding (META_PHRASES).
 
 Exit status is non-zero if any check fails.
 """
@@ -105,7 +106,7 @@ def check_beats(errors: list[str]) -> None:
     seen: dict[int, list[int]] = {}
     for path in chapter_files():
         text = strip_comments(path.read_text())
-        for m in re.finditer(r"\\chapter(\*?)|\\beat\{Beat ([1-9])", text):
+        for m in re.finditer(r"\\chapter(\*?)|\\beat\{([1-9])\}", text):
             if m.group(0).startswith("\\chapter"):
                 if not m.group(1):
                     chapter += 1
@@ -117,6 +118,23 @@ def check_beats(errors: list[str]) -> None:
 
 
 MAX_WORDS = 95
+
+# Phrases that describe the text or the writing scaffolding instead of showing it (see docs/STYLE.md).
+META_PHRASES = [
+    "beat 1", "beat 2", "beat 3", "beat 4", "beat 5", "napkin sketch", "human hook", "friendly translation",
+    "formal summit", "toy sandbox", "detective", "gym", "i promise", "welcome!", "traditional", "wobbly",
+    "this book is warm", "friendly", "warm and", "let us put on", "mental movie", "genetic method",
+]
+
+
+def check_meta(errors: list[str]) -> None:
+    for path in chapter_files():
+        text = strip_comments(path.read_text())
+        text = re.sub(r"\\begin\{formalbox\}.*?\\end\{formalbox\}", " ", text, flags=re.S)
+        low = text.lower()
+        for phrase in META_PHRASES:
+            if phrase in low:
+                errors.append(f"{path.name}: meta-talk, the text mentions {phrase!r}")
 
 
 def prose_paragraphs(text: str) -> list[str]:
@@ -170,6 +188,7 @@ def main() -> int:
     check_formal_text(errors)
     check_beats(errors)
     check_lightness(errors)
+    check_meta(errors)
     check_figures(errors)
     items = parse_items()
     if errors:
