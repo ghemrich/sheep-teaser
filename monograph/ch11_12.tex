@@ -124,7 +124,7 @@ D_{\tau}&:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\ma
 \fline{1}{\mathrm{ord}=\bot\rightarrow\mathrm{Aut}(\Mm^{*})=\Sym(W)}{D\ref{def:aut_model}}
 \fline{2}{\fa\,\mathrm{STO}(W,\ordW)\wedge\pi\in\mathrm{Aut}(\Mm^{*})\wedge\pi\neq\mathrm{id}_W}{Hyp}
 \fline{3}{\fa\,\exists u\in W\,(\pi(u)\neq u)}{2}
-\fline{4}{\fa\,\exists m\geq1\,(\pi^{m}=\mathrm{id}_W)}{D\ref{def:sym_action}; $\Sym(W)$ finite}
+\fline{4}{\fa\,\exists m\geq1\,(\pi^{m}=\mathrm{id}_W)}{D\ref{def:entity_set},\ref{def:sym_action}; Pigeonhole}
 \fline{5}{\fa\,u\ordW\pi(u)\vee\pi(u)\ordW u}{Ax\,\ref{ax:o3}; 3}
 \fline{6}{\fa\,\fa\,u\ordW\pi(u)}{Hyp}
 \fline{7}{\fa\,\fa\,\forall k\geq1\;(\pi^{k}(u)\ordW\pi^{k+1}(u))}{D\ref{def:aut_model}; IND 6}
@@ -221,6 +221,8 @@ One wolf (Alpha): eating ends with Alpha as the sheep and nobody left, the best 
 Two wolves (Alpha, Beta): if Alpha eats, Beta (the only wolf) eats Alpha; so Alpha ends eaten and
 waits. Three: if Alpha eats, Beta and Gamma remain, and the two-wolf case says nobody eats;
 Alpha ends as a safe sheep and eats. The sequence of decisions is eat, wait, eat, wait, \dots.
+In this induction a wolf that waits ends the game: the next wolf in the queue sees the same
+head-count and would wait too.
 Which of these four regimes you are in depends on which of the two extensions you accept:
 
 \begin{center}
