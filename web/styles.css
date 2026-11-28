@@ -57,6 +57,12 @@ body {
   border-bottom: 1px solid #e0c36a;
 }
 
+#about-banner {
+  padding: 0.3rem 1rem; text-align: center; font: 0.8rem/1.4 system-ui, sans-serif;
+  background: #fff8e1; color: #5c4400; border-bottom: 1px solid #ecd99a;
+}
+#about-banner a { color: inherit; font-weight: 600; margin-left: 0.4rem; }
+
 /* ---- top bar ---- */
 #topbar {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 0.75rem;

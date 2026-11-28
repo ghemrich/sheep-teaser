@@ -6,6 +6,17 @@
 
 A formal reconstruction of the *"99 Wolves and 1 Sheep"* (and *"100 Tigers and 1 Sheep"*) brain teaser.
 
+## About this project (please read)
+
+This is a **hobby experiment**: a person with a little background in math and software, trying out his wings
+and checking what an AI assistant (GitHub Copilot) can do. Nearly all text, code, figures and proofs here were produced
+together with the AI, and reviewed only by me, an enthusiastic amateur.
+
+Please do **not** read it as a high-end, strict or professional work. It has not been peer-reviewed, the prose and the
+pedagogy are an experiment in tone, and there are surely mistakes, rough edges and questionable choices. The Lean
+files check that the stated theorems follow from the stated definitions; whether those definitions capture the puzzle
+faithfully is a modelling judgment that nobody qualified has reviewed. Feedback and corrections are very welcome.
+
 ## Thesis
 
 The textbook solution ("odd number of wolves: the sheep is eaten; even: it survives") uses backward induction.
