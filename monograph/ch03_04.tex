@@ -1,0 +1,220 @@
+\chapter{How to Read and Write a Bulletproof Proof}
+\label{ch:fitch}
+
+\section{Proofs as scorecards}
+
+\beat{Beat 1 --- Intuition}{beat:fitch1}
+A chess scorecard lets a stranger replay a game move by move, without trusting the players.
+A Fitch proof is a scorecard for an argument. Each line is a claim; next to it stands the rule
+that licenses it and the earlier lines it uses. A vertical bar on the left marks an
+\emph{assumption in force}: everything to the right of the bar holds only while the assumption
+is open. When the bar ends, the assumption is discharged and what we learned is packaged as an
+implication.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:fitch2}
+Alpha reasons: ``If Beta eats, then Alpha could eat Beta. If Alpha could eat Beta, then Beta is
+in danger.'' Does it follow that, if Beta eats, Beta is in danger? Yes, and the proof below is
+exactly this chain with $P$ = ``Beta eats'', $Q$ = ``Alpha could eat Beta'' and $R$ = ``Beta is in
+danger''. Open the assumption $P$, apply the first implication, then the second, close the bar.
+
+\beat{Beat 3 --- Dictionary}{beat:fitch3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+and / or / not & $\wedge$ / $\vee$ / $\neg$\\
+if \dots\ then \dots & $\rightarrow$\\
+if and only if & $\leftrightarrow$\\
+contradiction & $\bot$\\
+``from these premises, that conclusion'' & $\vdash$\\
+modus ponens, modus tollens & $\mathrm{MP}$, $\mathrm{MT}$\\
+instantiate / generalize a ``for all'' & $\mathrm{UI}$, $\mathrm{UG}$\\
+proof by contradiction & $\mathrm{RAA}$\\
+proof by cases & $\mathrm{Cases}$\\
+proof by induction & $\mathrm{IND}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:fitch4}
+\begin{formalbox}{Rules of inference}
+\begin{definition}[Inference rules]\label{def:inference_rules}
+\syms{\vdash|\mathrm{MP}|\mathrm{MT}|\mathrm{UI}|\mathrm{UG}|\mathrm{RAA}|\mathrm{Cases}|\mathrm{IND}}
+\plain{The fixed list of steps a proof is allowed to take.}
+\begin{align*}
+\mathrm{Prem},\mathrm{Hyp}:\quad & \varphi\vdash\varphi\\
+\wedge\mathrm{I}:\quad & \varphi,\ \psi\ \vdash\ \varphi\wedge\psi\\
+\wedge\mathrm{E}:\quad & \varphi\wedge\psi\ \vdash\ \varphi\qquad\varphi\wedge\psi\ \vdash\ \psi\\
+\vee\mathrm{I}:\quad & \varphi\ \vdash\ \varphi\vee\psi\\
+\mathrm{CP}:\quad & [\varphi\vdash\psi]\ \vdash\ \varphi\rightarrow\psi\\
+\mathrm{MP}:\quad & \varphi,\ \varphi\rightarrow\psi\ \vdash\ \psi\\
+\mathrm{MT}:\quad & \neg\psi,\ \varphi\rightarrow\psi\ \vdash\ \neg\varphi\\
+\mathrm{UI}:\quad & \forall x\,\varphi(x)\ \vdash\ \varphi(t)\\
+\mathrm{UG}:\quad & \varphi(a)\ \vdash\ \forall x\,\varphi(x)\qquad(a\notin\mathrm{FV})\\
+\mathrm{EI}:\quad & \varphi(t)\ \vdash\ \exists x\,\varphi(x)\\
+\mathrm{EE}:\quad & \exists x\,\varphi(x),\ [\varphi(a)\vdash\chi]\ \vdash\ \chi\qquad(a\notin\mathrm{FV})\\
+\mathrm{RAA}:\quad & [\neg\varphi\vdash\bot]\ \vdash\ \varphi\\
+\mathrm{Cases}:\quad & \varphi\vee\psi,\ [\varphi\vdash\chi],\ [\psi\vdash\chi]\ \vdash\ \chi\\
+\mathrm{IND}:\quad & \varphi(0),\ \forall k\,(\varphi(k)\rightarrow\varphi(k+1))\ \vdash\ \forall k\,\varphi(k)\\
+\mathrm{Subst}:\quad & a=b,\ \varphi(a)\ \vdash\ \varphi(b)
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Warm-up}
+\begin{lemma}[Hypothetical syllogism]\label{lem:hyp_syllogism}
+\plain{If P leads to Q and Q leads to R, then P leads to R.}
+\uses{def:inference_rules}
+\[
+(P\rightarrow Q)\wedge(Q\rightarrow R)\ \vdash\ P\rightarrow R
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{(P\rightarrow Q)\wedge(Q\rightarrow R)}{Prem}
+\fline{2}{P\rightarrow Q}{$\wedge$E 1}
+\fline{3}{Q\rightarrow R}{$\wedge$E 1}
+\fline{4}{\fa\,P}{Hyp}
+\fline{5}{\fa\,Q}{MP 2,4}
+\fline{6}{\fa\,R}{MP 3,5}
+\fline{7}{P\rightarrow R}{CP 4--6}
+\end{fitchproof}
+\end{formalbox}
+
+\chapter{Freezing Time: Snapshots and the State Space $\mathcal M$}
+\label{ch:state}
+
+\section{A photograph of the island}
+
+\beat{Beat 1 --- Intuition}{beat:state1}
+To reason about an island we first need a photograph of it: who is who, right now. The photograph
+is the \emph{global state}. It says nothing about what anyone is thinking; it only records the
+status of every animal. Everything that happens later is a change from one photograph to the
+next.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:state2}
+Alpha and Beta are wolves; Woolly is the sheep. The initial photograph reads
+\[
+\text{Alpha}\mapsto\WOLF,\qquad\text{Beta}\mapsto\WOLF,\qquad\text{Woolly}\mapsto\SHEEP.
+\]
+Notice what the puzzle's phrase ``2 wolves and 1 sheep'' leaves out: \emph{which} animal is the
+sheep. Today it is Woolly. If Alpha eats Woolly, the photograph becomes Alpha$\mapsto\SHEEP$,
+Beta$\mapsto\WOLF$, Woolly$\mapsto\EATEN$, and the sheep is now a former wolf. Counting wolves is
+only a summary of the photograph, never the photograph itself.
+
+\beat{Beat 3 --- Dictionary}{beat:state3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+the set of wolves & $W$\\
+the original sheep & $\sigma_0$\\
+everybody on the island & $E=W\cup\{\sigma_0\}$\\
+the three possible statuses & $\Sigma=\{\WOLF,\SHEEP,\EATEN\}$\\
+a photograph of the island & $s\in\Sigma^{E}$\\
+the wolves that are still wolves & $W(s)$\\
+whoever is the sheep right now & $\sigma(s)$\\
+how many wolves are left & $\card{W(s)}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:state4}
+\begin{formalbox}{Entities}
+\begin{definition}[Entity set]\label{def:entity_set}
+\syms{W|\sigma_0|E}
+\plain{A finite set of wolves plus one original sheep that is not a wolf.}
+\[
+\card{W}=n\in\mathbb N\ \wedge\ \sigma_0\notin W\ \wedge\ E:=W\cup\{\sigma_0\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Statuses}
+\begin{definition}[Status alphabet]\label{def:status_alphabet}
+\syms{\Sigma}
+\plain{Every animal is exactly one of: wolf, sheep, eaten.}
+\[
+\Sigma:=\{\WOLF,\SHEEP,\EATEN\}\ \wedge\ \WOLF\neq\SHEEP\ \wedge\ \WOLF\neq\EATEN\ \wedge\ \SHEEP\neq\EATEN
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Global states}
+\begin{definition}[State space]\label{def:state_space}
+\syms{\St|\Mm}
+\plain{A state gives each animal a status; the original sheep is never a wolf and exactly one animal is the sheep.}
+\uses{def:entity_set,def:status_alphabet,def:function_space,def:unique_exists}
+\[
+\St:=\{\,s\in\Sigma^{E}\;\mid\;s(\sigma_0)\neq\WOLF\ \wedge\ \exists!\,e\in E\;(s(e)=\SHEEP)\,\}
+\qquad
+\Mm:=(E,\Sigma,\St)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Projections}
+\begin{definition}[Projections]\label{def:projections}
+\syms{W(s)|\sigma(s)}
+\plain{W(s) is the set of animals that are still wolves in state s; sigma(s) is the current sheep.}
+\uses{def:state_space,def:definite_description}
+\[
+W(s):=\{\,w\in W\mid s(w)=\WOLF\,\}\qquad
+\sigma(s):=\iota\,e\in E\;(s(e)=\SHEEP)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Starting position}
+\begin{definition}[Initial state]\label{def:initial_state}
+\syms{s_0}
+\plain{All wolves are wolves and the original sheep is the sheep.}
+\uses{def:state_space}
+\[
+s_0(\sigma_0)=\SHEEP\ \wedge\ \forall w\in W\;(s_0(w)=\WOLF)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The sheep is never a wolf}
+\begin{lemma}[Disjointness]\label{lem:sheep_not_wolf}
+\plain{In every state the current sheep is on the island and is not one of the wolves.}
+\uses{def:projections,def:status_alphabet}
+\[
+\forall s\in\St\;\bigl(\sigma(s)\in E\ \wedge\ W(s)\cap\{\sigma(s)\}=\emptyset\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{s\in\St}{Prem}
+\fline{2}{\exists!\,e\in E\,(s(e)=\SHEEP)}{D\ref{def:state_space}, $\wedge$E 1}
+\fline{3}{\sigma(s)\in E\wedge s(\sigma(s))=\SHEEP}{D\ref{def:definite_description},\ref{def:projections}; MP 2}
+\fline{4}{\fa\,\sigma(s)\in W(s)}{Hyp}
+\fline{5}{\fa\,s(\sigma(s))=\WOLF}{D\ref{def:projections} 4}
+\fline{6}{\fa\,\WOLF=\SHEEP}{Subst 3,5}
+\fline{7}{\fa\,\bot}{D\ref{def:status_alphabet} 6}
+\fline{8}{\sigma(s)\notin W(s)}{RAA 4--7}
+\fline{9}{\sigma(s)\in E\wedge W(s)\cap\{\sigma(s)\}=\emptyset}{$\wedge$I 3,8}
+\fline{10}{\forall s\in\St\,(\sigma(s)\in E\wedge W(s)\cap\{\sigma(s)\}=\emptyset)}{UG 1--9}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{The island starts in a valid state}
+\begin{lemma}[Initial state is valid]\label{lem:initial_valid}
+\plain{The starting position is a legal state, all wolves are wolves, and the original sheep is the sheep.}
+\uses{def:initial_state,def:projections,def:state_space,def:status_alphabet}
+\[
+s_0\in\St\ \wedge\ W(s_0)=W\ \wedge\ \sigma(s_0)=\sigma_0
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\forall w\in W\,(s_0(w)=\WOLF)\wedge s_0(\sigma_0)=\SHEEP}{D\ref{def:initial_state}}
+\fline{2}{s_0(\sigma_0)\neq\WOLF}{D\ref{def:status_alphabet}; Subst 1}
+\fline{3}{\forall e\in E\,(s_0(e)=\SHEEP\leftrightarrow e=\sigma_0)}{1; D\ref{def:entity_set},\ref{def:status_alphabet}; Cases}
+\fline{4}{\exists!\,e\in E\,(s_0(e)=\SHEEP)}{D\ref{def:unique_exists}; EI,UI 3}
+\fline{5}{s_0\in\St}{D\ref{def:state_space}; $\wedge$I 2,4}
+\fline{6}{W(s_0)=W}{D\ref{def:projections}; 1}
+\fline{7}{\sigma(s_0)=\sigma_0}{D\ref{def:definite_description}; 3,4}
+\fline{8}{s_0\in\St\wedge W(s_0)=W\wedge\sigma(s_0)=\sigma_0}{$\wedge$I 5,6,7}
+\end{fitchproof}
+\end{formalbox}
