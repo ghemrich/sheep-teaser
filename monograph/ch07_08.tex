@@ -58,7 +58,6 @@ the island with queue and vision added & $\Mm^{*}=(\Mm,\ordW,\mathcal O)$\\
 \begin{formalbox}{Order axioms}
 \begin{axiom}[Transitivity]\label{ax:o2}
 \plain{If u is ahead of v and v is ahead of w, then u is ahead of w.}
-\uses{ax:o1}
 \[
 \forall u,v,w\in W\;\bigl(u\ordW v\wedge v\ordW w\rightarrow u\ordW w\bigr)
 \]
@@ -68,7 +67,6 @@ the island with queue and vision added & $\Mm^{*}=(\Mm,\ordW,\mathcal O)$\\
 \begin{formalbox}{Order axioms}
 \begin{axiom}[Totality]\label{ax:o3}
 \plain{Any two different wolves are comparable: one is ahead of the other.}
-\uses{ax:o2}
 \[
 \forall u,v\in W\;\bigl(u\neq v\rightarrow u\ordW v\vee v\ordW u\bigr)
 \]
@@ -181,7 +179,7 @@ the island with queue and vision added & $\Mm^{*}=(\Mm,\ordW,\mathcal O)$\\
 \end{fitchproof}
 \end{formalbox}
 
-\chapter{The Structural Roadblock: Why Unordered Sets Cannot Schedule Turns}
+\chapter[The Structural Roadblock]{The Structural Roadblock: Why Unordered Sets Cannot Schedule Turns}
 \label{ch:roadblock}
 
 \section{Nobody can be chosen}
@@ -220,10 +218,10 @@ nobody or everybody & $\Eat(s)=\emptyset\ \vee\ \Eat(s)=W(s)$\\
 \syms{\St^{+}|\mathrm{Equiv}(\tau)}
 \plain{A turn rule that commutes with every reshuffling of the wolves.}
 \uses{def:sym_action,def:projections,lem:automorphism_invariance}
-\[
-\St^{+}:=\{\,s\in\St\mid W(s)\neq\emptyset\,\}\qquad
-\mathrm{Equiv}(\tau)\;:\Longleftrightarrow\;\tau\in W^{\St^{+}}\wedge\forall\pi\in\Sym(W)\;\forall s\in\St^{+}\;\bigl(\tau(\pi\cdot s)=\pi(\tau(s))\bigr)
-\]
+\begin{align*}
+\St^{+}&:=\{\,s\in\St\mid W(s)\neq\emptyset\,\}\\
+\mathrm{Equiv}(\tau)&:\Longleftrightarrow\;\tau\in W^{\St^{+}}\wedge\forall\pi\in\Sym(W)\;\forall s\in\St^{+}\;\bigl(\tau(\pi\cdot s)=\pi(\tau(s))\bigr)
+\end{align*}
 \end{definition}
 \end{formalbox}
 
@@ -274,7 +272,8 @@ nobody or everybody & $\Eat(s)=\emptyset\ \vee\ \Eat(s)=W(s)$\\
 \begin{align*}
 \forall\mathcal O\in\{\Oemp,\Oex,\Ocnt\}\;\forall\rho\;\Bigl[\;&\forall s\in\St\;\bigl(\Eat(s)=\emptyset\vee\Eat(s)=W(s)\bigr)\\
 \wedge\;&\bigl(\card{W}\geq2\rightarrow\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2\bigr)\\
-\wedge\;&\bigl(\card{W}\geq2\rightarrow\neg\exists\tau\,(\mathrm{Equiv}(\tau)\wedge\forall s\in\St^{+}\,(\Eat(s)\neq\emptyset\rightarrow\tau(s)\in\Eat(s)))\bigr)\;\Bigr]
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\neg\exists\tau\,(\mathrm{Equiv}(\tau)\\
+&\qquad\wedge\ \forall s\in\St^{+}\,(\Eat(s)\neq\emptyset\rightarrow\tau(s)\in\Eat(s)))\bigr)\;\Bigr]
 \end{align*}
 \end{corollary}
 \begin{fitchproof}
@@ -292,6 +291,6 @@ nobody or everybody & $\Eat(s)=\emptyset\ \vee\ \Eat(s)=W(s)$\\
 \fline{12}{\fa\,\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2}{9,10,11; Cases}
 \fline{13}{\fa\,\neg\exists\tau\,\mathrm{Equiv}(\tau)}{T\ref{thm:no_equivariant_scheduler}; MP 10}
 \fline{14}{\fa\,\neg\exists\tau\,(\mathrm{Equiv}(\tau)\wedge\ldots)}{13; MT}
-\fline{15}{\text{(a)}\wedge\text{(b)}\wedge\text{(c)}}{$\wedge$I 9,12,14; UG}
+\fline{15}{(9)\wedge(12)\wedge(14)}{$\wedge$I 9,12,14; UG}
 \end{fitchproof}
 \end{formalbox}
