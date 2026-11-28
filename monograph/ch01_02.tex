@@ -1,43 +1,42 @@
 \chapter*{Reader's Note}
 \addcontentsline{toc}{chapter}{Reader's Note}
 
-This book takes one well-known brain teaser, ninety-nine wolves and a sheep, and examines it the way a
-mathematician would: by writing down everything the puzzle assumes, and checking whether the famous answer
-still holds.
+This book looks hard at one famous brain teaser: ninety-nine wolves, one sheep, and the claim that the sheep
+survives. What it finds, in short, is that the famous answer is right, but only for a slightly different island
+than the one the riddle describes. Two things have to be added that the riddle never mentions. Finding out which
+two, and proving that nothing else is needed, takes thirteen chapters.
 
-It does, but only after two things are added that the puzzle never mentions. Finding out which two, and
-proving that nothing else is needed, takes thirteen chapters.
+\section*{Who it is for}
 
-\section*{What you need}
+Anyone who can follow ``If it rained, the street is wet. The street is dry. So it did not rain.'' No other
+background is assumed. Logic, sets, symmetry, deadlock and game theory arrive one at a time, each at the moment
+the puzzle runs into it.
 
-Nothing beyond everyday reasoning. If you can follow ``if it rained, the street is wet; the street is dry;
-so it did not rain,'' you can read all of it. Logic, sets, symmetry, deadlock and game theory arrive one at a
-time, each at the point where the puzzle first needs it.
+\section*{The cast}
 
-\section*{How a chapter goes}
+Most examples use the same four animals: the wolves Alpha, Beta and Gamma, and a sheep called Woolly. Three
+wolves are enough to show almost every idea, and few enough to draw on a napkin. Only once an idea is clear on the
+small island do we state it for any number of wolves.
 
-Each chapter takes one idea. It begins with a small situation that shows why the idea is needed, then a
-drawing, then the idea tried out on an island with two or three animals: the wolves Alpha, Beta and Gamma,
-and the sheep Woolly. A short dictionary between English and symbols comes next, and last the exact statement
-and its proof.
+\section*{From a story to a proof}
+
+Every chapter climbs the same way. It starts from a small story, draws it, works it out on the island, and ends
+with the exact statement and its proof.
 
 \sketchfig{mountain_map}{every chapter climbs from a story to a proof}{A hand-drawn mountain with a dashed trail climbing past five flags labelled a story, a drawing, a small case, a dictionary and the proof. Base camp is everyday intuition; the summit is the proof checked by a machine.}
 
-\section*{The boxes}
-
-The boxes with a blue header are the exact statements: Definition~4.1, Lemma~5.1, Theorem~8.1 and so on.
-They contain symbols and nothing else, and each uses only things defined before it. If a box looks like a
-wall of symbols, go back to the drawing and the small case above it. The box says the same thing, more
-precisely.
+The exact statements are the boxes with a blue header: Definition~4.1, Lemma~5.1, Theorem~8.1 and so on. They
+contain symbols and nothing else, and each uses only things defined before it. A box that looks like a wall of
+symbols says the same thing as the drawing and the small case just above it, only more precisely.
 
 \sketchalong{Keep paper and a pencil within reach. The boxes marked ``Grab a pencil'' ask you to draw or try
 something before reading on. Most of these ideas are easier to see with a pen than to take in by reading.}
 
 \section*{Checked by a machine}
 
-Every box has a twin in Lean~4, a proof assistant that checks each step of an argument and cannot be
-charmed by a nice story. The interactive reader shows the twin next to the statement, and lets you hover over
-any reference to see what it points to.
+Every box has a twin in Lean~4, a proof assistant that checks each step of an argument and cannot be charmed by a
+nice story. The interactive reader shows the twin next to the statement, and lets you hover over any reference to
+see what it points to.
 
 \section*{A word of honesty}
 
@@ -52,12 +51,12 @@ say something, please tell me.
 
 \section{The story}
 
-Imagine an island that is on no map: grassy, quiet, and home to ninety-nine wolves and one sheep. These are
-not ordinary wolves. Each is a perfect logician, and each wants two things, in this order: not to be eaten
-and, if it can be done safely, to eat the sheep.
+Imagine an island that is on no map: grassy, quiet, and home to ninety-nine wolves and one sheep. These are not
+ordinary wolves. Each is a perfect logician, and each wants two things, in this order: not to be eaten and, if it
+can be done safely, to eat the sheep.
 
-The island has one strange rule. A wolf that eats the sheep turns into a sheep itself, and is then just as
-edible as the original.
+The island has one strange rule. A wolf that eats the sheep turns into a sheep itself, and is then just as edible
+as the original. The sheep, asked for comment, has not replied.
 
 \sketchfig{island_map}{the island, with three of the wolves and the sheep, Woolly}{A hand-drawn island with three wolves named Alpha, Beta and Gamma, a sheep named Woolly, a patch of grass, and a note saying that ninety-six more very logical wolves live there too.}
 
@@ -78,8 +77,9 @@ From here on, \emph{wolf} stands for both wolves and tigers.
 
 \section{The textbook answer}
 
-The published solution works by shrinking the island until the problem becomes trivial, and then building
-back up.
+The published solution shrinks the island until the problem becomes trivial, and then builds back up one rung at
+a time. Mathematicians call this \emph{backward induction}, but the picture is simply a ladder you climb from the
+bottom.
 
 With one wolf, nothing can eat the wolf afterwards, so it eats.
 
@@ -91,28 +91,27 @@ Eating is safe, so one wolf eats.
 
 With four wolves, eating leads to the three-wolf island, where the new sheep is eaten. So nobody moves.
 
-The pattern is plain: an odd number of wolves means the sheep is eaten, an even number means it survives.
-With 99 wolves, the sheep is eaten; with 100, it is not. This is a backward induction: solve the smallest
-case, then climb one rung at a time.
+The pattern is plain: an odd number of wolves means the sheep is eaten, an even number means it survives. With 99
+wolves the sheep is eaten; with 100 it is not.
 
-\sketchalong{Draw the island with two wolves and a sheep. Who eats whom? Write your answer in the margin
-before reading on; Chapter~2 comes back to it.}
+\sketchalong{Draw the island with two wolves and a sheep. Who eats whom? Write your answer in the margin before
+reading on; Chapter~2 comes back to it.}
 
 \section{Two questions the answer skips}
 
-At first glance the argument looks airtight. Now picture the three-wolf island, with Alpha, Beta and Gamma,
-and let each wolf do the calculation at the same moment. Each thinks: ``If I eat, I become a sheep next to two
-wolves who will not dare touch me. Safe.''
+At first glance the argument looks airtight. Now picture the three-wolf island, with Alpha, Beta and Gamma, and let
+each wolf do the calculation at the same moment. Each thinks: ``If I eat, I become a sheep next to two wolves who
+will not dare touch me. Safe.''
 
 Alpha decides to eat. Beta decides to eat. Gamma decides to eat.
 
-The riddle says only one wolf can eat at a time. It never says which. The wolves are alike and see the same
-things, so they reach the same conclusion together, and nothing in the story lets them take turns. That is the
-first gap, and it is about \emph{who moves}.
+Three perfect logicians, three identical conclusions, one sheep. The riddle says only one wolf can eat at a time,
+but it never says which. The wolves are alike and see the same things, so they reach the same conclusion together,
+and nothing in the story lets them take turns. That is the first gap, and it is about \emph{who moves}.
 
-The second gap is quieter. Alpha's reasoning began with ``there are three of us.'' Being a perfect logician is
-not the same as having a census report. Nothing in the riddle says a wolf can count the other wolves, and
-without the count, the calculation cannot start. That gap is about \emph{what a wolf can know}.
+The second gap is quieter. Alpha's reasoning began with ``there are three of us.'' Being a perfect logician is not
+the same as having a census report. Nothing in the riddle says a wolf can count the other wolves, and without the
+count the calculation cannot start. That gap is about \emph{what a wolf can know}.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -125,15 +124,15 @@ A first mover among equals & ``One wolf at a time,'' but not which one\\
 \end{tabularx}
 \end{center}
 
-In mathematics a proof may only use ingredients that were actually in the problem. A solution that quietly
-relies on an unstated turn order, or an unstated wolf counter, has solved a different puzzle.
+In mathematics a proof may only use ingredients that were actually in the problem. A solution that quietly relies on
+an unstated turn order, or an unstated wolf counter, has solved a different puzzle.
 
 \section{What the rest of the book does}
 
 If we add an order of the wolves and an exact count in each wolf's view, the parity answer becomes a theorem
-(Chapter~12). Without the order, wolves that are exactly alike cannot select an eater at all (Chapter~8) and
-the island deadlocks (Chapter~10). With the order, but only an ``is anyone else alive?'' sensor, the sheep
-survives for every $n\ge 2$ (Chapter~9).
+(Chapter~12). Without the order, wolves that are exactly alike cannot select an eater at all (Chapter~8) and the
+island deadlocks (Chapter~10). With the order, but only an ``is anyone else alive?'' sensor, the sheep survives for
+every $n\ge 2$ (Chapter~9).
 
 To say any of this exactly, we first need a precise language. That is next.
 
@@ -143,41 +142,49 @@ To say any of this exactly, we first need a precise language. That is next.
 \section{Talking about talking}
 
 \beat{1}{A foul, described twice}
-A football referee describes a foul in ordinary words: ``He shoved him from behind, right in front of the
-whole stand.'' The match report says: \texttt{34', foul, number 7}.
+A football referee describes a foul in ordinary words: ``He shoved him from behind, right in front of the whole
+stand.'' The match report says: \texttt{34', foul, number 7}.
 
 The first version is vivid, and open to argument. The second is short, and a stranger can check it a year later.
 
-Mathematics uses both and keeps them apart. The referee's kind of language, the one this paragraph is written
-in, is called the \emph{meta-language}, $\mathcal L_{\mathrm{meta}}$. The match report's kind is the
-\emph{object language}, $\mathcal L_{\mathrm{obj}}$: the formulas in the boxed statements. A match report cannot
-say ``oh, come on,'' which is exactly why it can be trusted.
+Mathematics uses both and keeps them apart. The referee's kind of language, the one this paragraph is written in, is
+called the \emph{meta-language}, $\mathcal L_{\mathrm{meta}}$. The match report's kind is the \emph{object
+language}, $\mathcal L_{\mathrm{obj}}$: the formulas in the boxed statements. A match report cannot say ``oh, come
+on,'' which is exactly why it can be trusted.
 
-\beat{2}{Four sentences, four scenes}
-The four symbols this chapter needs are easiest to meet as scenes. In each one, the wolves with halos are the
-ones the sentence is about.
+\beat{2}{Four small words, four scenes}
+The symbols this chapter needs stand for four small words: \emph{every}, \emph{some}, \emph{exactly one} and
+\emph{the}. Each is easiest to meet as a scene. In every scene, the wolves with halos are the ones the sentence is
+about.
 
 \sketchfig{quantifiers}{every wolf ($\forall$), some wolf ($\exists$), exactly one wolf ($\exists!$), that very wolf ($\iota$)}{Four small boxes each showing three wolves. In the first all three wear halos, in the second two do, in the third exactly one does, and in the fourth an arrow points at the single haloed wolf.}
 
 \beat{3}{When ``one of them'' is not clear enough}
-Alpha and Beta share an island with Woolly. Take the sentence ``one of the wolves eats.''
+Alpha and Beta share an island with Woolly. Start with an easy sentence: ``every wolf waits.'' It is true exactly
+when Alpha waits and Beta waits. The symbol for ``every'' is $\forall$.
 
-Is it true when Alpha waits and Beta eats? Yes. When both wait? No. And when both eat? English hesitates. If
-``one'' means \emph{at least one}, the sentence is true. If it means \emph{exactly one}, it is false.
+Now take ``one of the wolves eats.'' Is it true when Alpha waits and Beta eats? Yes. When both wait? No. And when
+both eat? English hesitates. If ``one'' means \emph{at least one}, the sentence is true. If it means \emph{exactly
+one}, it is false.
 
-Both readings are natural, and a proof that slides from one to the other without noticing is broken. Symbols
-refuse to slide: $\exists$ means at least one, and $\exists!$ means exactly one. Written out, the second
-reads $\exists!\,w\in W\;(w\ \text{eats})$.
+Both readings are natural, and a proof that slides from one to the other without noticing is broken. Symbols refuse
+to slide: $\exists$ means at least one, and $\exists!$ means exactly one. Written out, the second reads
+$\exists!\,w\in W\;(w\ \text{eats})$.
 
-There are $2^2=4$ ways for the two wolves to choose between eating and waiting, few enough to list on a napkin.
+The smallest word is the sneakiest: ``the.'' ``The wolf that eats'' works when exactly one wolf eats. If both eat,
+it points at nobody in particular; if none eats, it points at nobody at all. So mathematicians allow ``the'' only
+when it works, and write $\iota x\,\varphi(x)$, ``the $x$ such that $\varphi$,'' under the condition that exactly
+one such $x$ exists. That is why ``the sheep'' is a fair phrase on this island: at every moment there is exactly one
+sheep, even when it is a former wolf.
 
-\sketchalong{List the four choices in a column. Beside each, mark whether ``at least one wolf eats'' holds, and
-whether ``exactly one wolf eats'' holds. The two columns disagree in exactly one row.}
+\sketchalong{Two wolves can each eat or wait, which makes $2^2=4$ choices. List them in a column. Beside each, mark
+whether ``at least one wolf eats'' holds, and whether ``exactly one wolf eats'' holds. The two columns disagree in
+exactly one row.}
 
-\beat{4}{A few more abbreviations}
-The upside-down A, $\forall$, is shorthand for ``for every single one,'' and $\exists$, a backwards E,
-stands for ``there exists.'' Writing ``the number of elements of a set'' each time would be tiresome, so it
-gets a short name, $\card{X}$. Here is the whole dictionary for this chapter.
+\beat{4}{Two more abbreviations}
+Two more badges make the boxes below readable. Counting elements comes up constantly, and ``the number of elements
+of a set'' is a mouthful, so it gets the short name $\card{X}$. And truth sometimes has to be turned into a number:
+$1$ if a claim holds and $0$ if it does not. Here is the whole dictionary for this chapter.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -196,9 +203,9 @@ $1$ if the claim holds, $0$ otherwise & $\iv{\varphi}$\\
 \end{center}
 
 \beat{5}{The five definitions}
-Five short boxes follow: what a function is, what ``exactly one'' means, how to name that one object, how to
-turn true and false into $1$ and $0$, and how to count. Each is a line or two of symbols; the dictionary above
-reads them aloud.
+Five short boxes follow: what a function is, what ``exactly one'' means, how to name that one object, how to turn
+true and false into $1$ and $0$, and how to count. Each is a line or two of symbols; the dictionary above reads them
+aloud.
 
 \begin{formalbox}{Function space}
 \begin{definition}[Function space]\label{def:function_space}
