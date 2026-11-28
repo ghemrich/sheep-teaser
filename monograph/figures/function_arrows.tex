@@ -1,0 +1,19 @@
+\sketchseed
+\newcommand{\fnpanel}[2]{% x offset, label
+  \begin{scope}[shift={(#1,0)}]
+    \node[sketchnode] (a) at (0,0.7) {Alpha}; \node[sketchnode] (b) at (0,-0.7) {Beta};
+    \node[sketchnode] (e) at (2.8,0.7) {eat}; \node[sketchnode] (w) at (2.8,-0.7) {wait};
+    \node[notefont] at (0,1.55) {$W$}; \node[notefont] at (2.8,1.55) {$Y$};
+    #2
+  \end{scope}}
+\begin{tikzpicture}
+  \fnpanel{0}{\draw[sketcharrow, SageGreen!70!black] (a) -- (w); \draw[sketcharrow, SageGreen!70!black] (b) -- (e);
+    \node[tag, draw=SageGreen, fill=SageGreen!15] at (1.4,-1.75) {one arrow from every wolf};
+    \draw[SageGreen!70!black, line width=1.6pt, line cap=round] (1.1,-2.45) -- (1.3,-2.7) -- (1.75,-2.2);}
+  \fnpanel{6.4}{\draw[sketcharrow, CrimsonRed] (a) -- (e); \draw[sketcharrow, CrimsonRed] (a) -- (w); \draw[sketcharrow, CrimsonRed] (b) -- (w);
+    \node[tag, draw=CrimsonRed, fill=CrimsonRed!10] at (1.4,-1.75) {two arrows from Alpha};
+    \draw[CrimsonRed, line width=1.6pt, line cap=round] (1.1,-2.2) -- (1.6,-2.7) (1.1,-2.7) -- (1.6,-2.2);}
+  \fnpanel{12.8}{\draw[sketcharrow, CrimsonRed] (a) -- (e);
+    \node[tag, draw=CrimsonRed, fill=CrimsonRed!10] at (1.4,-1.75) {no arrow from Beta};
+    \draw[CrimsonRed, line width=1.6pt, line cap=round] (1.1,-2.2) -- (1.6,-2.7) (1.1,-2.7) -- (1.6,-2.2);}
+\end{tikzpicture}

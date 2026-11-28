@@ -1,0 +1,14 @@
+\sketchseed
+\begin{tikzpicture}
+  \foreach \c/\a/\b in {1/waits/waits, 2/eats/waits, 3/waits/eats, 4/eats/eats} {
+    \pgfmathsetmacro{\x}{(\c-1)*3.5+1.9}
+    \draw[pencildraw, fill=white] (\x-1.55,-0.7) rectangle (\x+1.55,1.9);
+    \wolf{\x-0.75,0.4}{Alpha}\wolf{\x+0.75,0.4}{Beta}
+    \node[tag] at (\x-0.75,1.35) {\a}; \node[tag] at (\x+0.75,1.35) {\b};
+    \node[notefont] at (\x,2.2) {situation \c};
+    \draw[pen] (\x-0.2,-1.65) rectangle (\x+0.2,-1.25);
+    \draw[pen] (\x-0.2,-2.55) rectangle (\x+0.2,-2.15);
+  }
+  \node[notefont, anchor=east, text width=2.4cm, align=right] at (0.1,-1.45) {at least one wolf eats?};
+  \node[notefont, anchor=east, text width=2.4cm, align=right] at (0.1,-2.35) {exactly one wolf eats?};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\sketchseed
+\begin{tikzpicture}
+  % card 1: words
+  \draw[pencildraw, fill=white] (-2.0,-1.3) rectangle (2.0,1.3);
+  \node[inkfont, text width=3.2cm, align=center] at (0,0) {``Exactly one wolf eats.''};
+  \node[notefont] at (0,1.65) {words};
+  % card 2: picture
+  \draw[pencildraw, fill=white] (4.0,-1.3) rectangle (8.8,1.3);
+  \wolf{4.9,0.0}{Alpha}\wolf{6.4,0.0}{Beta}\wolf{7.9,0.0}{Gamma}
+  \draw[hl] (6.4,0.12) ellipse (0.5 and 0.7);
+  \node[tag] at (4.9,0.95) {waits}; \node[tag] at (6.4,1.02) {eats}; \node[tag] at (7.9,0.95) {waits};
+  \node[notefont] at (6.4,1.65) {a picture};
+  % card 3: symbols
+  \draw[pencildraw, fill=white] (10.8,-1.3) rectangle (15.6,1.3);
+  \node at (13.2,0) {$\exists!\,w\in W\;(w\ \text{eats})$};
+  \node[notefont] at (13.2,1.65) {symbols};
+  % arrows between cards
+  \draw[sketcharrow, PencilGray, {Stealth}-{Stealth}] (2.15,0.35) -- (3.85,0.35);
+  \node[notefont] at (3.0,0.75) {draw it};
+  \draw[sketcharrow, PencilGray, {Stealth}-{Stealth}] (8.95,0.35) -- (10.65,0.35);
+  \node[notefont] at (9.8,0.75) {write it};
+  % way back
+  \draw[sketcharrow, SageGreen!70!black] (13.2,-1.5) to[out=-90,in=-90,looseness=0.55] (0,-1.5);
+  \node[notefont, text width=7cm, align=center] at (6.6,-3.05) {read it aloud: ``there is exactly one wolf $w$ in $W$ who eats''};
+\end{tikzpicture}
