@@ -3,33 +3,34 @@
 
 \section{When is backward induction allowed to run?}
 
-\beat{Beat 1 --- The Human Hook}{beat:game1}
-Backward induction is a recipe, and every recipe needs ingredients. Picture solving a board game from
-the last move backwards: ``if we reach this position, the player to move would choose $\ldots$''
-That sentence only makes sense if (i) the position says \emph{who} is to move, and (ii) that player
-\emph{knows which position it is}. The first requirement is called \textbf{single mover}, the second
-\textbf{perfect information}. This chapter checks, with a proof, exactly when the island has both.
+\beat{1}{What a recipe needs}
+Backward induction is a recipe, and every recipe needs ingredients. Picture solving a board game from its last
+move backwards: ``if we reach this position, the player to move would choose $\ldots$''
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:game2}
-Left: what the puzzle text gives us, a cloud of positions with no known mover. Right: what backward induction needs, a tree with a named mover at every node.
+That sentence makes sense only if two things hold. The position must say \emph{who} is to move, and that player
+must \emph{know which position it is}. The first is called \textbf{single mover}, the second \textbf{perfect
+information}. This chapter proves exactly when the island satisfies both.
+
+\beat{2}{A cloud and a tree}
+Left: what the puzzle text gives, a cloud of positions with no known mover. Right: what backward induction needs, a tree with a named mover at every node.
 
 \sketchfig{cloud_vs_tree}{an unlabelled cloud versus an ordered game tree}{On the left, a cloud contains five boxes each reading mover question mark. On the right, a tree whose root says mover w one, with children saying mover w two and below them mover w three, branches labelled eat and wait.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:game3}
-With tickets Alpha $\prec$ Beta $\prec$ Gamma, the game is a path: Alpha moves with three wolves
-alive, then Beta with two, then Gamma with one. Alpha is the mover at the first position, and the
-three positions are different states.
+\beat{3}{Three wolves and three views}
+With tickets Alpha $\prec$ Beta $\prec$ Gamma, the game is a path: Alpha moves with three wolves alive, then
+Beta with two, then Gamma with one. Alpha is the mover at the first position, and the three positions are
+different states.
 
-Does Alpha know which position it is at? With the head-count view, yes: it sees $3$. With the
-existence sensor it sees ``yes,'' and Beta, one step later, also sees ``yes,'' so the positions blur
-together and perfect information fails. For $n=2$ the existence sensor still suffices, since its
-values $1$ and $0$ differ; for $n\geq3$ only the count works.
+Does Alpha know which position it is at? With the head-count view, yes: it sees $3$. With the motion detector it
+sees ``yes,'' and Beta, one step later, also sees ``yes.'' The two positions blur together, and perfect
+information fails. For two wolves the motion detector still suffices, since its values $1$ and $0$ differ; from
+three wolves on, only the count works.
 
-\sketchalong{Draw the three-wolf path and write under each position what the existence sensor shows. Notice which two look alike.}
+\sketchalong{Draw the three-wolf path. Under each position write what the motion detector shows. Which two look alike?}
 
-\beat{Beat 4 --- The Friendly Translation}{beat:game4}
-A game tree $\Gamma$ is a map of positions with a mover on each. ``The mover knows where it is''
-becomes ``every information set is a single position.''
+\beat{4}{Describing a game in symbols}
+A game tree $\Gamma$ is a map of positions with a mover on each. ``The mover knows where it is'' becomes
+``every information set is a single position.''
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -48,7 +49,7 @@ the vision tells all head-counts apart & $\mathcal O\succeq\Ocnt$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:game5}
+\beat{5}{Admissibility, exactly}
 Six definitions, two lemmas, and Theorem~11.1: backward induction is defined exactly when the island has a queue and the vision resolves the count.
 
 \begin{formalbox}{Game tree}
@@ -179,7 +180,7 @@ D_{\tau}&:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\ma
 \end{fitchproof}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: it proves an if-and-only-if in two halves. Lines 2--15 handle the forward direction (no queue or no count leads to a crash) and lines 16--25 build the program for the backward direction.}
+\proofhint{Read it like code: an if-and-only-if is two programs. Lines 2--15 handle the forward direction (no queue or no count means a crash), and lines 16--25 build the program for the other direction.}
 
 \begin{formalbox}{When backward induction can run}
 \begin{theorem}[Admissibility equivalence]\label{thm:bi_admissibility_iff}
@@ -219,36 +220,40 @@ D_{\tau}&:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\ma
 \end{fitchproof}
 \end{formalbox}
 
+This is the sharp form of the book's central claim. The textbook solution is legitimate if and only if the puzzle is extended with a queue and with a head-count, and with nothing less.
+
+
 
 \chapter[Inside the Wolf's Mind and the Regime Map]{Inside the Wolf's Mind and the Complete Regime Map}
 \label{ch:regimes}
 
 \section{Running the induction the wolves would run}
 
-\beat{Beat 1 --- The Human Hook}{beat:reg1}
-Now that the recipe is allowed to run, let us run it. Each wolf asks one polite question: ``if I
-eat, how will I end up, and is that better than staying a wolf?'' The answer depends only on the
-number of wolves, because the next mover will ask the very same question with one fewer.
-The result is the famous parity pattern, but now as a theorem and not just as a pattern.
+\beat{1}{Running the recipe}
+With the recipe now allowed to run, we can run it. Each wolf asks one question: ``If I eat, how will I end up,
+and is that better than staying a wolf?'' The answer depends only on the number of wolves, because the next
+mover will ask the very same question with one fewer.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:reg2}
-A domino chain of decisions: if wolf number $k$ waits, wolf number $k+1$ eats. Push the first domino and
-watch the pattern run all the way to the hundredth.
+The result is the famous parity pattern, now as a theorem and not just as a pattern.
+
+\beat{2}{A chain of dominoes}
+If wolf number $k$ waits, wolf number $k+1$ safely eats. Push the first domino and the pattern runs all the way to the hundredth.
 
 \sketchfig{domino_chain}{the induction as a chain of dominoes}{A row of dominoes labelled with the number of wolves alive: one, two, three, four, five, an ellipsis, ninety-nine and one hundred. They alternate between the green decision eat and the gold decision wait, starting with eat for one wolf. An arrow marks the one lone wolf as the first domino.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:reg3}
-\emph{One wolf} (Alpha): eating ends with Alpha as the sheep and nobody left to eat it, the best outcome, so it eats.
+\beat{3}{One, two and three wolves}
+\emph{One wolf} (Alpha): eating ends with Alpha as the sheep and nobody left to eat it, the best possible outcome,
+so it eats.
 
-\emph{Two wolves} (Alpha, Beta): if Alpha eats, Beta (the only wolf) eats Alpha, so Alpha ends up eaten and waits.
+\emph{Two wolves} (Alpha, Beta): if Alpha eats, Beta, the only wolf, eats Alpha. So Alpha waits.
 
-\emph{Three wolves}: if Alpha eats, Beta and Gamma remain, and the two-wolf case says nobody eats.
-Alpha ends as a safe sheep and eats.
+\emph{Three wolves}: if Alpha eats, Beta and Gamma remain, and the two-wolf case says nobody eats. Alpha ends as
+a safe sheep, so it eats.
 
-The sequence of decisions is eat, wait, eat, wait, $\ldots$ In this induction a wolf that waits ends
-the game: the next wolf in the queue sees the same head-count and would wait too.
+The decisions run eat, wait, eat, wait, $\ldots$ In this induction a wolf that waits ends the game: the next
+wolf in the queue sees the same head-count and would wait too.
 
-Which of these four regimes you are in depends on which of the two extensions you accept.
+Which of these patterns you get depends on which of the two extra ingredients you accept.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -263,11 +268,11 @@ $\mathrm{R}_4$ & present & $\Oemp$ & blind wolves; the sheep is never eaten\\
 \end{tabularx}
 \end{center}
 
-\sketchalong{Which regime is the original textbook solution secretly assuming? (Hint: it is the only one where the sheep dies on odd numbers.)}
+\sketchalong{Which regime does the original textbook solution secretly assume? Only one of the four lets the sheep die on odd numbers.}
 
-\beat{Beat 4 --- The Friendly Translation}{beat:reg4}
-Instead of ``what a wolf ends up as if it eats or waits'' we write $\Phi$; instead of ``what a rational
-wolf decides'' we write $\mathrm{dec}$. Odd and even become a remainder after division by two.
+\beat{4}{Eating, waiting and remainders}
+What a wolf ends up as, if it eats or waits with $k$ wolves around, is written $\Phi$. What a rational wolf
+decides is $\mathrm{dec}$. ``Odd'' and ``even'' become a remainder after dividing by two.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -284,8 +289,9 @@ $k$ leaves remainder 1 when divided by 2 & $k\bmod2=1$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:reg5}
-The summit of the book: the evaluator, a recurrence, Theorem~12.1 (internal parity), the scheduled run, Lemma~12.2, the regime map, and Theorem~12.2 (the full classification).
+\beat{5}{Parity and the four regimes, exactly}
+The last stretch: the evaluator, a recurrence, Theorem~12.1 (internal parity), the scheduled run, Lemma~12.2, the
+regime map, and Theorem~12.2, the full classification.
 
 \begin{formalbox}{Internal outcome evaluator}
 \begin{definition}[Outcome evaluator and rational choice]\label{def:outcome_evaluator}
@@ -321,7 +327,7 @@ The summit of the book: the evaluator, a recurrence, Theorem~12.1 (internal pari
 \end{fitchproof}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: this is a plain loop invariant. Line 2 initializes it, line 3 assumes it for $k$, lines 4--7 show it still holds for $k+1$, and line 8 concludes it for every $k$.}
+\proofhint{Read it like code: this is a plain loop invariant. Line 2 initializes it, line 3 assumes it for $k$, lines 4--7 show it still holds for $k+1$, and line 8 concludes it for every $k$.}
 
 \begin{formalbox}{The parity theorem}
 \begin{theorem}[Internal parity]\label{thm:internal_parity}
@@ -342,6 +348,9 @@ The summit of the book: the evaluator, a recurrence, Theorem~12.1 (internal pari
 \fline{8}{\forall k\geq1\,(\mathrm{dec}(k)=\EAT\leftrightarrow k\bmod2=1)}{IND 2,3--7}
 \end{fitchproof}
 \end{formalbox}
+
+There it is: with a queue and a head-count, a rational wolf eats exactly when the number of wolves is odd. The textbook pattern is a theorem, with its two extra ingredients in plain sight.
+
 
 \begin{formalbox}{Outcome of the scheduled run}
 \begin{definition}[Scheduled run and eaten sheep]\label{def:scheduled_run}
@@ -424,3 +433,6 @@ The summit of the book: the evaluator, a recurrence, Theorem~12.1 (internal pari
 \fline{17}{(3)\wedge(4)\wedge(8)\wedge(12)\wedge(16)}{$\wedge$I; CP; UG}
 \end{fitchproof}
 \end{formalbox}
+
+That closes the circle. The puzzle as written is the first row, with no order and no game. Add an order and a count and you get the textbook parity; keep the order but weaken the senses, and the sheep lives.
+

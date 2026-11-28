@@ -165,7 +165,7 @@
       case 'figure':
         return (
           '<figure class="sketch"><img src="' + esc(b.src) + '" alt="' + esc(b.alt) + '">' +
-          '<figcaption>Sketch: ' + renderMath(b.caption, { unescape: true }) + '</figcaption></figure>'
+          '<figcaption>' + renderMath(b.caption, { unescape: true }) + '</figcaption></figure>'
         );
       case 'sketch':
         return '<aside class="sketchalong"><strong>Grab a pencil</strong> ' + renderMath(b.html, { unescape: true }) + '</aside>';

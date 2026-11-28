@@ -3,6 +3,21 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [0.3.0] - 2026-11-28
+
+### Changed
+- Rewrote the human layer again. The first upgrade described itself ("a gym", "detective hats", "I promise") and printed
+  the writer's scaffolding as headings; this one shows the tone instead: concrete scenes, direct sentences, characters who
+  talk, the reader's own doubts as the next section, a failed naive attempt before each tool, and a plain-words paragraph
+  after each key result.
+- Part headings now say what the part is about; the part number is a hidden marker (`\beat{n}{Heading}`).
+- Figure captions are plain; the mountain map is labelled with what the reader meets, not with beat names.
+- Formal layer unchanged (66 blocks byte-identical to v0.1.0).
+
+### Added
+- `docs/reference/`: the sample text used as the register reference. `docs/STYLE.md` rewritten around "show, never announce".
+- Audit: rejects text that describes itself or prints writer-scaffolding (`META_PHRASES`).
+
 ## [0.2.1] - 2026-11-28
 
 ### Added

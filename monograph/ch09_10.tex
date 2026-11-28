@@ -3,29 +3,31 @@
 
 \section{Eating only when nobody can bite back}
 
-\beat{Beat 1 --- The Human Hook}{beat:last1}
-You are hiking through fog. You can see only a hint of the path, and the cliff may or may not be
-there. A careful hiker asks: in \emph{every} situation that looks like mine, is this step safe?
-If the answer is ever ``no,'' the careful hiker waits for better weather. That is worst-case
-(or maximin) reasoning: judge a choice by the worst situation your information still allows.
+\beat{1}{Deciding in fog}
+You are walking along a mountain path in thick fog. You can see only a hint of the way ahead, and the next step
+may or may not be a cliff. A careful hiker asks: in \emph{every} situation that looks like mine, is this step
+safe? If the answer is ever ``no,'' the careful hiker waits.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:last2}
-Gamma's view through the fog. ``Yes, another wolf exists'' fits two wolves, three, or ninety-nine. ``No'' fits exactly one situation.
+That is worst-case reasoning, also called maximin: judge a choice by the worst situation your information still
+allows.
+
+\beat{2}{What the fog hides}
+Gamma sees only a hint. ``Yes, another wolf exists'' fits two wolves, three, or ninety-nine. ``No'' fits exactly one situation.
 
 \sketchfig{fog_bubbles}{the cloud of situations that look the same to Gamma}{A wolf named Gamma with glasses sees the signal another wolf yes. A large grey cloud contains three situations, with two, three and ninety-nine wolves, labelled as the information set for yes. A separate small green cloud holds the single situation of one wolf, labelled as the information set for no.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:last3}
-Gamma sees only whether another wolf is alive ($\Oex$). With Alpha and Beta alive, the hint reads
-``yes.'' Among the situations that read ``yes,'' some get Gamma eaten after eating, so Gamma waits.
+\beat{3}{Gamma's decision}
+Suppose Gamma has only the motion detector ($\Oex$). With Alpha and Beta alive, the hint reads ``yes.'' Among the
+situations that read ``yes,'' some leave a wolf behind to eat Gamma after it eats. So Gamma waits.
 
-Alpha and Beta reason the same way, so everyone waits. If Alpha and Beta had been eaten earlier, the
-hint would read ``no,'' every situation that reads ``no'' leaves Gamma alone, and eating is safe: Gamma eats.
-The policy ``eat if and only if you are alone'' is the \textbf{last-wolf rule}.
+Alpha and Beta reason the same way, so everyone waits. If Alpha and Beta had been eaten earlier, the hint would
+read ``no,'' every situation that reads ``no'' leaves Gamma alone, and eating is safe: Gamma eats. The policy
+``eat if and only if you are alone'' is called the \textbf{last-wolf rule}.
 
-\beat{Beat 4 --- The Friendly Translation}{beat:last4}
-The cloud in the sketch is what logicians call an \emph{information set}: all the situations that look
-identical from the inside. We write it $\mathcal K_w(v)$ and read it as ``the fog bubble of wolf $w$ when
-it sees $v$.''
+\beat{4}{A name for the cloud}
+The cloud in the drawing has a name: an \emph{information set}, the collection of all situations that look
+identical from the inside. It is written $\mathcal K_w(v)$ and read as the fog bubble of wolf $w$ when it
+sees $v$.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -42,8 +44,8 @@ states reachable when everybody follows $\rho$ & $\Reach_{\rho}$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:last5}
-Five definitions, a lemma about fog bubbles, and Theorem~9.1: the last-wolf rule is the only safe one.
+\beat{5}{The last-wolf rule, exactly}
+Five definitions, a lemma about the fog bubbles, and Theorem~9.1: the last-wolf rule is the only safe one.
 
 \begin{formalbox}{Information sets}
 \begin{definition}[Information set]\label{def:info_set}
@@ -128,7 +130,7 @@ Five definitions, a lemma about fog bubbles, and Theorem~9.1: the last-wolf rule
 \end{fitchproof}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: lines 2--9 prove the rule is safe, lines 10--13 prove no other safe rule exists, and lines 14--21 run the rule and observe that nothing ever happens.}
+\proofhint{Read it like code: lines 2--9 prove the rule is safe, lines 10--13 prove no other safe rule exists, and lines 14--21 run the rule and observe that nothing ever happens.}
 
 \begin{formalbox}{Optimality of the last-wolf rule}
 \begin{theorem}[Last-wolf optimality]\label{thm:last_wolf_optimality}
@@ -166,37 +168,39 @@ Five definitions, a lemma about fog bubbles, and Theorem~9.1: the last-wolf rule
 \end{fitchproof}
 \end{formalbox}
 
+So with this much vision, a careful wolf eats only when it is alone, and with two or more wolves nobody ever is. The sheep is never eaten, for odd numbers of wolves as well as even.
+
+
 
 \chapter[The Four Traps of Paralysis]{The Four Traps of Paralysis: Coffman Deadlock, Starvation and Collision}
 \label{ch:deadlock}
 
 \section{Everybody waits for everybody}
 
-\beat{Beat 1 --- The Human Hook}{beat:dead1}
-You know the four-way stop where every driver insists on being polite? Everyone waves everyone
-else through, nobody moves, and a cyclist sneaks past. Computer scientists call such a standoff a
-\emph{deadlock} and have a checklist of four conditions (Coffman's conditions) that make it possible.
-All four hold on the island.
+\beat{1}{The four-way stop}
+At a four-way stop where every driver is polite, everyone waves everyone else through, nobody moves, and a
+cyclist sneaks past. Computer scientists call a standoff like this a \emph{deadlock}. In 1971 Coffman, Elphick
+and Shoshani listed four conditions that make one possible. All four hold on the island.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:dead2}
-Three wolves, every one waiting for every other. Then the fork in the road: with grass, or without.
+\beat{2}{A standoff and a fork}
+Three wolves, each waiting for every other. Then the fork in the road: with grass or without.
 
 \sketchfig{standoff_circle}{the wait-for graph of three wolves: everyone waits for everyone}{Three wolves arranged in a triangle. Red arrows point in both directions between each pair, meaning each waits for each of the others.}
 
 \sketchfig{grass_fork}{what waiting costs decides how the standoff ends}{A tree starting from everyone waits for everyone. With grass, waiting is free and the wolves wait forever in eternal deadlock. Without grass, waiting means starving, which leads either to all wolves starving together while the sheep lives, or to all eating at once, which is a collision.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:dead3}
-Alpha and Beta follow the last-wolf rule. Each sees company, so each waits. Draw an arrow from a
-waiting wolf to every other wolf whose action could change its mind: Alpha$\to$Beta and
-Beta$\to$Alpha. There is a cycle, and nobody can break it.
+\beat{3}{Alpha and Beta, waiting}
+Alpha and Beta follow the last-wolf rule. Each sees company, so each waits. Draw an arrow from a waiting wolf to
+every other wolf whose action could change its mind: Alpha to Beta, and Beta to Alpha. There is a cycle, and
+nobody can break it.
 
-Without grass, waiting means starving, and then two things can happen. Either all the wolves starve
-together, or all of them eat anyway, which the one-eater-at-a-time rule forbids.
+Without grass, waiting means starving, and one of two things happens. Either all the wolves starve together, or
+all of them eat anyway, which the rule ``one eater at a time'' forbids.
 
-\beat{Beat 4 --- The Friendly Translation}{beat:dead4}
-The four traps have friendly nicknames: each wolf owns its own state (``mine!''), keeps it while it
-waits (``I am not moving''), cannot be forced to eat (``you can't make me''), and waits in a circle
-(``after you''---``no, after you'').
+\beat{4}{Four conditions, four nicknames}
+Each of the four conditions has an everyday nickname: each wolf owns its own state (``mine''), keeps it while it
+waits (``I am not moving''), cannot be forced to eat (``you cannot make me''), and waits in a circle (``after
+you'' --- ``no, after you'').
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -215,8 +219,9 @@ starved & $\STARVED$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:dead5}
-Two definitions, two lemmas, Theorem~10.1 (deadlock with grass), a third definition, and Theorem~10.2 (starvation or collision without grass).
+\beat{5}{The traps, exactly}
+Two definitions, two lemmas, Theorem~10.1 (deadlock with grass), a third definition, and Theorem~10.2
+(starvation or collision without grass).
 
 \begin{formalbox}{Wait-for graph}
 \begin{definition}[Wait-for graph]\label{def:wait_for_graph}
@@ -287,7 +292,7 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \end{fitchproof}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: it calls earlier results as library functions: line 2 comes from Theorem~9.1, line 6 from Lemma~10.1, line 7 from Lemma~10.2.}
+\proofhint{Read it like code: it calls earlier results as library functions. Line 2 comes from Theorem~9.1, line 6 from Lemma~10.1, line 7 from Lemma~10.2.}
 
 \begin{formalbox}{Deadlock with grass}
 \begin{theorem}[Coffman deadlock with grass]\label{thm:coffman_deadlock_with_grass}
@@ -312,6 +317,9 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \fline{11}{\forall s\in\Reach_{\rho_{\mathrm{last}}}\,(\ldots)}{UG 3--10}
 \end{fitchproof}
 \end{formalbox}
+
+In plain words: with grass, waiting costs nothing, so the standoff lasts forever and the sheep is never eaten.
+
 
 \begin{formalbox}{Without grass}
 \begin{definition}[Grassless model]\label{def:grassless_model}
@@ -351,3 +359,6 @@ E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,
 \fline{11}{(7)\wedge(10)}{CP 3--7, 8--10; $\wedge$I}
 \end{fitchproof}
 \end{formalbox}
+
+And without grass the standoff cannot last, but it does not end well either: the wolves starve together, or they all lunge and the single-eater rule is broken. Neither outcome is a clean eating.
+
