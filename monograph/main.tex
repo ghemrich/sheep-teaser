@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{array,tabularx,booktabs}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+
+\definecolor{boxbg}{RGB}{248,249,252}
+\definecolor{boxframe}{RGB}{60,80,120}
+\definecolor{proofbar}{RGB}{90,105,135}
+
+\newtcolorbox{formalbox}[2][]{
+  colback=boxbg, colframe=boxframe, boxrule=0.6pt, arc=2pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries\small, title={#2}, #1
+}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{axiom}{Axiom}[chapter]
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{corollary}{Corollary}[chapter]
+
+% Compact, non-overlapping Fitch-style deduction environment
+\newenvironment{fitchproof}{%
+  \par\medskip\noindent
+  \begingroup\small
+  \renewcommand{\arraystretch}{1.15}%
+  \begin{tabular}{@{}r@{\;\;}p{0.62\textwidth}@{\hfill}r@{}}
+}{%
+  \end{tabular}\par\endgroup\medskip
+}
+\newcommand{\fline}[3]{%
+  \texttt{\scriptsize #1.} & $#2$ & \texttt{\footnotesize #3} \\
+}
+\newcommand{\fsub}[1]{\multicolumn{3}{@{}l@{}}{\hspace{1.4em}\color{proofbar}\rule{1pt}{1.8ex}\hspace{0.5em}\scriptsize\textit{#1}}\\}
+
+% ---------------------------------------------------------------------------
+% Project macros (see monograph/macros.tex)
+% ---------------------------------------------------------------------------
+\input{macros}
+
+\hypersetup{colorlinks=true,linkcolor=boxframe,urlcolor=boxframe,citecolor=boxframe}
+
+\title{\textbf{Wolves, Sheep, and Symmetry}\\[0.4em]\Large A Formal Reconstruction}
+\author{Gabor Hemrich}
+\date{\today}
+
+\begin{document}
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+
+\input{ch01_02}
+
+\end{document}

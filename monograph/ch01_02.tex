@@ -1,0 +1,184 @@
+\chapter*{Reader's Note: A Mental Gym for Formal Thinking}
+\addcontentsline{toc}{chapter}{Reader's Note: A Mental Gym for Formal Thinking}
+
+This book is not an encyclopedia. It is a workout.
+
+You are going to take one famous brain teaser, the island with the wolves and the sheep, and
+train a muscle that most puzzle books never touch: the ability to say \emph{exactly} what a
+claim assumes. Along the way you will meet logic, sets, symmetry, deadlock and game theory,
+each introduced at the moment you need it and not a page earlier.
+
+Every concept follows the same four beats.
+\begin{enumerate}
+  \item \textbf{Intuition and analogy.} An everyday picture of why the tool exists.
+  \item \textbf{Toy sandbox.} The idea worked out on a tiny island with named animals:
+        the wolves \emph{Alpha}, \emph{Beta} and \emph{Gamma}, and the sheep \emph{Woolly}.
+  \item \textbf{Translation dictionary.} A two-column table from plain English to symbols.
+  \item \textbf{Formal statement and Fitch proof.} Definitions, axioms, lemmas and theorems
+        in a boxed, purely symbolic style. No sentences live inside the boxes; every proof
+        line carries the rule and the lines it uses.
+\end{enumerate}
+If a box looks intimidating, go back one beat. The dictionary tells you what every symbol
+means, and the sandbox tells you what it is for.
+
+Boxed items are numbered per chapter (Definition~4.3, Lemma~5.1, Theorem~8.1) and refer only
+to items that appear earlier. Nothing is used before it is defined. A machine-checked
+Lean~4 version of every boxed item accompanies this book, and an interactive reader lets you hover
+over any reference to see the statement it points to.
+
+\chapter{The Island, The Riddle, and Common Sense}
+\label{ch:island}
+
+\section{Two versions of one riddle}
+
+\paragraph{Version A.}
+There are 99 wolves and 1 sheep. A wolf turns into a sheep after eating a sheep. Every wolf
+wants to eat a sheep but does not want to be eaten, and every wolf is a logician. What happens?
+
+\paragraph{Version B.}
+One hundred tigers and one sheep are put on a magic island that only has grass. Tigers can eat
+grass, but they would rather eat sheep. Each time only one tiger can eat one sheep, and that
+tiger itself becomes a sheep after it eats the sheep. All tigers are smart and perfectly
+rational and want to survive. Will the sheep be eaten?
+
+Version~B is from Xinfeng Zhou, \emph{A Practical Guide to Quantitative Finance Interviews}.
+To keep the text short, \emph{wolf} stands for both wolves and tigers from here on.
+
+\section{The textbook answer}
+
+The published solution works case by case.
+With one wolf, nobody can eat it afterwards, so it eats.
+With two wolves, whoever eats becomes the one sheep on an island with exactly one wolf, and
+that wolf eats it; so neither eats and the sheep lives.
+With three wolves, a wolf that eats becomes the sheep in the two-wolf situation, where nobody
+eats; so eating is safe, and the sheep is eaten.
+The pattern repeats: \emph{an odd number of wolves means the sheep is eaten, an even number
+means it survives}. For 100 wolves the sheep survives.
+
+It is a lovely argument. It is also a backward induction: solve the smallest case, then
+build upwards.
+
+\section{Two things the argument quietly uses}
+
+Read the argument again and ask what each wolf must be able to do.
+
+\begin{enumerate}
+  \item \textbf{Know the count.} A wolf reasons ``if I eat, I become the sheep among $n-1$
+        wolves.'' It must therefore know $n$. The riddle says the wolves are logicians; it does
+        not say they can count each other. Being clever does not create information.
+  \item \textbf{Know who moves.} The solution says ``the wolf that realizes this first eats.''
+        But all wolves are alike and see the same thing, so they all reach the same conclusion.
+        If that conclusion is ``eat'', ninety-nine wolves want to eat and only one can. Something
+        has to pick the one. The riddle says only \emph{one wolf at a time can eat}; it does not
+        say \emph{which}, or \emph{when}.
+\end{enumerate}
+
+These are not nitpicks. They are two independent gaps, one about \emph{structure} (an order on
+the wolves) and one about \emph{knowledge} (what a wolf can observe). The rest of this book
+turns this paragraph into theorems.
+
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{What the argument uses} & \textbf{What the riddle gives}\\
+\midrule
+The number of wolves, $n$ & Nothing about what a wolf can see\\
+A first mover among equals & ``One wolf at a time'', but not which one\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What we will prove}
+
+Under two explicit extensions, an \emph{order of the wolves} and \emph{an exact count in each
+wolf's view}, the parity answer is a theorem (Chapter~12). Without the order, symmetric wolves
+cannot select an eater at all (Chapter~8) and the island deadlocks (Chapter~10). With the order
+but only an ``is anybody else alive?'' sensor, the sheep survives for every $n\ge 2$
+(Chapter~9). To say any of this without hand-waving, we first need a language.
+
+\chapter{Two Worlds of Language}
+\label{ch:language}
+
+\section{Talking about talking}
+
+\beat{Beat 1 --- Intuition}{beat:lang1}
+When a referee explains a game, she uses ordinary language. When a player writes a move on the
+scorecard, he uses a notation with fixed rules. The first is the \emph{meta-language}
+$\mathcal L_{\mathrm{meta}}$ (this prose); the second is the \emph{object language}
+$\mathcal L_{\mathrm{obj}}$ (the boxed formulas). Boxed items are object language only.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:lang2}
+Alpha and Beta share an island with Woolly. The wolves are the set $W=\{\mathrm{Alpha},\mathrm{Beta}\}$.
+A \emph{function} assigns each wolf a decision: Alpha $\mapsto$ wait, Beta $\mapsto$ eat is one
+element of the set of all such assignments, which has $2^2=4$ members. The statement ``there is
+exactly one wolf that eats'' is a quantified claim: $\exists!\,w\in W\;(\text{$w$ eats})$.
+It is true of the assignment above and false of the assignment where both eat.
+
+\beat{Beat 3 --- Dictionary}{beat:lang3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+for every / for all & $\forall$\\
+there is some & $\exists$\\
+there is exactly one & $\exists!$\\
+the unique thing such that & $\iota x\,\varphi(x)$\\
+all functions from $X$ to $Y$ & $Y^X$\\
+the number of elements of $X$ & $\card{X}$\\
+$1$ if the claim holds, $0$ otherwise & $\iv{\varphi}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:lang4}
+\begin{formalbox}{Function space}
+\begin{definition}[Function space]\label{def:function_space}
+\syms{Y^X}
+\plain{The set of all functions from X to Y; a global state will be such a function.}
+\[
+Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,((x,y)\in f)\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Unique existence}
+\begin{definition}[Unique existence]\label{def:unique_exists}
+\syms{\exists!}
+\plain{There is exactly one object with the property.}
+\[
+\exists!\,x\;\varphi(x)\;:\Longleftrightarrow\;\exists x\,\bigl(\varphi(x)\wedge\forall y\,(\varphi(y)\rightarrow y=x)\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Definite description}
+\begin{definition}[Definite description]\label{def:definite_description}
+\syms{\iota x\,\varphi(x)}
+\plain{Names the one object with a property, whenever there is exactly one.}
+\uses{def:unique_exists}
+\[
+\exists!\,x\;\varphi(x)\;\rightarrow\;\varphi\bigl(\iota x\,\varphi(x)\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Truth value as number}
+\begin{definition}[Iverson bracket]\label{def:iverson}
+\syms{\iv{\varphi}}
+\plain{The number 1 if a claim is true and 0 if it is false.}
+\[
+\iv{\varphi}\;:=\;\begin{cases}1 & \varphi\\ 0 & \neg\varphi\end{cases}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Cardinality}
+\begin{definition}[Cardinality]\label{def:cardinality}
+\syms{\card{X}}
+\plain{The number of elements of a finite set.}
+\[
+\card{X}=k\;:\Longleftrightarrow\;\exists f\in\{1,\dots,k\}^{X}\;\bigl(\forall x,y\in X\,(f(x)=f(y)\rightarrow x=y)\wedge f[X]=\{1,\dots,k\}\bigr)
+\]
+\end{definition}
+\end{formalbox}
