@@ -1,4 +1,4 @@
-\chapter{Game Trees and Admissibility of Backward Induction}
+\chapter[Game Trees and Admissibility]{Game Trees and Admissibility of Backward Induction}
 \label{ch:gametrees}
 
 \section{When is backward induction allowed to run?}
@@ -45,7 +45,7 @@ the vision tells all head-counts apart & $\mathcal O\succeq\Ocnt$\\
 \plain{A finite set of positions with a partial mover function and a partition into information sets; backward induction is defined when every position has a mover and every information set is a single position.}
 \uses{def:entity_set}
 \begin{align*}
-\Gamma&=(D,\mu,\mathcal I)\qquad D\ \mathrm{finite},\ \ \mu:D\rightharpoonup W,\ \ \mathcal I\ \mathrm{partition\ of}\ D\\
+\Gamma&=(D,\mu,\mathcal I)\qquad\card{D}\in\mathbb N,\ \ \mu:D\rightharpoonup W,\ \ \mathcal I\in\mathrm{Part}(D)\\
 \mathrm{SingleMover}(\Gamma)&:\Longleftrightarrow\forall h\in D\;\bigl(\mu(h)\in W\bigr)\\
 \mathrm{PerfInfo}(\Gamma)&:\Longleftrightarrow\forall I\in\mathcal I\;\bigl(\card{I}=1\bigr)\\
 \mathrm{Def}(\mathcal{BI}(\Gamma))&:\Longleftrightarrow\mathrm{SingleMover}(\Gamma)\wedge\mathrm{PerfInfo}(\Gamma)
@@ -83,10 +83,10 @@ s^{\tau}_{0}&:=s_0\qquad s^{\tau}_{j+1}:=\apply\bigl(s^{\tau}_{j},\eatact{\tau(s
 \syms{\Gamma(\Mm^{*},\tau)}
 \plain{Positions are the played states with wolves; the mover is the selected wolf; two positions are in one information set when that wolf sees the same value.}
 \uses{def:selector_path,def:game_tree,def:observation_classes}
-\[
-\Gamma(\Mm^{*},\tau):=\bigl(D_{\tau},\ \tau|_{D_{\tau}},\ \{\,I_{v}\mid v\in V,\ I_{v}\neq\emptyset\,\}\bigr)\qquad
-D_{\tau}:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\mathrm{view}_{\tau(s)}(s)=v\,\}
-\]
+\begin{align*}
+D_{\tau}&:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\mathrm{view}_{\tau(s)}(s)=v\,\}\\
+\Gamma(\Mm^{*},\tau)&:=\bigl(D_{\tau},\ \tau|_{D_{\tau}},\ \{\,I_{v}\mid v\in V,\ I_{v}\neq\emptyset\,\}\bigr)
+\end{align*}
 \end{definition}
 \end{formalbox}
 
@@ -147,9 +147,10 @@ D_{\tau}:=\mathrm{Path}_{\tau}\cap\St^{+}\qquad I_{v}:=\{\,s\in D_{\tau}\mid\mat
 \begin{lemma}[Path counts]\label{lem:path_counts}
 \plain{Along the played path the wolf count falls by one at each step, so a state on the path is determined by its wolf count.}
 \uses{def:selector_path,lem:wolf_count_decrement,lem:initial_valid}
-\[
-\mathrm{Sel}(\tau)\rightarrow\Bigl(\forall j\leq\card{W}\;\bigl(s^{\tau}_{j}\in\St\wedge\card{W(s^{\tau}_{j})}=\card{W}-j\bigr)\ \wedge\ \forall s,s'\in\mathrm{Path}_{\tau}\;\bigl(\card{W(s)}=\card{W(s')}\rightarrow s=s'\bigr)\Bigr)
-\]
+\begin{align*}
+\mathrm{Sel}(\tau)\rightarrow\Bigl(&\forall j\leq\card{W}\;\bigl(s^{\tau}_{j}\in\St\wedge\card{W(s^{\tau}_{j})}=\card{W}-j\bigr)\\
+&\wedge\ \forall s,s'\in\mathrm{Path}_{\tau}\;\bigl(\card{W(s)}=\card{W(s')}\rightarrow s=s'\bigr)\Bigr)
+\end{align*}
 \end{lemma}
 \begin{fitchproof}
 \fline{1}{\mathrm{Sel}(\tau)}{Prem}
@@ -362,9 +363,9 @@ $k$ leaves remainder 1 when divided by 2 & $k\bmod2=1$\\
 \uses{def:regime,thm:bi_admissibility_iff,cor:all_or_nothing,thm:internal_parity,lem:eaten_iff_first_eat,thm:last_wolf_optimality,lem:exist_info_sets,def:maximin_policy,lem:scheduler_exists_unique,def:scheduler,lem:views_count,lem:initial_valid,lem:aut_trivial,thm:no_equivariant_scheduler}
 \begin{align*}
 \card{W}\geq2\ \rightarrow\ \Bigl[\;&\bigl(\mathrm{reg}=\mathrm{R}_1\rightarrow\neg\,\mathrm{Def}(\mathcal{BI}(\Mm^{*}))\wedge(\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2)\bigr)\\
-\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_2\rightarrow(\mathrm{Eaten}(\tau,\rho_{\mathcal{BI}})\leftrightarrow\card{W}\bmod2=1)\bigr)\\
-\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_3\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\\
-\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_4\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\;\Bigr]
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_2\wedge\tau=\min_{\prec_W}\rightarrow(\mathrm{Eaten}(\tau,\rho_{\mathcal{BI}})\leftrightarrow\card{W}\bmod2=1)\bigr)\\
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_3\wedge\tau=\min_{\prec_W}\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\\
+\wedge\;&\bigl(\mathrm{reg}=\mathrm{R}_4\wedge\tau=\min_{\prec_W}\rightarrow\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\neg\,\mathrm{Eaten}(\tau,\rho))\bigr)\;\Bigr]
 \end{align*}
 \end{theorem}
 \begin{fitchproof}
