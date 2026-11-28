@@ -69,6 +69,8 @@ body {
   background: var(--bg); color: var(--fg); border-radius: 6px; cursor: pointer;
 }
 #topbar button:hover, #topbar button:focus-visible { border-color: var(--box-frame); }
+#topbar a { color: var(--link); text-decoration: none; font-size: 0.9rem; }
+#topbar a:hover { text-decoration: underline; }
 .view-switch { display: flex; }
 .view-switch button { border-radius: 0; }
 .view-switch button:first-child { border-radius: 6px 0 0 6px; }

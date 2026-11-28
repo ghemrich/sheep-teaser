@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended lmodern
+      - name: Build the PDF
+        run: make -C monograph
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp monograph/main.pdf "wolves-sheep-symmetry-${GITHUB_REF_NAME}.pdf"
+          gh release create "$GITHUB_REF_NAME" --generate-notes \
+            "wolves-sheep-symmetry-${GITHUB_REF_NAME}.pdf" \
+            data/registry.json data/lean_proof_manifest.json data/dependency_graph.json
