@@ -241,7 +241,8 @@ def convert(registry: dict) -> list[dict]:
                 add({"t": "h4", "html": conv.inline(read_group(line, line.index("{"))[0])})
             elif re.match(r"\\beat\{", line):
                 flush()
-                add({"t": "h3", "html": conv.inline(read_group(line, line.index("{"))[0])})
+                pos = read_group(line, line.index("{"))[1]
+                add({"t": "h3", "html": conv.inline(read_group(line, line.index("{", pos))[0])})
             elif line.startswith("\\addcontentsline") or line.startswith("\\label") or not line:
                 if not line:
                     flush()

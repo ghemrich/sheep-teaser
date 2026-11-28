@@ -3,27 +3,28 @@
 
 \section{What the textbook solution borrows without asking}
 
-\beat{Beat 1 --- The Human Hook}{beat:ing1}
-A bakery queue works because everyone holds a numbered ticket, and the number says \emph{who is
-next}. Remove the tickets and a crowd of equally hungry customers can only freeze or stampede.
-That is the first missing ingredient: a \textbf{turn ticket}, which mathematically is a strict
-total order $\ordW$ on the wolves.
+\beat{1}{Why Alpha and Beta bump heads}
+Say Alpha and Beta each reason: ``Eating is safe for me, so I will.'' They lunge at the same moment, and the
+puzzle's own rule (one wolf eats at a time) says that is not allowed. Nothing in the situation tells them who
+should go.
 
-But even with tickets, a customer has to see something. A wolf might be blindfolded, might only
-notice whether another wolf is alive, or might see an exact head-count. That is the second missing
-ingredient: a \textbf{view}, which mathematically is an \emph{observation class}.
+A bakery solves this with numbered tickets: the number says who is next. That is the first missing ingredient,
+a \textbf{turn ticket}, which mathematically is a strict total order $\ordW$ on the wolves.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:ing2}
-First the deli ticket machine, then the three pairs of wolf glasses.
+There is a second one. Even with tickets, a customer has to see something: nothing at all, whether another
+customer exists, or the exact length of the queue. That is a \textbf{view}, and mathematically an
+\emph{observation class}.
+
+\beat{2}{A ticket machine and three pairs of glasses}
+First the ticket machine, then the three pairs of glasses a wolf might wear.
 
 \sketchfig{ticket_dispenser}{the ticket machine gives every wolf a place in the queue}{A ticket machine hands tickets numbered one, two and three to three wolves standing in a line. The first wolf is circled in gold and labelled as the front of the queue, written tau of s.}
 
 \sketchfig{wolf_glasses}{three kinds of wolf vision}{Three wolves. The first wears a blindfold and sees nothing. The second has a motion detector that only answers yes or no to whether another wolf exists. The third wears a laser scanner that displays the exact number of wolves.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:ing3}
-Give the wolves tickets Alpha $\prec$ Beta $\prec$ Gamma. With all three alive, Alpha holds the
-smallest ticket, so it moves first. After Alpha has eaten, it is a sheep, and Beta is the smallest
-wolf.
+\beat{3}{Tickets and glasses for three wolves}
+Give the wolves tickets Alpha $\prec$ Beta $\prec$ Gamma. With all three alive, Alpha holds the smallest
+ticket, so it moves first. After Alpha has eaten, Alpha is a sheep, and Beta is now the smallest wolf.
 
 Now the glasses. In the first frame Gamma sees
 \begin{itemize}
@@ -31,12 +32,12 @@ Now the glasses. In the first frame Gamma sees
   \item ``yes, another wolf is alive,'' with the motion detector ($\Oex$, value $1$);
   \item ``three wolves,'' with the laser scanner ($\Ocnt$, value $3$).
 \end{itemize}
-After Alpha's meal, Gamma sees nothing, ``yes,'' and ``two wolves.'' Only the scanner tells the two
-frames apart in numbers; the motion detector tells them apart only when a single wolf remains.
+After Alpha's meal, Gamma sees nothing, ``yes,'' and ``two wolves.'' Only the scanner tells the two frames
+apart by number. The motion detector tells them apart only once a single wolf remains.
 
-\beat{Beat 4 --- The Friendly Translation}{beat:ing4}
-Instead of writing ``the wolf at the front of the queue among those still alive'' forty times,
-we give it one crisp badge: $\tau(s)$.
+\beat{4}{A badge for the front of the queue}
+Instead of writing ``the wolf at the front of the queue among those still alive'' every time, we give it one
+short badge: $\tau(s)$.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -54,8 +55,9 @@ the island with queue and vision added & $\Mm^{*}=(\Mm,\ordW,\mathcal O)$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:ing5}
-Three order axioms, four definitions, and two lemmas: that a queue always has a front, and that what a wolf sees depends only on the head-count.
+\beat{5}{Queues and views, exactly}
+Three order axioms, four definitions, and two lemmas: that a queue always has a front, and that what a wolf sees
+depends only on the head-count.
 
 \begin{formalbox}{Order axioms}
 \begin{axiom}[Irreflexivity]\label{ax:o1}
@@ -134,7 +136,7 @@ Three order axioms, four definitions, and two lemmas: that a queue always has a 
 \end{definition}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: lines 3--6 are the base case, lines 7--20 are the induction step (an inductive loop on the size of the set), and lines 22--26 prove uniqueness by contradiction.}
+\proofhint{Read it like code: lines 3--6 are the base case, lines 7--20 the induction step (a loop on the size of the set), and lines 22--26 prove uniqueness by contradiction.}
 
 \begin{formalbox}{A queue always has a front}
 \begin{lemma}[Scheduler exists and is unique]\label{lem:scheduler_exists_unique}
@@ -175,6 +177,9 @@ Three order axioms, four definitions, and two lemmas: that a queue always has a 
 \end{fitchproof}
 \end{formalbox}
 
+So any group of wolves in a queue has exactly one wolf at the front. The scheduler $\tau(s)$ is well defined, and the extra ingredient is no longer just a story.
+
+
 \begin{formalbox}{Views depend on the count only}
 \begin{lemma}[Views factor through the wolf count]\label{lem:views_count}
 \plain{What a wolf sees is a fixed function of how many wolves remain, the same for all wolves.}
@@ -200,28 +205,29 @@ Three order axioms, four definitions, and two lemmas: that a queue always has a 
 
 \section{Nobody can be chosen}
 
-\beat{Beat 1 --- The Human Hook}{beat:road1}
-Ask a room of identical twins to choose one of them ``in a way that does not depend on who is who.''
-Whatever rule they invent, the twin chosen would have to be chosen \emph{because} of something
-that sets them apart. If nothing does, no such rule exists. That is the whole argument of this
-chapter. The mathematics only makes it airtight.
+\beat{1}{Choosing without a tie-breaker}
+Ask a room of identical twins to choose one of them ``in a way that does not depend on who is who.'' Whatever
+rule they invent, the twin chosen would have to be chosen \emph{because} of something that sets that twin
+apart. If nothing does, no such rule exists.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:road2}
-The mirror trap: two pictures that cannot be told apart, and a rule asked to answer both.
+That is the whole argument of this chapter. The mathematics only makes it airtight.
+
+\beat{2}{One rule, two identical pictures}
+Two pictures that cannot be told apart, and a rule asked to answer both.
 
 \sketchfig{mirror_trap}{a rule that sees only the picture cannot pick a side}{Two identical pictures of two wolves and a sheep with an equals sign between them. In the left picture the left wolf is circled in gold as the chosen one, in the right picture the right wolf is. A red lightning bolt shows that one rule cannot do both.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:road3}
-Suppose a rule $\tau$ picked Alpha in the initial frame. Swap Alpha and Beta. The frame is
-unchanged (Chapter~6), so the rule must pick the same animal as before. Yet the swap says it must now
-pick the swapped animal, Beta. But Alpha and Beta are the same animal in that picture, so we have a contradiction.
+\beat{3}{The contradiction on two wolves}
+Suppose a rule $\tau$ picked Alpha in the initial frame. Swap Alpha and Beta. The frame is unchanged
+(Chapter~6), so the rule must pick the same animal as before. Yet the swap says it must now pick the swapped
+animal, Beta. In that picture Alpha and Beta are the same animal, so the rule has to choose both.
 
-Now let both wolves follow the \emph{same} eat-or-wait rule on the \emph{same} view. Either both
-eat or both wait. In neither case is a single eater selected.
+Now let both wolves follow the \emph{same} eat-or-wait rule on the \emph{same} view. Either both eat or both
+wait. In neither case is a single eater selected.
 
-\beat{Beat 4 --- The Friendly Translation}{beat:road4}
-``A turn rule that ignores name tags'' sounds clumsy, so mathematicians say \emph{equivariant}:
-the rule commutes with every reshuffling.
+\beat{4}{``Ignores name tags,'' in symbols}
+``A turn rule that ignores name tags'' is a mouthful, so mathematicians say \emph{equivariant}: the rule gives
+the same result whether you relabel first or apply the rule first.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -237,7 +243,7 @@ nobody or everybody & $\Eat(s)=\emptyset\ \vee\ \Eat(s)=W(s)$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:road5}
+\beat{5}{The roadblock, exactly}
 One definition, Theorem~8.1 (no equivariant scheduler), a second definition, and Corollary~8.1 (all or nothing).
 
 \begin{formalbox}{Equivariant scheduler}
@@ -252,7 +258,7 @@ One definition, Theorem~8.1 (no equivariant scheduler), a second definition, and
 \end{definition}
 \end{formalbox}
 
-\proofhint{How to read this proof like code: it is proof by contradiction, so lines 2--14 assume a scheduler exists, pick the first wolf $w$ and any other wolf $w'$, then swap them. Lines 12 and 13 are where the program crashes.}
+\proofhint{Read it like code: this is proof by contradiction. Lines 2--14 assume a scheduler exists, take the wolf it picks and any other wolf, and swap them. Lines 12 and 13 are where the program crashes.}
 
 \begin{formalbox}{Impossibility}
 \begin{theorem}[No equivariant scheduler]\label{thm:no_equivariant_scheduler}
@@ -281,6 +287,9 @@ One definition, Theorem~8.1 (no equivariant scheduler), a second definition, and
 \fline{16}{\neg\exists\tau\;\mathrm{Equiv}(\tau)}{RAA 2--15}
 \end{fitchproof}
 \end{formalbox}
+
+This is the first big result of the book. With two or more wolves, no rule that ignores name tags can pick who goes first. Any order has to be added from outside.
+
 
 \begin{formalbox}{Shared rules}
 \begin{definition}[Anonymous policy]\label{def:anonymous_policy}
@@ -323,3 +332,6 @@ One definition, Theorem~8.1 (no equivariant scheduler), a second definition, and
 \fline{15}{(9)\wedge(12)\wedge(14)}{$\wedge$I 9,12,14; UG}
 \end{fitchproof}
 \end{formalbox}
+
+So a crowd of identical wolves following one shared rule is stuck with two outcomes: nobody moves, or everybody wants to.
+

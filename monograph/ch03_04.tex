@@ -3,33 +3,35 @@
 
 \section{Proofs as receipts}
 
-\beat{Beat 1 --- The Human Hook}{beat:fitch1}
-If you have ever written code, you already know the idea. A Fitch proof is indented pseudocode in
-which every line comes with a unit-test receipt: the rule used and the earlier lines it depends on.
-A stranger can replay the argument line by line without trusting you, your handwriting or your confidence.
+\beat{1}{An argument with a receipt for every line}
+Anyone who writes code knows the feeling of a function that cannot be trusted until it has tests. A Fitch proof
+is the same idea for arguments: indented pseudocode in which every line carries its own test receipt, the rule
+that justifies it and the earlier lines it depends on. A stranger can replay it line by line without trusting
+the author at all.
 
-A chess scorecard works the same way. The vertical bar on the left is the indentation: it
-says ``everything to my right holds only while this assumption is open.'' When the bar ends, the
-assumption is discharged and what we learned is packaged as an implication.
+The indentation does real work. A vertical bar means: everything to the right of me holds only while this
+assumption is open. When the bar ends, the assumption is closed, and what was learned inside is packaged as an
+implication: if the assumption, then the conclusion.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:fitch2}
-Here is a six-line proof, anatomized. Follow the arrows: where the bar opens, what a receipt looks like, where the bar closes.
+\beat{2}{Six lines, taken apart}
+Here is a complete proof with its parts labelled: where the scope bar opens, what a receipt looks like, and
+where the bar closes.
 
 \sketchfig{fitch_anatomy}{a Fitch proof with its scope bar and receipts labelled}{A six-line proof of P implies R from P implies Q and Q implies R. A vertical scope bar covers lines three to five. Arrows explain that the assumption opens the bar, that the rule and line numbers form a receipt, and that closing the bar yields an implication.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:fitch3}
-Alpha reasons: ``If Beta eats, then Alpha could eat Beta. If Alpha could eat Beta, then Beta is in
-danger.'' Does it follow that, if Beta eats, Beta is in danger?
+\beat{3}{Alpha's chain of thought}
+Alpha reasons: ``If Beta eats, I could eat Beta. If I could eat Beta, Beta is in danger.'' So: if Beta eats,
+Beta is in danger.
 
-Yes, and the sketch above is exactly this chain, with $P$ = ``Beta eats,'' $Q$ = ``Alpha could eat
-Beta,'' and $R$ = ``Beta is in danger.'' Open the assumption $P$, use the first implication, then
-the second, and close the bar.
+That is the proof in the drawing, with $P$ for ``Beta eats,'' $Q$ for ``Alpha could eat Beta,'' and $R$ for
+``Beta is in danger.'' To prove ``if $P$ then $R$,'' assume $P$ (the bar opens), use the first implication to
+get $Q$, use the second to get $R$, and close the bar.
 
-\sketchalong{Cover the right column of the sketch and justify each line yourself. Then uncover and compare.}
+\sketchalong{Cover the right-hand column of the drawing and justify each line yourself. Then uncover it and compare.}
 
-\beat{Beat 4 --- The Friendly Translation}{beat:fitch4}
-The rules have Latin-sounding nicknames, but each is something you do every day. Modus ponens is
-``it rained, and rain makes the street wet, so the street is wet.''
+\beat{4}{The rules, in plain words}
+The rules have Latin-sounding names, but each is something you already do. Modus ponens, for instance, is: it
+rained, rain makes the street wet, so the street is wet.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -50,10 +52,10 @@ proof by induction & $\mathrm{IND}$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:fitch5}
-First the full list of rules, then your warm-up proof. The rules look long, but each line is a rule from the table above.
+\beat{5}{The rules and a first proof}
+First the complete list of rules, then a short proof that uses them. Each line of the list is a row of the table above.
 
-\proofhint{How to read this proof like code: line 4 opens a block, lines 5 and 6 run inside it, line 7 closes it and returns the result.}
+\proofhint{Read it like code: line 4 opens a block, lines 5 and 6 run inside it, line 7 closes it and returns the result.}
 
 \begin{formalbox}{Rules of inference}
 \begin{definition}[Inference rules]\label{def:inference_rules}
@@ -98,36 +100,43 @@ First the full list of rules, then your warm-up proof. The rules look long, but 
 \end{fitchproof}
 \end{formalbox}
 
+Seven lines, and every one can be checked by someone who has never met you. That is all a Fitch proof ever is, only longer.
+
+
 
 \chapter{Freezing Time: Snapshots and the State Space $\mathcal M$}
 \label{ch:state}
 
 \section{A photograph of the island}
 
-\beat{Beat 1 --- The Human Hook}{beat:state1}
-Every movie is a stack of still frames. To reason about the island we need one frame: who is who,
-right now. We call it the \emph{global state}. It records only the status of every animal, not who
-is thinking what. Everything that happens later is a change from one frame to the next.
+\beat{1}{One frame of the movie}
+A film is a stack of still frames. To reason about the island we need a single frame: who is who, right now.
+That frame is the \emph{global state}. It says nothing about what anyone is thinking. It records only what each
+animal currently is, and everything that happens later is a change from one frame to the next.
 
-\beat{Beat 2 --- The Napkin Sketch}{beat:state2}
-A comic strip of one meal: Alpha lunges, Woolly is eaten, Alpha ends up in the sheep costume.
+\beat{2}{Three frames of one meal}
+In the first frame Alpha and Beta are wolves and Woolly is the sheep. Alpha lunges. In the last frame, Alpha
+is the sheep, Beta is still a wolf, and Woolly is gone.
 
 \sketchfig{comic_strip}{three frames of the island: before, the meal, after}{A three-panel comic. In the first panel Alpha and Beta are wolves and Woolly is the sheep. In the second, Alpha lunges at Woolly with a CHOMP. In the third, Alpha is now a sheep, Beta is still a wolf and Woolly is crossed out as eaten.}
 
-\beat{Beat 3 --- The Toy Sandbox}{beat:state3}
-Alpha and Beta are wolves; Woolly is the sheep. The first frame reads
+\beat{3}{Which one is the sheep?}
+The riddle says ``2 wolves and 1 sheep,'' which sounds like a complete description of the island. It is not.
+
+Put Alpha, Beta and Gamma on the island and let any one of them eat Woolly. Afterwards there are two wolves and
+one sheep, whichever wolf ate. But the sheep is Alpha in one case, Beta in another, Gamma in the third: three
+different frames, one sentence. Counting wolves is a summary of a frame, never the frame itself.
+
+On the two-wolf island the first frame reads
 \[
 \text{Alpha}\mapsto\WOLF,\qquad\text{Beta}\mapsto\WOLF,\qquad\text{Woolly}\mapsto\SHEEP.
 \]
-Notice what the riddle's ``2 wolves and 1 sheep'' leaves out: \emph{which} animal is the sheep.
-Today it is Woolly.
+If Alpha eats Woolly, the new frame is Alpha$\mapsto\SHEEP$, Beta$\mapsto\WOLF$, Woolly$\mapsto\EATEN$. The
+sheep is now a former wolf.
 
-If Alpha eats Woolly, the new frame is Alpha$\mapsto\SHEEP$, Beta$\mapsto\WOLF$, Woolly$\mapsto\EATEN$.
-The sheep is now a former wolf. Counting wolves is only a summary of the frame, never the frame itself.
-
-\beat{Beat 4 --- The Friendly Translation}{beat:state4}
-Instead of writing ``the wolves that are still wolves'' every time, we give that set a short name,
-$W(s)$. Instead of ``whoever is the sheep right now,'' we write $\sigma(s)$. Short names, same ideas.
+\beat{4}{Names for the pieces}
+Instead of ``the wolves that are still wolves'' we write $W(s)$, and instead of ``whoever is the sheep right
+now'' we write $\sigma(s)$. The letter $s$ stands for the frame we are looking at.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -146,10 +155,11 @@ how many wolves are left & $\card{W(s)}$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 5 --- The Formal Summit}{beat:state5}
-Seven boxes: the cast, the statuses, the legal frames, the two projections, the starting frame, and two lemmas about them.
+\beat{5}{The island as a mathematical object}
+Seven boxes: the cast, the statuses, the legal frames, the two projections, the starting frame, and two small
+lemmas about them.
 
-\proofhint{How to read these proofs like code: each numbered line is a statement, each right-hand receipt is the function call that produced it.}
+\proofhint{Read these proofs like code: each numbered line is a statement, and each receipt on the right is the call that produced it.}
 
 \begin{formalbox}{Entities}
 \begin{definition}[Entity set]\label{def:entity_set}
@@ -229,6 +239,9 @@ s_0(\sigma_0)=\SHEEP\ \wedge\ \forall w\in W\;(s_0(w)=\WOLF)
 \end{fitchproof}
 \end{formalbox}
 
+In words: whoever the sheep is, it is not one of the wolves. That sounds too obvious to need a proof, and it is now written down where nobody can doubt it.
+
+
 \begin{formalbox}{The island starts in a valid state}
 \begin{lemma}[Initial state is valid]\label{lem:initial_valid}
 \plain{The starting position is a legal state, all wolves are wolves, and the original sheep is the sheep.}
@@ -248,3 +261,6 @@ s_0\in\St\ \wedge\ W(s_0)=W\ \wedge\ \sigma(s_0)=\sigma_0
 \fline{8}{s_0\in\St\wedge W(s_0)=W\wedge\sigma(s_0)=\sigma_0}{$\wedge$I 5,6,7}
 \end{fitchproof}
 \end{formalbox}
+
+So the starting position is a legal frame, with every wolf a wolf and Woolly the sheep. From here, only legal moves are left to describe.
+

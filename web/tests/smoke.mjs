@@ -47,8 +47,9 @@ const figState = await page.$$eval('figure.sketch img', (imgs) =>
 check(figState.every(Boolean), 'every figure loads (non-zero size) and has descriptive alt text');
 check((await page.locator('aside.sketchalong').count()) >= 7, 'grab-a-pencil boxes rendered');
 check((await page.locator('p.proofhint').count()) >= 10, 'proof hints rendered');
-const beatCount = await page.$$eval('#reader section', (secs) => secs.map((s) => [...s.querySelectorAll('h3')].filter((h) => /^Beat \d/.test(h.textContent)).length));
-check(beatCount.slice(2, 13).every((n) => n === 5), 'chapters 2 to 12 show five beats');
+check(!/Beat \d|napkin sketch/i.test(await page.locator('#reader').innerText()), 'no scaffolding labels leak into the text');
+const beatCount = await page.$$eval('#reader section', (secs) => secs.map((s) => s.querySelectorAll('h3').length));
+check(beatCount.slice(2, 13).every((n) => n === 5), 'chapters 2 to 12 have five parts');
 
 // 2. references resolve
 const refs = await page.$$eval('.ref-link[data-ref-id]', (els) => els.map((e) => e.dataset.refId));
