@@ -1,0 +1,2090 @@
+{
+  "nodes": [
+    {
+      "id": "def:function_space",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.1",
+      "order_index": 0,
+      "title": "Function space",
+      "latex_body": "\\[\nY^{X}\\;:=\\;\\{\\,f\\subseteq X\\times Y\\;\\mid\\;\\forall x\\in X\\;\\exists!\\,y\\in Y\\;\\,((x,y)\\in f)\\,\\}\n\\]",
+      "lean_theorem": "WolvesSheep.FunSpace",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 5
+    },
+    {
+      "id": "def:unique_exists",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.2",
+      "order_index": 1,
+      "title": "Unique existence",
+      "latex_body": "\\[\n\\exists!\\,x\\;\\varphi(x)\\;:\\Longleftrightarrow\\;\\exists x\\,\\bigl(\\varphi(x)\\wedge\\forall y\\,(\\varphi(y)\\rightarrow y=x)\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.unique_exists_iff",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 7
+    },
+    {
+      "id": "def:definite_description",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.3",
+      "order_index": 2,
+      "title": "Definite description",
+      "latex_body": "\\[\n\\exists!\\,x\\;\\varphi(x)\\;\\rightarrow\\;\\varphi\\bigl(\\iota x\\,\\varphi(x)\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.iota_spec",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 6
+    },
+    {
+      "id": "def:iverson",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.4",
+      "order_index": 3,
+      "title": "Iverson bracket",
+      "latex_body": "\\[\n\\iv{\\varphi}\\;:=\\;\\begin{cases}1 & \\varphi\\\\ 0 & \\neg\\varphi\\end{cases}\n\\]",
+      "lean_theorem": "WolvesSheep.iverson",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 3
+    },
+    {
+      "id": "def:cardinality",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.5",
+      "order_index": 4,
+      "title": "Cardinality",
+      "latex_body": "\\[\n\\card{X}=k\\;:\\Longleftrightarrow\\;\\exists f\\in\\{1,\\dots,k\\}^{X}\\;\\bigl(\\forall x,y\\in X\\,(f(x)=f(y)\\rightarrow x=y)\\wedge f[X]=\\{1,\\dots,k\\}\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.card_eq_iff_equiv",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 5
+    },
+    {
+      "id": "def:inference_rules",
+      "type": "definition",
+      "chapter": 3,
+      "number": "3.1",
+      "order_index": 5,
+      "title": "Inference rules",
+      "latex_body": "\\begin{align*}\n\\mathrm{Prem},\\mathrm{Hyp}:\\quad & \\varphi\\vdash\\varphi\\\\\n\\wedge\\mathrm{I}:\\quad & \\varphi,\\ \\psi\\ \\vdash\\ \\varphi\\wedge\\psi\\\\\n\\wedge\\mathrm{E}:\\quad & \\varphi\\wedge\\psi\\ \\vdash\\ \\varphi\\qquad\\varphi\\wedge\\psi\\ \\vdash\\ \\psi\\\\\n\\vee\\mathrm{I}:\\quad & \\varphi\\ \\vdash\\ \\varphi\\vee\\psi\\\\\n\\mathrm{CP}:\\quad & [\\varphi\\vdash\\psi]\\ \\vdash\\ \\varphi\\rightarrow\\psi\\\\\n\\mathrm{MP}:\\quad & \\varphi,\\ \\varphi\\rightarrow\\psi\\ \\vdash\\ \\psi\\\\\n\\mathrm{MT}:\\quad & \\neg\\psi,\\ \\varphi\\rightarrow\\psi\\ \\vdash\\ \\neg\\varphi\\\\\n\\mathrm{UI}:\\quad & \\forall x\\,\\varphi(x)\\ \\vdash\\ \\varphi(t)\\\\\n\\mathrm{UG}:\\quad & \\varphi(a)\\ \\vdash\\ \\forall x\\,\\varphi(x)\\qquad(a\\notin\\mathrm{FV})\\\\\n\\mathrm{EI}:\\quad & \\varphi(t)\\ \\vdash\\ \\exists x\\,\\varphi(x)\\\\\n\\mathrm{EE}:\\quad & \\exists x\\,\\varphi(x),\\ [\\varphi(a)\\vdash\\chi]\\ \\vdash\\ \\chi\\qquad(a\\notin\\mathrm{FV})\\\\\n\\mathrm{RAA}:\\quad & [\\neg\\varphi\\vdash\\bot]\\ \\vdash\\ \\varphi\\\\\n\\mathrm{Cases}:\\quad & \\varphi\\vee\\psi,\\ [\\varphi\\vdash\\chi],\\ [\\psi\\vdash\\chi]\\ \\vdash\\ \\chi\\\\\n\\mathrm{IND}:\\quad & \\varphi(0),\\ \\forall k\\,(\\varphi(k)\\rightarrow\\varphi(k+1))\\ \\vdash\\ \\forall k\\,\\varphi(k)\\\\\n\\mathrm{Subst}:\\quad & a=b,\\ \\varphi(a)\\ \\vdash\\ \\varphi(b)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.inference_rules",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:hyp_syllogism",
+      "type": "lemma",
+      "chapter": 3,
+      "number": "3.1",
+      "order_index": 6,
+      "title": "Hypothetical syllogism",
+      "latex_body": "\\[\n(P\\rightarrow Q)\\wedge(Q\\rightarrow R)\\ \\vdash\\ P\\rightarrow R\n\\]",
+      "lean_theorem": "WolvesSheep.hyp_syllogism",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 1,
+      "out_degree": 0
+    },
+    {
+      "id": "def:entity_set",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.1",
+      "order_index": 7,
+      "title": "Entity set",
+      "latex_body": "\\[\n\\card{W}=n\\in\\mathbb N\\ \\wedge\\ \\sigma_0\\notin W\\ \\wedge\\ E:=W\\cup\\{\\sigma_0\\}\n\\]",
+      "lean_theorem": "WolvesSheep.Entity",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 8
+    },
+    {
+      "id": "def:status_alphabet",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.2",
+      "order_index": 8,
+      "title": "Status alphabet",
+      "latex_body": "\\[\n\\Sigma:=\\{\\WOLF,\\SHEEP,\\EATEN\\}\\ \\wedge\\ \\WOLF\\neq\\SHEEP\\ \\wedge\\ \\WOLF\\neq\\EATEN\\ \\wedge\\ \\SHEEP\\neq\\EATEN\n\\]",
+      "lean_theorem": "WolvesSheep.Status",
+      "lean_status": "defined",
+      "in_degree": 0,
+      "out_degree": 6
+    },
+    {
+      "id": "def:state_space",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.3",
+      "order_index": 9,
+      "title": "State space",
+      "latex_body": "\\[\n\\St:=\\{\\,s\\in\\Sigma^{E}\\;\\mid\\;s(\\sigma_0)\\neq\\WOLF\\ \\wedge\\ \\exists!\\,e\\in E\\;(s(e)=\\SHEEP)\\,\\}\n\\qquad\n\\Mm:=(E,\\Sigma,\\St)\n\\]",
+      "lean_theorem": "WolvesSheep.State",
+      "lean_status": "defined",
+      "in_degree": 4,
+      "out_degree": 10
+    },
+    {
+      "id": "def:projections",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.4",
+      "order_index": 10,
+      "title": "Projections",
+      "latex_body": "\\[\nW(s):=\\{\\,w\\in W\\mid s(w)=\\WOLF\\,\\}\\qquad\n\\sigma(s):=\\iota\\,e\\in E\\;(s(e)=\\SHEEP)\n\\]",
+      "lean_theorem": "WolvesSheep.activeWolves",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 14
+    },
+    {
+      "id": "def:initial_state",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.5",
+      "order_index": 11,
+      "title": "Initial state",
+      "latex_body": "\\[\ns_0(\\sigma_0)=\\SHEEP\\ \\wedge\\ \\forall w\\in W\\;(s_0(w)=\\WOLF)\n\\]",
+      "lean_theorem": "WolvesSheep.initState",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 5
+    },
+    {
+      "id": "lem:sheep_not_wolf",
+      "type": "lemma",
+      "chapter": 4,
+      "number": "4.1",
+      "order_index": 12,
+      "title": "Disjointness",
+      "latex_body": "\\[\n\\forall s\\in\\St\\;\\bigl(\\sigma(s)\\in E\\ \\wedge\\ W(s)\\cap\\{\\sigma(s)\\}=\\emptyset\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.sheep_not_wolf",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 4,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:initial_valid",
+      "type": "lemma",
+      "chapter": 4,
+      "number": "4.2",
+      "order_index": 13,
+      "title": "Initial state is valid",
+      "latex_body": "\\[\ns_0\\in\\St\\ \\wedge\\ W(s_0)=W\\ \\wedge\\ \\sigma(s_0)=\\sigma_0\n\\]",
+      "lean_theorem": "WolvesSheep.initial_valid",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 7,
+      "out_degree": 10
+    },
+    {
+      "id": "def:action_alphabet",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.1",
+      "order_index": 14,
+      "title": "Action alphabet",
+      "latex_body": "\\[\nA:=\\{\\,\\eatact{w}\\mid w\\in W\\,\\}\n\\]",
+      "lean_theorem": "WolvesSheep.Action",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 2
+    },
+    {
+      "id": "def:apply",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.2",
+      "order_index": 15,
+      "title": "Apply",
+      "latex_body": "\\[\n(s,\\eatact{w})\\in\\mathrm{dom}(\\apply)\\;:\\Longleftrightarrow\\;s\\in\\St\\ \\wedge\\ w\\in W(s)\n\\]\n\\[\n\\apply(s,\\eatact{w})(e):=\\begin{cases}\n\\EATEN & e=\\sigma(s)\\\\\n\\SHEEP & e=w\\\\\ns(e) & e\\notin\\{\\sigma(s),w\\}\n\\end{cases}\n\\]",
+      "lean_theorem": "WolvesSheep.applyEat",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 8
+    },
+    {
+      "id": "def:transition",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.3",
+      "order_index": 16,
+      "title": "Transition relation",
+      "latex_body": "\\[\n\\Delta:=\\{\\,(s,a,s')\\in\\St\\times A\\times\\St\\;\\mid\\;s'=\\apply(s,a)\\,\\}\n\\]",
+      "lean_theorem": "WolvesSheep.Delta",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 0
+    },
+    {
+      "id": "def:preference",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.4",
+      "order_index": 17,
+      "title": "Preference",
+      "latex_body": "\\[\n\\succ\\;:=\\;\\{(\\SHEEP,\\WOLF),\\,(\\WOLF,\\EATEN),\\,(\\SHEEP,\\EATEN)\\}\n\\qquad\n\\forall w\\in W\\;\\bigl(\\succ_{w}\\,:=\\,\\succ\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.Prefers",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 3
+    },
+    {
+      "id": "lem:wolf_count_decrement",
+      "type": "lemma",
+      "chapter": 5,
+      "number": "5.1",
+      "order_index": 18,
+      "title": "Wolf-count decrement",
+      "latex_body": "\\begin{multline*}\n\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\Bigl(s':=\\apply(s,\\eatact{w})\\ \\rightarrow\\ s'\\in\\St\\ \\wedge\\ \\sigma(s')=w\\\\\n\\wedge\\ W(s')=W(s)\\setminus\\{w\\}\\ \\wedge\\ \\card{W(s')}=\\card{W(s)}-1\\Bigr)\n\\end{multline*}",
+      "lean_theorem": "WolvesSheep.wolf_count_decrement",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 8,
+      "out_degree": 5
+    },
+    {
+      "id": "def:sym_action",
+      "type": "definition",
+      "chapter": 6,
+      "number": "6.1",
+      "order_index": 19,
+      "title": "Symmetric group action",
+      "latex_body": "\\begin{gather*}\n\\Sym(W):=\\{\\,\\pi\\in W^{W}\\mid\\exists\\pi'\\in W^{W}\\,(\\pi'\\circ\\pi=\\mathrm{id}_W\\wedge\\pi\\circ\\pi'=\\mathrm{id}_W)\\,\\}\\\\\n\\hat\\pi(w):=\\pi(w)\\ \\ (w\\in W)\\qquad\\hat\\pi(\\sigma_0):=\\sigma_0\\\\\n(\\pi\\cdot s)(e):=s\\bigl(\\hat\\pi^{-1}(e)\\bigr)\\qquad\\pi\\cdot\\eatact{w}:=\\eatact{\\pi(w)}\n\\end{gather*}",
+      "lean_theorem": "WolvesSheep.hatPerm",
+      "lean_status": "defined",
+      "in_degree": 4,
+      "out_degree": 6
+    },
+    {
+      "id": "def:transposition",
+      "type": "definition",
+      "chapter": 6,
+      "number": "6.2",
+      "order_index": 20,
+      "title": "Transposition",
+      "latex_body": "\\[\n(a\\,b)(x):=\\begin{cases}b & x=a\\\\ a & x=b\\\\ x & x\\notin\\{a,b\\}\\end{cases}\n\\]",
+      "lean_theorem": "WolvesSheep.transposition_perm",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:transposition_perm",
+      "type": "lemma",
+      "chapter": 6,
+      "number": "6.1",
+      "order_index": 21,
+      "title": "Transposition is a permutation",
+      "latex_body": "\\[\n\\forall a,b\\in W\\;\\bigl((a\\,b)\\in\\Sym(W)\\ \\wedge\\ (a\\,b)(a)=b\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.transposition_is_perm",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 3,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:automorphism_invariance",
+      "type": "lemma",
+      "chapter": 6,
+      "number": "6.2",
+      "order_index": 22,
+      "title": "Automorphism invariance",
+      "latex_body": "\\begin{align*}\n\\forall\\pi\\in\\Sym(W)\\;\\Bigl[\\;&\\forall s\\in\\St\\;\\bigl(\\pi\\cdot s\\in\\St\\ \\wedge\\ W(\\pi\\cdot s)=\\pi[W(s)]\\ \\wedge\\ \\sigma(\\pi\\cdot s)=\\hat\\pi(\\sigma(s))\\bigr)\\\\\n\\wedge\\;&\\pi\\cdot s_0=s_0\\\\\n\\wedge\\;&\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\bigl(\\pi(w)\\in W(\\pi\\cdot s)\\\\\n&\\qquad\\wedge\\ \\apply(\\pi\\cdot s,\\pi\\cdot\\eatact{w})=\\pi\\cdot\\apply(s,\\eatact{w})\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.automorphism_invariance",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 9,
+      "out_degree": 2
+    },
+    {
+      "id": "ax:o1",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.1",
+      "order_index": 23,
+      "title": "Irreflexivity",
+      "latex_body": "\\[\n\\forall w\\in W\\;\\neg(w\\ordW w)\n\\]",
+      "lean_theorem": "WolvesSheep.STO.irrefl",
+      "lean_status": "hypothesis",
+      "in_degree": 1,
+      "out_degree": 3
+    },
+    {
+      "id": "ax:o2",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.2",
+      "order_index": 24,
+      "title": "Transitivity",
+      "latex_body": "\\[\n\\forall u,v,w\\in W\\;\\bigl(u\\ordW v\\wedge v\\ordW w\\rightarrow u\\ordW w\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.STO.trans",
+      "lean_status": "hypothesis",
+      "in_degree": 0,
+      "out_degree": 3
+    },
+    {
+      "id": "ax:o3",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.3",
+      "order_index": 25,
+      "title": "Totality",
+      "latex_body": "\\[\n\\forall u,v\\in W\\;\\bigl(u\\neq v\\rightarrow u\\ordW v\\vee v\\ordW u\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.STO.total",
+      "lean_status": "hypothesis",
+      "in_degree": 0,
+      "out_degree": 3
+    },
+    {
+      "id": "def:sto",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.1",
+      "order_index": 26,
+      "title": "Strict total order",
+      "latex_body": "\\[\n\\mathrm{STO}(W,\\ordW)\\;:\\Longleftrightarrow\\;\\mathrm{O1}\\wedge\\mathrm{O2}\\wedge\\mathrm{O3}\n\\]",
+      "lean_theorem": "WolvesSheep.STO",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 4
+    },
+    {
+      "id": "def:scheduler",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.2",
+      "order_index": 27,
+      "title": "Scheduler",
+      "latex_body": "\\[\n\\tau(s)\\;:=\\;\\iota\\,w\\in W(s)\\;\\forall v\\in W(s)\\,\\bigl(v\\neq w\\rightarrow w\\ordW v\\bigr)\\qquad(W(s)\\neq\\emptyset)\n\\]",
+      "lean_theorem": "WolvesSheep.scheduler",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 3
+    },
+    {
+      "id": "def:observation_classes",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.3",
+      "order_index": 28,
+      "title": "Observation classes",
+      "latex_body": "\\begin{align*}\n\\Oemp:\\quad & V=\\{\\star\\},\\ \\ \\mathrm{view}_w(s):=\\star,\\ \\ g_{\\emptyset}(k):=\\star\\\\\n\\Oex:\\quad & V=\\{0,1\\},\\ \\ \\mathrm{view}_w(s):=\\iv{W(s)\\setminus\\{w\\}\\neq\\emptyset},\\ \\ g_{\\mathrm{exist}}(k):=\\iv{k\\geq2}\\\\\n\\Ocnt:\\quad & V=\\mathbb N,\\ \\ \\mathrm{view}_w(s):=\\card{W(s)},\\ \\ g_{\\mathrm{count}}(k):=k\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.ObsKind",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 8
+    },
+    {
+      "id": "def:extended_model",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.4",
+      "order_index": 29,
+      "title": "Extended model",
+      "latex_body": "\\[\n\\Mm^{*}:=(\\Mm,\\mathrm{ord},\\mathcal O)\\qquad\n\\mathrm{ord}\\in\\{\\bot\\}\\cup\\{\\,\\ordW\\mid\\mathrm{STO}(W,\\ordW)\\,\\}\\qquad\n\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\n\\]",
+      "lean_theorem": "WolvesSheep.ExtModel",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "lem:scheduler_exists_unique",
+      "type": "lemma",
+      "chapter": 7,
+      "number": "7.1",
+      "order_index": 30,
+      "title": "Scheduler exists and is unique",
+      "latex_body": "\\[\n\\mathrm{STO}(W,\\ordW)\\ \\vdash\\ \\forall X\\subseteq W\\,\\bigl(X\\neq\\emptyset\\rightarrow\\exists!\\,x\\in X\\;\\forall y\\in X\\,(y\\neq x\\rightarrow x\\ordW y)\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.scheduler_exists_unique",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 7,
+      "out_degree": 2
+    },
+    {
+      "id": "lem:views_count",
+      "type": "lemma",
+      "chapter": 7,
+      "number": "7.2",
+      "order_index": 31,
+      "title": "Views factor through the wolf count",
+      "latex_body": "\\[\n\\forall\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\\;\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\bigl(\\mathrm{view}^{\\mathcal O}_w(s)=g_{\\mathcal O}(\\card{W(s)})\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.views_count",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 4,
+      "out_degree": 4
+    },
+    {
+      "id": "def:equivariant_scheduler",
+      "type": "definition",
+      "chapter": 8,
+      "number": "8.1",
+      "order_index": 32,
+      "title": "Equivariant scheduler",
+      "latex_body": "\\begin{align*}\n\\St^{+}&:=\\{\\,s\\in\\St\\mid W(s)\\neq\\emptyset\\,\\}\\\\\n\\mathrm{Equiv}(\\tau)&:\\Longleftrightarrow\\;\\tau\\in W^{\\St^{+}}\\wedge\\forall\\pi\\in\\Sym(W)\\;\\forall s\\in\\St^{+}\\;\\bigl(\\tau(\\pi\\cdot s)=\\pi(\\tau(s))\\bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.IsEquivariant",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 3
+    },
+    {
+      "id": "thm:no_equivariant_scheduler",
+      "type": "theorem",
+      "chapter": 8,
+      "number": "8.1",
+      "order_index": 33,
+      "title": "No equivariant scheduler",
+      "latex_body": "\\[\n\\card{W}\\geq2\\ \\rightarrow\\ \\neg\\exists\\tau\\;\\mathrm{Equiv}(\\tau)\n\\]",
+      "lean_theorem": "WolvesSheep.no_equivariant_scheduler",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 4,
+      "out_degree": 3
+    },
+    {
+      "id": "def:anonymous_policy",
+      "type": "definition",
+      "chapter": 8,
+      "number": "8.2",
+      "order_index": 34,
+      "title": "Anonymous policy",
+      "latex_body": "\\[\n\\rho\\in\\{\\EAT,\\WAIT\\}^{V_{\\mathcal O}}\\qquad\n\\Eat(s):=\\{\\,w\\in W(s)\\mid\\rho(\\mathrm{view}^{\\mathcal O}_w(s))=\\EAT\\,\\}\n\\]",
+      "lean_theorem": "WolvesSheep.Decision",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 7
+    },
+    {
+      "id": "cor:all_or_nothing",
+      "type": "corollary",
+      "chapter": 8,
+      "number": "8.1",
+      "order_index": 35,
+      "title": "All-or-nothing dichotomy",
+      "latex_body": "\\begin{align*}\n\\forall\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\\;\\forall\\rho\\;\\Bigl[\\;&\\forall s\\in\\St\\;\\bigl(\\Eat(s)=\\emptyset\\vee\\Eat(s)=W(s)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\neg\\exists\\tau\\,(\\mathrm{Equiv}(\\tau)\\\\\n&\\qquad\\wedge\\ \\forall s\\in\\St^{+}\\,(\\Eat(s)\\neq\\emptyset\\rightarrow\\tau(s)\\in\\Eat(s)))\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.all_or_nothing",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 4,
+      "out_degree": 2
+    },
+    {
+      "id": "def:info_set",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.1",
+      "order_index": 36,
+      "title": "Information set",
+      "latex_body": "\\[\n\\mathcal K_w(v):=\\{\\,s\\in\\St\\mid w\\in W(s)\\ \\wedge\\ \\mathrm{view}_w(s)=v\\,\\}\n\\]",
+      "lean_theorem": "WolvesSheep.InfoSet",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 2
+    },
+    {
+      "id": "def:worst_case_safety",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.2",
+      "order_index": 37,
+      "title": "Worst-case safety",
+      "latex_body": "\\begin{align*}\n\\mathrm{Out}_w(v)&:=\\{\\,\\apply(s,\\eatact{w})\\mid s\\in\\mathcal K_w(v)\\,\\}\\\\\n\\mathrm{Safe}_w(v,\\EAT)&:\\Longleftrightarrow\\forall s'\\in\\mathrm{Out}_w(v)\\;\\bigl(W(s')=\\emptyset\\bigr)\\\\\n\\mathrm{Safe}_w(v,\\WAIT)&:\\Longleftrightarrow\\top\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.Out",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "def:maximin_policy",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.3",
+      "order_index": 38,
+      "title": "Maximin-rational policy",
+      "latex_body": "\\[\n\\mathrm{MM}(\\rho)\\;:\\Longleftrightarrow\\;\\forall w\\in W\\;\\forall v\\in V\\;\\Bigl(\\mathcal K_w(v)\\neq\\emptyset\\rightarrow\\bigl(\\rho(v)=\\EAT\\leftrightarrow\\mathrm{Safe}_w(v,\\EAT)\\bigr)\\Bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.MM",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 2
+    },
+    {
+      "id": "def:last_wolf_rule",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.4",
+      "order_index": 39,
+      "title": "Last-wolf rule",
+      "latex_body": "\\[\n\\rho_{\\mathrm{last}}\\in\\{\\EAT,\\WAIT\\}^{\\{0,1\\}}\\qquad\\rho_{\\mathrm{last}}(v)=\\EAT\\;:\\Longleftrightarrow\\;v=0\n\\]",
+      "lean_theorem": "WolvesSheep.rhoLast",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "id": "def:run_semantics",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.5",
+      "order_index": 40,
+      "title": "Run semantics",
+      "latex_body": "\\begin{align*}\n\\mathrm{Step}_{\\rho}(s,s')&:\\Longleftrightarrow\\exists w\\in W(s)\\;\\bigl(\\rho(\\mathrm{view}_w(s))=\\EAT\\wedge s'=\\apply(s,\\eatact{w})\\bigr)\\\\\n\\Reach_{\\rho}&:=\\bigcap\\{\\,R\\subseteq\\St\\mid s_0\\in R\\wedge\\forall s\\in R\\;\\forall s'\\;(\\mathrm{Step}_{\\rho}(s,s')\\rightarrow s'\\in R)\\,\\}\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.Step",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "lem:exist_info_sets",
+      "type": "lemma",
+      "chapter": 9,
+      "number": "9.1",
+      "order_index": 41,
+      "title": "Information sets under $\\Oex$",
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\ \\rightarrow\\ \\forall w\\in W\\;\\Bigl[\\;&\\mathcal K_w(0)=\\{s\\in\\St\\mid W(s)=\\{w\\}\\}\\\\\n\\wedge\\;&\\mathcal K_w(1)=\\{s\\in\\St\\mid w\\in W(s)\\wedge\\card{W(s)}\\geq2\\}\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\mathcal K_w(0)\\neq\\emptyset\\wedge\\mathcal K_w(1)\\neq\\emptyset\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.exist_info_sets",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 7,
+      "out_degree": 3
+    },
+    {
+      "id": "thm:last_wolf_optimality",
+      "type": "theorem",
+      "chapter": 9,
+      "number": "9.1",
+      "order_index": 42,
+      "title": "Last-wolf optimality",
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\ \\rightarrow\\ \\Bigl[\\;&\\mathrm{MM}(\\rho_{\\mathrm{last}})\\\\\n\\wedge\\;&\\forall\\rho\\;\\bigl(\\mathrm{MM}(\\rho)\\rightarrow\\forall v\\,(\\exists w\\,\\mathcal K_w(v)\\neq\\emptyset\\rightarrow\\rho(v)=\\rho_{\\mathrm{last}}(v))\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\Reach_{\\rho_{\\mathrm{last}}}=\\{s_0\\}\\wedge\\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\,(\\sigma(s)=\\sigma_0)\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.last_wolf_optimality",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 7,
+      "out_degree": 2
+    },
+    {
+      "id": "def:wait_for_graph",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.1",
+      "order_index": 43,
+      "title": "Wait-for graph",
+      "latex_body": "\\begin{align*}\nE_s&:=\\{\\,(w,u)\\in W(s)\\times W(s)\\mid w\\neq u\\wedge\\rho(\\mathrm{view}_w(s))=\\WAIT\\,\\}\\\\\nE_s^{+}&:=\\bigcap\\{\\,R\\mid E_s\\subseteq R\\wedge\\forall x,y,z\\,(R(x,y)\\wedge R(y,z)\\rightarrow R(x,z))\\,\\}\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.waitFor",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 2
+    },
+    {
+      "id": "def:coffman_conditions",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.2",
+      "order_index": 44,
+      "title": "Coffman conditions",
+      "latex_body": "\\begin{align*}\n\\mathrm{C}_1(s)&:\\Longleftrightarrow\\forall w\\in W(s)\\;\\exists!\\,u\\in W(s)\\;(u=\\mathrm{holder}(r_w))\\qquad\\mathrm{holder}(r_w):=w\\\\\n\\mathrm{C}_2(\\rho,s)&:\\Longleftrightarrow\\forall w\\in W(s)\\;\\bigl(\\rho(\\mathrm{view}_w(s))=\\WAIT\\\\\n&\\qquad\\rightarrow s(w)=\\WOLF\\wedge\\exists u\\in W(s)\\,((w,u)\\in E_s)\\bigr)\\\\\n\\mathrm{C}_3(s)&:\\Longleftrightarrow\\forall w,u\\in W(s)\\;\\bigl(w\\neq u\\rightarrow u\\in W(\\apply(s,\\eatact{w}))\\bigr)\\\\\n\\mathrm{C}_4(\\rho,s)&:\\Longleftrightarrow\\exists w\\in W(s)\\;\\bigl((w,w)\\in E_s^{+}\\bigr)\\\\\n\\mathrm{Dead}(\\rho,s)&:\\Longleftrightarrow W(s)\\neq\\emptyset\\wedge\\neg\\exists s'\\;\\mathrm{Step}_{\\rho}(s,s')\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.C1",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 3
+    },
+    {
+      "id": "lem:c1_c3_always",
+      "type": "lemma",
+      "chapter": 10,
+      "number": "10.1",
+      "order_index": 45,
+      "title": "Exclusion and no preemption",
+      "latex_body": "\\[\n\\forall s\\in\\St\\;\\bigl(\\mathrm{C}_1(s)\\wedge\\mathrm{C}_3(s)\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.c1_c3_always",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:wait_for_complete",
+      "type": "lemma",
+      "chapter": 10,
+      "number": "10.2",
+      "order_index": 46,
+      "title": "Complete wait-for graph",
+      "latex_body": "\\begin{align*}\n\\card{W(s)}\\geq2\\wedge\\forall w\\in W(s)\\,(\\rho(\\mathrm{view}_w(s))=\\WAIT)\\ \\rightarrow\\ &E_s=\\{(w,u)\\in W(s)^{2}\\mid w\\neq u\\}\\\\\n&\\wedge\\ \\mathrm{C}_4(\\rho,s)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.wait_for_complete",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 3,
+      "out_degree": 1
+    },
+    {
+      "id": "thm:coffman_deadlock_with_grass",
+      "type": "theorem",
+      "chapter": 10,
+      "number": "10.1",
+      "order_index": 47,
+      "title": "Coffman deadlock with grass",
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\wedge\\card{W}\\geq2\\ \\rightarrow\\ \\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\;\\Bigl(&\\mathrm{C}_1(s)\\wedge\\mathrm{C}_2(\\rho_{\\mathrm{last}},s)\\wedge\\mathrm{C}_3(s)\\wedge\\mathrm{C}_4(\\rho_{\\mathrm{last}},s)\\\\\n&\\wedge\\ \\mathrm{Dead}(\\rho_{\\mathrm{last}},s)\\wedge\\sigma(s)=\\sigma_0\\Bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.coffman_deadlock_with_grass",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 6,
+      "out_degree": 0
+    },
+    {
+      "id": "def:grassless_model",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.3",
+      "order_index": 48,
+      "title": "Grassless model",
+      "latex_body": "\\begin{align*}\n\\Sigma_{X}&:=\\Sigma\\cup\\{\\STARVED\\}\\\\\n\\St_{X}&:=\\{\\,s\\in\\Sigma_{X}^{E}\\mid s(\\sigma_0)\\neq\\WOLF\\wedge\\exists!\\,e\\in E\\,(s(e)=\\SHEEP)\\,\\}\\\\\n\\mathrm{Starv}(s,s')&:\\Longleftrightarrow s\\in\\St_{X}\\wedge W(s)\\neq\\emptyset\\wedge\\Eat(s)=\\emptyset\\\\\n&\\qquad\\wedge\\ \\forall w\\in W(s)\\,(s'(w)=\\STARVED)\\wedge\\forall e\\in E\\setminus W(s)\\,(s'(e)=s(e))\\\\\n\\mathrm{Legal}(s)&:\\Longleftrightarrow\\card{\\Eat(s)}\\leq1\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.StatusX",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 1
+    },
+    {
+      "id": "thm:starvation_or_collision_without_grass",
+      "type": "theorem",
+      "chapter": 10,
+      "number": "10.2",
+      "order_index": 49,
+      "title": "Starvation or collision without grass",
+      "latex_body": "\\begin{align*}\n\\card{W}\\geq2\\ \\rightarrow\\ \\forall\\mathcal O\\;\\forall\\rho\\;\\Bigl[\\;&\\bigl(\\Eat(s_0)=\\emptyset\\rightarrow\\exists!\\,s'\\,(\\mathrm{Starv}(s_0,s')\\wedge W(s')=\\emptyset\\wedge\\sigma(s')=\\sigma_0)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\Eat(s_0)\\neq\\emptyset\\rightarrow\\neg\\,\\mathrm{Legal}(s_0)\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.starvation_or_collision_without_grass",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 5,
+      "out_degree": 0
+    },
+    {
+      "id": "def:game_tree",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.1",
+      "order_index": 50,
+      "title": "Game tree",
+      "latex_body": "\\begin{align*}\n\\Gamma&=(D,\\mu,\\mathcal I)\\qquad\\card{D}\\in\\mathbb N,\\ \\ \\mu:D\\rightharpoonup W,\\ \\ \\mathcal I\\in\\mathrm{Part}(D)\\\\\n\\mathrm{SingleMover}(\\Gamma)&:\\Longleftrightarrow\\forall h\\in D\\;\\bigl(\\mu(h)\\in W\\bigr)\\\\\n\\mathrm{PerfInfo}(\\Gamma)&:\\Longleftrightarrow\\forall I\\in\\mathcal I\\;\\bigl(\\card{I}=1\\bigr)\\\\\n\\mathrm{Def}(\\mathcal{BI}(\\Gamma))&:\\Longleftrightarrow\\mathrm{SingleMover}(\\Gamma)\\wedge\\mathrm{PerfInfo}(\\Gamma)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.GameTree",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 3
+    },
+    {
+      "id": "def:selector_path",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.2",
+      "order_index": 51,
+      "title": "Selector and played path",
+      "latex_body": "\\begin{align*}\n\\mathrm{Sel}(\\tau)&:\\Longleftrightarrow\\tau\\in W^{\\St^{+}}\\wedge\\forall s\\in\\St^{+}\\;\\bigl(\\tau(s)\\in W(s)\\bigr)\\\\\ns^{\\tau}_{0}&:=s_0\\qquad s^{\\tau}_{j+1}:=\\apply\\bigl(s^{\\tau}_{j},\\eatact{\\tau(s^{\\tau}_{j})}\\bigr)\\\\\n\\mathrm{Path}_{\\tau}&:=\\{\\,s^{\\tau}_{j}\\mid 0\\leq j\\leq\\card{W}\\,\\}\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.Sel",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 4
+    },
+    {
+      "id": "def:aut_model",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.3",
+      "order_index": 52,
+      "title": "Automorphisms of $\\Mm^{*}$",
+      "latex_body": "\\begin{align*}\n\\mathrm{Aut}(\\Mm^{*})&:=\\begin{cases}\\Sym(W) & \\mathrm{ord}=\\bot\\\\ \\{\\,\\pi\\in\\Sym(W)\\mid\\forall u,v\\in W\\,(u\\ordW v\\leftrightarrow\\pi(u)\\ordW\\pi(v))\\,\\} & \\mathrm{ord}=\\ordW\\end{cases}\\\\\n\\mathrm{Equiv}_{G}(\\tau)&:\\Longleftrightarrow\\forall\\pi\\in G\\;\\forall s\\in\\St^{+}\\;\\bigl(\\tau(\\pi\\cdot s)=\\pi(\\tau(s))\\bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.Aut",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "def:model_game",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.4",
+      "order_index": 53,
+      "title": "Game of the extended model",
+      "latex_body": "\\begin{align*}\nD_{\\tau}&:=\\mathrm{Path}_{\\tau}\\cap\\St^{+}\\qquad I_{v}:=\\{\\,s\\in D_{\\tau}\\mid\\mathrm{view}_{\\tau(s)}(s)=v\\,\\}\\\\\n\\Gamma(\\Mm^{*},\\tau)&:=\\bigl(D_{\\tau},\\ \\tau|_{D_{\\tau}},\\ \\{\\,I_{v}\\mid v\\in V,\\ I_{v}\\neq\\emptyset\\,\\}\\bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.DSet",
+      "lean_status": "defined",
+      "in_degree": 3,
+      "out_degree": 2
+    },
+    {
+      "id": "def:bi_admissible",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.5",
+      "order_index": 54,
+      "title": "Backward induction admissible",
+      "latex_body": "\\[\n\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*})):\\Longleftrightarrow\\exists\\tau\\;\\bigl(\\mathrm{Sel}(\\tau)\\wedge\\mathrm{Equiv}_{\\mathrm{Aut}(\\Mm^{*})}(\\tau)\\wedge\\mathrm{Def}(\\mathcal{BI}(\\Gamma(\\Mm^{*},\\tau)))\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.DefBI",
+      "lean_status": "defined",
+      "in_degree": 4,
+      "out_degree": 1
+    },
+    {
+      "id": "def:count_resolving",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.6",
+      "order_index": 55,
+      "title": "At least as informative as the count",
+      "latex_body": "\\[\n\\mathcal O\\succeq\\Ocnt\\;:\\Longleftrightarrow\\;\\forall k,k'\\in\\{1,\\dots,\\card{W}\\}\\;\\bigl(g_{\\mathcal O}(k)=g_{\\mathcal O}(k')\\rightarrow k=k'\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.CountResolving",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:aut_trivial",
+      "type": "lemma",
+      "chapter": 11,
+      "number": "11.1",
+      "order_index": 56,
+      "title": "Automorphism group",
+      "latex_body": "\\[\n\\bigl(\\mathrm{ord}=\\bot\\rightarrow\\mathrm{Aut}(\\Mm^{*})=\\Sym(W)\\bigr)\\wedge\\bigl(\\mathrm{STO}(W,\\ordW)\\rightarrow\\mathrm{Aut}(\\Mm^{*})=\\{\\mathrm{id}_W\\}\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.aut_trivial",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 7,
+      "out_degree": 2
+    },
+    {
+      "id": "lem:path_counts",
+      "type": "lemma",
+      "chapter": 11,
+      "number": "11.2",
+      "order_index": 57,
+      "title": "Path counts",
+      "latex_body": "\\begin{align*}\n\\mathrm{Sel}(\\tau)\\rightarrow\\Bigl(&\\forall j\\leq\\card{W}\\;\\bigl(s^{\\tau}_{j}\\in\\St\\wedge\\card{W(s^{\\tau}_{j})}=\\card{W}-j\\bigr)\\\\\n&\\wedge\\ \\forall s,s'\\in\\mathrm{Path}_{\\tau}\\;\\bigl(\\card{W(s)}=\\card{W(s')}\\rightarrow s=s'\\bigr)\\Bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.path_counts",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 3,
+      "out_degree": 1
+    },
+    {
+      "id": "thm:bi_admissibility_iff",
+      "type": "theorem",
+      "chapter": 11,
+      "number": "11.1",
+      "order_index": 58,
+      "title": "Admissibility equivalence",
+      "latex_body": "\\[\n\\card{W}\\geq2\\ \\rightarrow\\ \\Bigl(\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\ \\longleftrightarrow\\ \\mathrm{ord}\\neq\\bot\\ \\wedge\\ \\mathcal O\\succeq\\Ocnt\\Bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.bi_admissibility_iff",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 10,
+      "out_degree": 1
+    },
+    {
+      "id": "def:outcome_evaluator",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.1",
+      "order_index": 59,
+      "title": "Outcome evaluator and rational choice",
+      "latex_body": "\\begin{align*}\n\\Phi(k,\\WAIT)&:=\\WOLF\\qquad\\Phi(1,\\EAT):=\\SHEEP\\\\\n\\Phi(k+1,\\EAT)&:=\\begin{cases}\\EATEN & \\mathrm{dec}(k)=\\EAT\\\\ \\SHEEP & \\mathrm{dec}(k)=\\WAIT\\end{cases}\\\\\n\\mathrm{dec}(k)&:=\\begin{cases}\\EAT & \\Phi(k,\\EAT)\\succ\\Phi(k,\\WAIT)\\\\ \\WAIT & \\neg\\bigl(\\Phi(k,\\EAT)\\succ\\Phi(k,\\WAIT)\\bigr)\\end{cases}\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.phiEat",
+      "lean_status": "defined",
+      "in_degree": 2,
+      "out_degree": 3
+    },
+    {
+      "id": "lem:decide_recurrence",
+      "type": "lemma",
+      "chapter": 12,
+      "number": "12.1",
+      "order_index": 60,
+      "title": "Decision recurrence",
+      "latex_body": "\\[\n\\mathrm{dec}(1)=\\EAT\\ \\wedge\\ \\forall k\\geq1\\;\\bigl(\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\mathrm{dec}(k)=\\WAIT\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.decide_recurrence",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 3,
+      "out_degree": 1
+    },
+    {
+      "id": "thm:internal_parity",
+      "type": "theorem",
+      "chapter": 12,
+      "number": "12.1",
+      "order_index": 61,
+      "title": "Internal parity",
+      "latex_body": "\\[\n\\forall k\\geq1\\;\\bigl(\\mathrm{dec}(k)=\\EAT\\ \\longleftrightarrow\\ k\\bmod2=1\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.internal_parity",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "id": "def:scheduled_run",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.2",
+      "order_index": 62,
+      "title": "Scheduled run and eaten sheep",
+      "latex_body": "\\begin{align*}\n\\rho_{\\mathcal{BI}}(k)&:=\\mathrm{dec}(k)\\qquad(V=\\mathbb N)\\\\\n\\mathrm{Step}_{\\rho,\\tau}(s,s')&:\\Longleftrightarrow s\\in\\St^{+}\\wedge\\rho(\\mathrm{view}_{\\tau(s)}(s))=\\EAT\\wedge s'=\\apply(s,\\eatact{\\tau(s)})\\\\\n\\mathrm{Eaten}(\\tau,\\rho)&:\\Longleftrightarrow\\exists s'\\;\\bigl(\\mathrm{Step}_{\\rho,\\tau}(s_0,s')\\wedge s'(\\sigma_0)=\\EATEN\\bigr)\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.rhoBI",
+      "lean_status": "defined",
+      "in_degree": 4,
+      "out_degree": 1
+    },
+    {
+      "id": "lem:eaten_iff_first_eat",
+      "type": "lemma",
+      "chapter": 12,
+      "number": "12.2",
+      "order_index": 63,
+      "title": "Eaten iff the first mover eats",
+      "latex_body": "\\[\n\\card{W}\\geq1\\wedge\\mathrm{Sel}(\\tau)\\ \\rightarrow\\ \\bigl(\\mathrm{Eaten}(\\tau,\\rho)\\leftrightarrow\\rho(\\mathrm{view}_{\\tau(s_0)}(s_0))=\\EAT\\bigr)\n\\]",
+      "lean_theorem": "WolvesSheep.eaten_iff_first_eat",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 4,
+      "out_degree": 1
+    },
+    {
+      "id": "def:regime",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.3",
+      "order_index": 64,
+      "title": "Regime",
+      "latex_body": "\\[\n\\mathrm{reg}(\\mathrm{ord},\\mathcal O):=\\begin{cases}\n\\mathrm{R}_1 & \\mathrm{ord}=\\bot\\\\\n\\mathrm{R}_2 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Ocnt\\\\\n\\mathrm{R}_3 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Oex\\\\\n\\mathrm{R}_4 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Oemp\n\\end{cases}\n\\]",
+      "lean_theorem": "WolvesSheep.Regime",
+      "lean_status": "defined",
+      "in_degree": 1,
+      "out_degree": 1
+    },
+    {
+      "id": "thm:regime_classification",
+      "type": "theorem",
+      "chapter": 12,
+      "number": "12.2",
+      "order_index": 65,
+      "title": "Regime classification",
+      "latex_body": "\\begin{align*}\n\\card{W}\\geq2\\ \\rightarrow\\ \\Bigl[\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_1\\rightarrow\\neg\\,\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\wedge(\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_2\\wedge\\tau=\\min_{\\prec_W}\\rightarrow(\\mathrm{Eaten}(\\tau,\\rho_{\\mathcal{BI}})\\leftrightarrow\\card{W}\\bmod2=1)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_3\\wedge\\tau=\\min_{\\prec_W}\\rightarrow\\forall\\rho\\,(\\mathrm{MM}(\\rho)\\rightarrow\\neg\\,\\mathrm{Eaten}(\\tau,\\rho))\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_4\\wedge\\tau=\\min_{\\prec_W}\\rightarrow\\forall\\rho\\,(\\mathrm{MM}(\\rho)\\rightarrow\\neg\\,\\mathrm{Eaten}(\\tau,\\rho))\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "lean_theorem": "WolvesSheep.regime_classification",
+      "lean_status": "verified_zero_sorry",
+      "in_degree": 15,
+      "out_degree": 0
+    }
+  ],
+  "edges": [
+    {
+      "source": "def:unique_exists",
+      "target": "def:definite_description",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:inference_rules",
+      "target": "lem:hyp_syllogism",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:entity_set",
+      "target": "def:state_space",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "def:state_space",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:function_space",
+      "target": "def:state_space",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "def:state_space",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:state_space",
+      "target": "def:projections",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:definite_description",
+      "target": "def:projections",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:state_space",
+      "target": "def:initial_state",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:sheep_not_wolf",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "lem:sheep_not_wolf",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:state_space",
+      "target": "lem:sheep_not_wolf",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:definite_description",
+      "target": "lem:sheep_not_wolf",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:initial_state",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:state_space",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:definite_description",
+      "target": "lem:initial_valid",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "def:action_alphabet",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:action_alphabet",
+      "target": "def:apply",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:apply",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "def:transition",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "def:preference",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:sheep_not_wolf",
+      "target": "lem:wolf_count_decrement",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:cardinality",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:state_space",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:definite_description",
+      "target": "lem:wolf_count_decrement",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "def:sym_action",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:state_space",
+      "target": "def:sym_action",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:action_alphabet",
+      "target": "def:sym_action",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:function_space",
+      "target": "def:sym_action",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:sym_action",
+      "target": "def:transposition",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:transposition",
+      "target": "lem:transposition_perm",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:sym_action",
+      "target": "lem:transposition_perm",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:function_space",
+      "target": "lem:transposition_perm",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:sym_action",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:state_space",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:apply",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:initial_state",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "lem:automorphism_invariance",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:definite_description",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:function_space",
+      "target": "lem:automorphism_invariance",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "ax:o1",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "ax:o1",
+      "target": "def:sto",
+      "relation": "applies_axiom",
+      "in_reduction": true
+    },
+    {
+      "source": "ax:o2",
+      "target": "def:sto",
+      "relation": "applies_axiom",
+      "in_reduction": true
+    },
+    {
+      "source": "ax:o3",
+      "target": "def:sto",
+      "relation": "applies_axiom",
+      "in_reduction": true
+    },
+    {
+      "source": "def:sto",
+      "target": "def:scheduler",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:scheduler",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:definite_description",
+      "target": "def:scheduler",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:projections",
+      "target": "def:observation_classes",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:iverson",
+      "target": "def:observation_classes",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:cardinality",
+      "target": "def:observation_classes",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:sto",
+      "target": "def:extended_model",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:extended_model",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:state_space",
+      "target": "def:extended_model",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:sto",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:scheduler",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:cardinality",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "ax:o1",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "ax:o2",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "ax:o3",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "lem:scheduler_exists_unique",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "lem:views_count",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:cardinality",
+      "target": "lem:views_count",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:iverson",
+      "target": "lem:views_count",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:views_count",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:sym_action",
+      "target": "def:equivariant_scheduler",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:projections",
+      "target": "def:equivariant_scheduler",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:automorphism_invariance",
+      "target": "def:equivariant_scheduler",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:equivariant_scheduler",
+      "target": "thm:no_equivariant_scheduler",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:transposition_perm",
+      "target": "thm:no_equivariant_scheduler",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:automorphism_invariance",
+      "target": "thm:no_equivariant_scheduler",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "thm:no_equivariant_scheduler",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:anonymous_policy",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:anonymous_policy",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "cor:all_or_nothing",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:views_count",
+      "target": "cor:all_or_nothing",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "thm:no_equivariant_scheduler",
+      "target": "cor:all_or_nothing",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "cor:all_or_nothing",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:info_set",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:info_set",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:info_set",
+      "target": "def:worst_case_safety",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "def:worst_case_safety",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:preference",
+      "target": "def:worst_case_safety",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:worst_case_safety",
+      "target": "def:maximin_policy",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:maximin_policy",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:last_wolf_rule",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:last_wolf_rule",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "def:run_semantics",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:run_semantics",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:initial_state",
+      "target": "def:run_semantics",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:info_set",
+      "target": "lem:exist_info_sets",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "lem:exist_info_sets",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:views_count",
+      "target": "lem:exist_info_sets",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "lem:exist_info_sets",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:iverson",
+      "target": "lem:exist_info_sets",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:state_space",
+      "target": "lem:exist_info_sets",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:projections",
+      "target": "lem:exist_info_sets",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:maximin_policy",
+      "target": "thm:last_wolf_optimality",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:last_wolf_rule",
+      "target": "thm:last_wolf_optimality",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:run_semantics",
+      "target": "thm:last_wolf_optimality",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:exist_info_sets",
+      "target": "thm:last_wolf_optimality",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:wolf_count_decrement",
+      "target": "thm:last_wolf_optimality",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "thm:last_wolf_optimality",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:worst_case_safety",
+      "target": "thm:last_wolf_optimality",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:wait_for_graph",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:wait_for_graph",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:wait_for_graph",
+      "target": "def:coffman_conditions",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "def:coffman_conditions",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:run_semantics",
+      "target": "def:coffman_conditions",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:coffman_conditions",
+      "target": "lem:c1_c3_always",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:wolf_count_decrement",
+      "target": "lem:c1_c3_always",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:wait_for_graph",
+      "target": "lem:wait_for_complete",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:coffman_conditions",
+      "target": "lem:wait_for_complete",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:cardinality",
+      "target": "lem:wait_for_complete",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "thm:last_wolf_optimality",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:exist_info_sets",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:c1_c3_always",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:wait_for_complete",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:coffman_conditions",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "thm:coffman_deadlock_with_grass",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:state_space",
+      "target": "def:grassless_model",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:grassless_model",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:projections",
+      "target": "def:grassless_model",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:grassless_model",
+      "target": "thm:starvation_or_collision_without_grass",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "cor:all_or_nothing",
+      "target": "thm:starvation_or_collision_without_grass",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "thm:starvation_or_collision_without_grass",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:function_space",
+      "target": "thm:starvation_or_collision_without_grass",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:unique_exists",
+      "target": "thm:starvation_or_collision_without_grass",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "def:game_tree",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:equivariant_scheduler",
+      "target": "def:selector_path",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "def:selector_path",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:initial_state",
+      "target": "def:selector_path",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:extended_model",
+      "target": "def:aut_model",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:sym_action",
+      "target": "def:aut_model",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:equivariant_scheduler",
+      "target": "def:aut_model",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:selector_path",
+      "target": "def:model_game",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:game_tree",
+      "target": "def:model_game",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:model_game",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:aut_model",
+      "target": "def:bi_admissible",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:model_game",
+      "target": "def:bi_admissible",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:selector_path",
+      "target": "def:bi_admissible",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:game_tree",
+      "target": "def:bi_admissible",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:observation_classes",
+      "target": "def:count_resolving",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:aut_model",
+      "target": "lem:aut_trivial",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:sto",
+      "target": "lem:aut_trivial",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "ax:o1",
+      "target": "lem:aut_trivial",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "ax:o2",
+      "target": "lem:aut_trivial",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "def:sym_action",
+      "target": "lem:aut_trivial",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:entity_set",
+      "target": "lem:aut_trivial",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "ax:o3",
+      "target": "lem:aut_trivial",
+      "relation": "applies_axiom",
+      "in_reduction": false
+    },
+    {
+      "source": "def:selector_path",
+      "target": "lem:path_counts",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:wolf_count_decrement",
+      "target": "lem:path_counts",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "lem:path_counts",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:bi_admissible",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:count_resolving",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:aut_trivial",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:path_counts",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "thm:no_equivariant_scheduler",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:scheduler_exists_unique",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:views_count",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:scheduler",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:game_tree",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:model_game",
+      "target": "thm:bi_admissibility_iff",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:preference",
+      "target": "def:outcome_evaluator",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "def:outcome_evaluator",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:outcome_evaluator",
+      "target": "lem:decide_recurrence",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:preference",
+      "target": "lem:decide_recurrence",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:status_alphabet",
+      "target": "lem:decide_recurrence",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:decide_recurrence",
+      "target": "thm:internal_parity",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:outcome_evaluator",
+      "target": "thm:internal_parity",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:outcome_evaluator",
+      "target": "def:scheduled_run",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:selector_path",
+      "target": "def:scheduled_run",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:anonymous_policy",
+      "target": "def:scheduled_run",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:initial_state",
+      "target": "def:scheduled_run",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "def:scheduled_run",
+      "target": "lem:eaten_iff_first_eat",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:apply",
+      "target": "lem:eaten_iff_first_eat",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "lem:eaten_iff_first_eat",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:wolf_count_decrement",
+      "target": "lem:eaten_iff_first_eat",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "def:extended_model",
+      "target": "def:regime",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "def:regime",
+      "target": "thm:regime_classification",
+      "relation": "uses_definition",
+      "in_reduction": true
+    },
+    {
+      "source": "thm:bi_admissibility_iff",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "cor:all_or_nothing",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "thm:internal_parity",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:eaten_iff_first_eat",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "thm:last_wolf_optimality",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": true
+    },
+    {
+      "source": "lem:exist_info_sets",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:maximin_policy",
+      "target": "thm:regime_classification",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:scheduler_exists_unique",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "def:scheduler",
+      "target": "thm:regime_classification",
+      "relation": "uses_definition",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:views_count",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:initial_valid",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:aut_trivial",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "thm:no_equivariant_scheduler",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    },
+    {
+      "source": "lem:wolf_count_decrement",
+      "target": "thm:regime_classification",
+      "relation": "cites_theorem",
+      "in_reduction": false
+    }
+  ],
+  "audit_report": {
+    "total_nodes": 66,
+    "total_edges": 203,
+    "edges_in_transitive_reduction": 113,
+    "is_dag": true,
+    "cycles_detected": [],
+    "forward_reference_violations": []
+  }
+}

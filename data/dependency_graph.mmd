@@ -1,0 +1,208 @@
+graph TD
+  %% 113 of 203 dependencies drawn (transitive reduction)
+  classDef act0 fill:#e3f2fd,stroke:#1565c0,color:#111
+  classDef act1 fill:#e8f5e9,stroke:#2e7d32,color:#111
+  classDef act2 fill:#fff3e0,stroke:#e65100,color:#111
+  classDef act3 fill:#f3e5f5,stroke:#6a1b9a,color:#111
+  def_function_space(["2.1 Function space"]):::act0
+  def_unique_exists(["2.2 Unique existence"]):::act0
+  def_definite_description(["2.3 Definite description"]):::act0
+  def_iverson(["2.4 Iverson bracket"]):::act0
+  def_cardinality(["2.5 Cardinality"]):::act0
+  def_inference_rules(["3.1 Inference rules"]):::act0
+  lem_hyp_syllogism["3.1 Hypothetical syllogism ✓"]:::act0
+  def_entity_set(["4.1 Entity set"]):::act0
+  def_status_alphabet(["4.2 Status alphabet"]):::act0
+  def_state_space(["4.3 State space"]):::act0
+  def_projections(["4.4 Projections"]):::act0
+  def_initial_state(["4.5 Initial state"]):::act0
+  lem_sheep_not_wolf["4.1 Disjointness ✓"]:::act0
+  lem_initial_valid["4.2 Initial state is valid ✓"]:::act0
+  def_action_alphabet(["5.1 Action alphabet"]):::act1
+  def_apply(["5.2 Apply"]):::act1
+  def_transition(["5.3 Transition relation"]):::act1
+  def_preference(["5.4 Preference"]):::act1
+  lem_wolf_count_decrement["5.1 Wolf-count decrement ✓"]:::act1
+  def_sym_action(["6.1 Symmetric group action"]):::act1
+  def_transposition(["6.2 Transposition"]):::act1
+  lem_transposition_perm["6.1 Transposition is a permutation ✓"]:::act1
+  lem_automorphism_invariance["6.2 Automorphism invariance ✓"]:::act1
+  ax_o1{{"7.1 Irreflexivity"}}:::act2
+  ax_o2{{"7.2 Transitivity"}}:::act2
+  ax_o3{{"7.3 Totality"}}:::act2
+  def_sto(["7.1 Strict total order"]):::act2
+  def_scheduler(["7.2 Scheduler"]):::act2
+  def_observation_classes(["7.3 Observation classes"]):::act2
+  def_extended_model(["7.4 Extended model"]):::act2
+  lem_scheduler_exists_unique["7.1 Scheduler exists and is unique ✓"]:::act2
+  lem_views_count["7.2 Views factor through the wolf count ✓"]:::act2
+  def_equivariant_scheduler(["8.1 Equivariant scheduler"]):::act2
+  thm_no_equivariant_scheduler[["8.1 No equivariant scheduler ✓"]]:::act2
+  def_anonymous_policy(["8.2 Anonymous policy"]):::act2
+  cor_all_or_nothing[/"8.1 All-or-nothing dichotomy ✓"/]:::act2
+  def_info_set(["9.1 Information set"]):::act2
+  def_worst_case_safety(["9.2 Worst-case safety"]):::act2
+  def_maximin_policy(["9.3 Maximin-rational policy"]):::act2
+  def_last_wolf_rule(["9.4 Last-wolf rule"]):::act2
+  def_run_semantics(["9.5 Run semantics"]):::act2
+  lem_exist_info_sets["9.1 Information sets under Oex ✓"]:::act2
+  thm_last_wolf_optimality[["9.1 Last-wolf optimality ✓"]]:::act2
+  def_wait_for_graph(["10.1 Wait-for graph"]):::act2
+  def_coffman_conditions(["10.2 Coffman conditions"]):::act2
+  lem_c1_c3_always["10.1 Exclusion and no preemption ✓"]:::act2
+  lem_wait_for_complete["10.2 Complete wait-for graph ✓"]:::act2
+  thm_coffman_deadlock_with_grass[["10.1 Coffman deadlock with grass ✓"]]:::act2
+  def_grassless_model(["10.3 Grassless model"]):::act2
+  thm_starvation_or_collision_without_grass[["10.2 Starvation or collision without grass ✓"]]:::act2
+  def_game_tree(["11.1 Game tree"]):::act3
+  def_selector_path(["11.2 Selector and played path"]):::act3
+  def_aut_model(["11.3 Automorphisms of Mm^*"]):::act3
+  def_model_game(["11.4 Game of the extended model"]):::act3
+  def_bi_admissible(["11.5 Backward induction admissible"]):::act3
+  def_count_resolving(["11.6 At least as informative as the count"]):::act3
+  lem_aut_trivial["11.1 Automorphism group ✓"]:::act3
+  lem_path_counts["11.2 Path counts ✓"]:::act3
+  thm_bi_admissibility_iff[["11.1 Admissibility equivalence ✓"]]:::act3
+  def_outcome_evaluator(["12.1 Outcome evaluator and rational choice"]):::act3
+  lem_decide_recurrence["12.1 Decision recurrence ✓"]:::act3
+  thm_internal_parity[["12.1 Internal parity ✓"]]:::act3
+  def_scheduled_run(["12.2 Scheduled run and eaten sheep"]):::act3
+  lem_eaten_iff_first_eat["12.2 Eaten iff the first mover eats ✓"]:::act3
+  def_regime(["12.3 Regime"]):::act3
+  thm_regime_classification[["12.2 Regime classification ✓"]]:::act3
+  def_unique_exists --> def_definite_description
+  def_inference_rules --> lem_hyp_syllogism
+  def_entity_set --> def_state_space
+  def_status_alphabet --> def_state_space
+  def_function_space --> def_state_space
+  def_unique_exists --> def_state_space
+  def_state_space --> def_projections
+  def_definite_description --> def_projections
+  def_state_space --> def_initial_state
+  def_projections --> lem_sheep_not_wolf
+  def_initial_state --> lem_initial_valid
+  def_projections --> lem_initial_valid
+  def_entity_set --> def_action_alphabet
+  def_action_alphabet --> def_apply
+  def_projections --> def_apply
+  def_apply --> def_transition
+  def_status_alphabet --> def_preference
+  def_apply --> lem_wolf_count_decrement
+  lem_sheep_not_wolf --> lem_wolf_count_decrement
+  def_cardinality --> lem_wolf_count_decrement
+  def_state_space --> def_sym_action
+  def_action_alphabet --> def_sym_action
+  def_sym_action --> def_transposition
+  def_transposition --> lem_transposition_perm
+  def_sym_action --> lem_automorphism_invariance
+  def_apply --> lem_automorphism_invariance
+  lem_initial_valid --> lem_automorphism_invariance
+  def_entity_set --> ax_o1
+  ax_o1 --> def_sto
+  ax_o2 --> def_sto
+  ax_o3 --> def_sto
+  def_sto --> def_scheduler
+  def_projections --> def_scheduler
+  def_projections --> def_observation_classes
+  def_iverson --> def_observation_classes
+  def_cardinality --> def_observation_classes
+  def_sto --> def_extended_model
+  def_observation_classes --> def_extended_model
+  def_scheduler --> lem_scheduler_exists_unique
+  def_cardinality --> lem_scheduler_exists_unique
+  def_observation_classes --> lem_views_count
+  lem_automorphism_invariance --> def_equivariant_scheduler
+  def_equivariant_scheduler --> thm_no_equivariant_scheduler
+  lem_transposition_perm --> thm_no_equivariant_scheduler
+  def_observation_classes --> def_anonymous_policy
+  def_anonymous_policy --> cor_all_or_nothing
+  lem_views_count --> cor_all_or_nothing
+  thm_no_equivariant_scheduler --> cor_all_or_nothing
+  def_observation_classes --> def_info_set
+  def_info_set --> def_worst_case_safety
+  def_apply --> def_worst_case_safety
+  def_preference --> def_worst_case_safety
+  def_worst_case_safety --> def_maximin_policy
+  def_anonymous_policy --> def_maximin_policy
+  def_anonymous_policy --> def_last_wolf_rule
+  def_apply --> def_run_semantics
+  def_anonymous_policy --> def_run_semantics
+  def_initial_state --> def_run_semantics
+  def_info_set --> lem_exist_info_sets
+  lem_views_count --> lem_exist_info_sets
+  lem_initial_valid --> lem_exist_info_sets
+  def_maximin_policy --> thm_last_wolf_optimality
+  def_last_wolf_rule --> thm_last_wolf_optimality
+  def_run_semantics --> thm_last_wolf_optimality
+  lem_exist_info_sets --> thm_last_wolf_optimality
+  lem_wolf_count_decrement --> thm_last_wolf_optimality
+  def_anonymous_policy --> def_wait_for_graph
+  def_wait_for_graph --> def_coffman_conditions
+  def_run_semantics --> def_coffman_conditions
+  def_coffman_conditions --> lem_c1_c3_always
+  lem_wolf_count_decrement --> lem_c1_c3_always
+  def_coffman_conditions --> lem_wait_for_complete
+  thm_last_wolf_optimality --> thm_coffman_deadlock_with_grass
+  lem_c1_c3_always --> thm_coffman_deadlock_with_grass
+  lem_wait_for_complete --> thm_coffman_deadlock_with_grass
+  def_anonymous_policy --> def_grassless_model
+  def_grassless_model --> thm_starvation_or_collision_without_grass
+  cor_all_or_nothing --> thm_starvation_or_collision_without_grass
+  def_entity_set --> def_game_tree
+  def_equivariant_scheduler --> def_selector_path
+  def_extended_model --> def_aut_model
+  def_equivariant_scheduler --> def_aut_model
+  def_selector_path --> def_model_game
+  def_game_tree --> def_model_game
+  def_observation_classes --> def_model_game
+  def_aut_model --> def_bi_admissible
+  def_model_game --> def_bi_admissible
+  def_observation_classes --> def_count_resolving
+  def_aut_model --> lem_aut_trivial
+  def_selector_path --> lem_path_counts
+  lem_wolf_count_decrement --> lem_path_counts
+  def_bi_admissible --> thm_bi_admissibility_iff
+  def_count_resolving --> thm_bi_admissibility_iff
+  lem_aut_trivial --> thm_bi_admissibility_iff
+  lem_path_counts --> thm_bi_admissibility_iff
+  thm_no_equivariant_scheduler --> thm_bi_admissibility_iff
+  lem_scheduler_exists_unique --> thm_bi_admissibility_iff
+  lem_views_count --> thm_bi_admissibility_iff
+  def_preference --> def_outcome_evaluator
+  def_outcome_evaluator --> lem_decide_recurrence
+  lem_decide_recurrence --> thm_internal_parity
+  def_outcome_evaluator --> def_scheduled_run
+  def_selector_path --> def_scheduled_run
+  def_anonymous_policy --> def_scheduled_run
+  def_scheduled_run --> lem_eaten_iff_first_eat
+  lem_wolf_count_decrement --> lem_eaten_iff_first_eat
+  def_extended_model --> def_regime
+  def_regime --> thm_regime_classification
+  thm_bi_admissibility_iff --> thm_regime_classification
+  cor_all_or_nothing --> thm_regime_classification
+  thm_internal_parity --> thm_regime_classification
+  lem_eaten_iff_first_eat --> thm_regime_classification
+  thm_last_wolf_optimality --> thm_regime_classification
+  style lem_hyp_syllogism stroke:#2e7d32,stroke-width:3px
+  style lem_sheep_not_wolf stroke:#2e7d32,stroke-width:3px
+  style lem_initial_valid stroke:#2e7d32,stroke-width:3px
+  style lem_wolf_count_decrement stroke:#2e7d32,stroke-width:3px
+  style lem_transposition_perm stroke:#2e7d32,stroke-width:3px
+  style lem_automorphism_invariance stroke:#2e7d32,stroke-width:3px
+  style lem_scheduler_exists_unique stroke:#2e7d32,stroke-width:3px
+  style lem_views_count stroke:#2e7d32,stroke-width:3px
+  style thm_no_equivariant_scheduler stroke:#2e7d32,stroke-width:3px
+  style cor_all_or_nothing stroke:#2e7d32,stroke-width:3px
+  style lem_exist_info_sets stroke:#2e7d32,stroke-width:3px
+  style thm_last_wolf_optimality stroke:#2e7d32,stroke-width:3px
+  style lem_c1_c3_always stroke:#2e7d32,stroke-width:3px
+  style lem_wait_for_complete stroke:#2e7d32,stroke-width:3px
+  style thm_coffman_deadlock_with_grass stroke:#2e7d32,stroke-width:3px
+  style thm_starvation_or_collision_without_grass stroke:#2e7d32,stroke-width:3px
+  style lem_aut_trivial stroke:#2e7d32,stroke-width:3px
+  style lem_path_counts stroke:#2e7d32,stroke-width:3px
+  style thm_bi_admissibility_iff stroke:#2e7d32,stroke-width:3px
+  style lem_decide_recurrence stroke:#2e7d32,stroke-width:3px
+  style thm_internal_parity stroke:#2e7d32,stroke-width:3px
+  style lem_eaten_iff_first_eat stroke:#2e7d32,stroke-width:3px
+  style thm_regime_classification stroke:#2e7d32,stroke-width:3px

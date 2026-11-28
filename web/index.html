@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wolves, Sheep, and Symmetry: Interactive Reader</title>
+  <meta name="description" content="Interactive reader for the formal reconstruction of the 99 wolves and 1 sheep puzzle, with hover previews and Lean 4 verification badges.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="offline-notice" role="status" hidden>
+    KaTeX or Mermaid could not be loaded (offline?). The text is still readable; formulas are shown as
+    LaTeX source and the dependency graph is shown as a list.
+  </div>
+
+  <header id="topbar">
+    <button id="menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true">&#9776;</button>
+    <h1 id="site-title">Wolves, Sheep, and Symmetry</h1>
+    <div class="view-switch" role="group" aria-label="View">
+      <button id="view-reading" type="button" class="active" aria-pressed="true">Monograph</button>
+      <button id="view-graph" type="button" aria-pressed="false">Dependency graph</button>
+    </div>
+    <button id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+  </header>
+
+  <div id="layout">
+    <nav id="sidebar" aria-label="Chapters">
+      <label class="search">
+        <span class="sr-only">Filter symbols and theorems</span>
+        <input id="search" type="search" placeholder="Filter symbols, theorems, titles" autocomplete="off">
+      </label>
+      <div id="search-results" hidden></div>
+      <div id="chapter-nav"></div>
+    </nav>
+
+    <main id="reader" tabindex="-1"></main>
+
+    <section id="graph-view" hidden aria-label="Dependency graph">
+      <div class="graph-toolbar">
+        <button type="button" id="graph-zoom-out" aria-label="Zoom out">&minus;</button>
+        <button type="button" id="graph-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="graph-reset">Reset</button>
+        <span class="legend">
+          <span class="chip focus">selected</span>
+          <span class="chip up">upstream</span>
+          <span class="chip down">downstream</span>
+          <span class="chip lean">&#10003; verified in Lean 4</span>
+        </span>
+      </div>
+      <div id="graph-info" aria-live="polite">Click a node to highlight everything it depends on and everything that depends on it.</div>
+      <div id="graph-container"></div>
+    </section>
+  </div>
+
+  <div id="hover-card" class="hover-card" role="tooltip" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js" crossorigin="anonymous"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

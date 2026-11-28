@@ -21,7 +21,7 @@ The informal argument is in [docs/source/argument.md](docs/source/argument.md).
 |---|---|---|---|
 | 1 | LaTeX monograph (13 chapters) + `registry.json` | [monograph/](monograph), [data/registry.json](data/registry.json) | done |
 | 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean), [data/lean_proof_manifest.json](data/lean_proof_manifest.json) | done |
-| 3 | Dependency DAG + interactive web reader | [web/](web), [data/](data) | planned |
+| 3 | Dependency DAG + interactive web reader | [web/](web), [data/dependency_graph.json](data/dependency_graph.json) | done |
 
 See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow.
 
@@ -42,6 +42,19 @@ Requires [elan](https://github.com/leanprover/elan); Mathlib is fetched from its
 ```
 cd lean && lake build
 python3 scripts/build_lean_manifest.py --axioms   # data/lean_proof_manifest.json
+```
+
+## Interactive reader
+
+Open [web/index.html](web/index.html) in a browser (no build step, works from `file://`; KaTeX and Mermaid
+are loaded from a CDN). Hover over any reference or defined symbol for a Wikipedia-style preview with the
+statement, the Lean 4 badge and upstream dependencies; click to pin; switch to the dependency graph to
+highlight ancestors and descendants of any item.
+
+```
+python3 scripts/build_dependency_graph.py   # data/dependency_graph.{json,mmd}
+python3 scripts/build_web_data.py           # web/data.js
+PLAYWRIGHT_PATH=/path/to/node_modules/playwright node web/tests/smoke.mjs   # browser smoke test
 ```
 
 ## Repository layout
