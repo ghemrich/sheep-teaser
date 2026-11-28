@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [0.2.1] - 2026-11-28
+
+### Added
+- Disclaimer that this is a hobby experiment with an AI assistant and not a professional publication: README section,
+  banner in the web reader, line on the title page and a "word of honesty" in the Reader's Note.
+
 ## [0.2.0] - 2026-11-28
 
 ### Changed
