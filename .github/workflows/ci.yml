@@ -25,12 +25,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended lmodern
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-pictures \
+            texlive-fonts-recommended lmodern poppler-utils
       - name: Audit sources
         run: python3 scripts/audit_monograph.py
       - name: Build PDF
         run: make -C monograph
+      - name: Compile the TikZ figures
+        run: python3 scripts/build_figures.py
       - name: Check that registry.json is up to date
         run: |
           python3 scripts/build_registry.py

@@ -3,6 +3,21 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [0.2.0] - 2026-11-28
+
+### Changed
+- Warm upgrade of the whole human layer (spec `docs/pipeline/01B_latex_monograph_warm_upgrade.md`): five beats per
+  chapter (hook, napkin sketch, toy sandbox, friendly translation, formal summit), a kinder and funnier voice,
+  de-jargoned introductions, "How to read this proof like code" hints and a new reading list. In the PDF and in the web reader.
+- The formal layer is unchanged: all 66 formal blocks are byte-identical to v0.1.0; `registry.json`, the Lean
+  proofs and the dependency graph did not change.
+
+### Added
+- 15 hand-drawn figures (`monograph/figures/`, TikZ via `monograph/sketchmath.sty`), shown in the PDF and as SVG in the reader,
+  plus "Grab a pencil" boxes.
+- `docs/STYLE.md`; `scripts/build_figures.py`; `scripts/check_formal_frozen.py`.
+- Audit: five beats in order, figure and alt-text checks, paragraph-length (lightness) limit.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
