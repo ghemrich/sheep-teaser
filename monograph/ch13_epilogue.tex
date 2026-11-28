@@ -12,11 +12,11 @@ stands on its own.
 \toprule
 \textbf{Field} & \textbf{Where it appeared} & \textbf{Key idea to take away}\\
 \midrule
-First-order logic and natural deduction & Chapters 2--3; every Fitch proof & A proof is a checkable object: each line has a rule and premises\\
-Naive set and order theory & Chapters 2, 4, 7 & States are functions, wolves form a set, a queue is a strict total order\\
-Group actions and symmetry & Chapters 6, 8, 11 & A rule that ignores names must commute with every relabeling, which forces strong restrictions\\
-State-transition systems and deadlock theory & Chapters 5, 9, 10 & Reachability and the four Coffman conditions explain why nothing happens\\
-Extensive-form and epistemic game theory & Chapters 9, 11, 12 & Backward induction needs a mover at every node and perfect information\\
+First-order logic and natural deduction & Chapters \ref{ch:language}--\ref{ch:fitch}; every Fitch proof & A proof is a checkable object: each line has a rule and premises\\
+Naive set and order theory & Chapters \ref{ch:language}, \ref{ch:state}, \ref{ch:ingredients} & States are functions, wolves form a set, a queue is a strict total order\\
+Group actions and symmetry & Chapters \ref{ch:symmetry}, \ref{ch:roadblock}, \ref{ch:gametrees} & A rule that ignores names must commute with every relabeling, which forces strong restrictions\\
+State-transition systems and deadlock theory & Chapters \ref{ch:transitions}, \ref{ch:lastwolf}, \ref{ch:deadlock} & Reachability and the four Coffman conditions explain why nothing happens\\
+Extensive-form and epistemic game theory & Chapters \ref{ch:lastwolf}, \ref{ch:gametrees}, \ref{ch:regimes} & Backward induction needs a mover at every node and perfect information\\
 Formal verification & The accompanying Lean~4 development & Every boxed item has a machine-checked counterpart with no \texttt{sorry} and no added axiom\\
 \bottomrule
 \end{tabularx}
@@ -29,14 +29,14 @@ an order of the wolves and the ability to count them, and the odd/even rule is a
 (Theorems~12.1 and~12.2).
 
 Remove the order, and no turn rule that ignores name tags exists
-(Theorem~8.1), so the wolves can only freeze or collide (Chapter~10). Keep the order but weaken
+(Theorem~8.1), so the wolves can only freeze or collide (Chapter~\ref{ch:deadlock}). Keep the order but weaken
 the senses, and a careful wolf adopts the last-wolf rule (Theorem~9.1), or, if blind, never eats.
 Theorem~11.1 says that these are the only two ingredients that matter.
 
 \section{Honest limits}
 
 Two modelling choices deserve a second look. First, a wolf that waits ends the game in the
-internal induction (Chapter~12). This is justified because the next wolf in the queue sees the same
+internal induction (Chapter~\ref{ch:regimes}). This is justified because the next wolf in the queue sees the same
 head-count and reaches the same conclusion. Second, without grass we let waiting wolves starve
 \emph{simultaneously} (Definition~\ref{def:grassless_model}), because starvation, like eating, is
 a global event, and without a queue nothing can sequence it.
@@ -47,25 +47,25 @@ good to know which ones you are making.
 
 \section{Where to read next}
 
-\paragraph{If the small islands and drawings appealed to you (Chapters 1 to 6).}
+\paragraph{If the small islands and drawings appealed to you (Chapters \ref{ch:island} to \ref{ch:symmetry}).}
 George Pólya, \emph{How to Solve It}, teaches the habit of trying the small case first. Raymond Smullyan, \emph{What Is the Name of This Book?}, is a collection of logic puzzles full of knights who always tell the truth
 and knaves who always lie.
 
-\paragraph{If the Fitch proofs appealed to you (Chapters 3 and 4).}
+\paragraph{If the Fitch proofs appealed to you (Chapters \ref{ch:fitch} and \ref{ch:state}).}
 D.~van Dalen, \emph{Logic and Structure}, and F.~B.~Fitch, \emph{Symbolic Logic: An Introduction} (1952), for the
 vertical-bar style used here. For the feeling of proofs as programs, Benjamin Pierce et al.,
 \emph{Software Foundations}, is a free book whose proofs a machine checks as you read.
 
-\paragraph{If the name-tag swap appealed to you (Chapters 6 and 8).}
+\paragraph{If the name-tag swap appealed to you (Chapters \ref{ch:symmetry} and \ref{ch:roadblock}).}
 M.~A.~Armstrong, \emph{Groups and Symmetry}, is the gentlest route into permutation groups. P.~R.~Halmos,
 \emph{Naive Set Theory}, and B.~A.~Davey and H.~A.~Priestley, \emph{Introduction to Lattices and Order},
 cover sets and queues.
 
-\paragraph{If the standoff appealed to you (Chapter 10).}
+\paragraph{If the standoff appealed to you (Chapter \ref{ch:deadlock}).}
 E.~G.~Coffman, M.~J.~Elphick and A.~Shoshani, ``System Deadlocks,'' \emph{ACM Computing Surveys}
 3(2), 1971, where the four conditions were stated.
 
-\paragraph{If the fog and the game trees appealed to you (Chapters 9, 11 and 12).}
+\paragraph{If the fog and the game trees appealed to you (Chapters \ref{ch:lastwolf}, \ref{ch:gametrees} and \ref{ch:regimes}).}
 M.~J.~Osborne and A.~Rubinstein, \emph{A Course in Game Theory}; H.~W.~Kuhn, ``Extensive Games and
 the Problem of Information'' (1953); and R.~Fagin, J.~Y.~Halpern, Y.~Moses and M.~Y.~Vardi,
 \emph{Reasoning About Knowledge}, which is all about what agents can and cannot see.

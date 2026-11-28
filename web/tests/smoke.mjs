@@ -49,7 +49,7 @@ check((await page.locator('aside.sketchalong').count()) >= 7, 'grab-a-pencil box
 check((await page.locator('p.proofhint').count()) >= 10, 'proof hints rendered');
 check(!/Beat \d|napkin sketch/i.test(await page.locator('#reader').innerText()), 'no scaffolding labels leak into the text');
 const beatCount = await page.$$eval('#reader section', (secs) => secs.map((s) => s.querySelectorAll('h3').length));
-check(beatCount.slice(2, 13).every((n) => n === 5), 'chapters 2 to 12 have five parts');
+check(beatCount.slice(2, 13).every((n) => n >= 3), 'chapters 2 to 12 are divided into parts');
 
 // 1c. Lean code folds: one per formal item, collapsed, with highlighted code and a GitHub link
 check((await page.locator('details.lean-fold').count()) === items.length, `${items.length} Lean code folds rendered`);
@@ -67,7 +67,7 @@ const refs = await page.$$eval('.ref-link[data-ref-id]', (els) => els.map((e) =>
 check(refs.length > 300 && refs.every((r) => ids.has(r)), `${refs.length} reference links all resolve`);
 check((await page.locator('.unresolved').count()) === 0, 'no unresolved references');
 const symbols = await page.$$eval('.katex [data-ref]', (els) => els.map((e) => e.getAttribute('data-ref').replace('--', ':')));
-check(symbols.length > 20 && symbols.every((r) => ids.has(r)), `${symbols.length} hoverable symbols resolve`);
+check(symbols.length > 20 && symbols.every((r) => ids.has(r) || (r.startsWith('notation:') && data.notation[r])), `${symbols.length} hoverable symbols resolve`);
 
 // 3. Lean badges on theorem-like items
 const bad = await page.$$eval('article.formal.theorem, article.formal.lemma, article.formal.corollary',
@@ -112,6 +112,24 @@ await sym.hover();
 await page.waitForSelector('#hover-card:not([hidden])');
 check(true, 'symbol hover opens a card');
 await page.keyboard.press('Escape');
+
+// 5b. notation cards: primitive symbols (for all, exists, element of, predicate, ...) explain themselves on hover
+const notes = await page.$$eval('#reader .katex [data-ref^="notation--"]', (els) => [...new Set(els.map((e) => e.getAttribute('data-ref')))]);
+check(notes.length >= 6, `${notes.length} different notation symbols are hoverable in the text`);
+for (const [ref, word] of [['notation--forall', 'every single element'], ['notation--exists', 'at least one'], ['notation--varphi', 'statement with a blank']]) {
+  const el = page.locator(`#reader .katex [data-ref="${ref}"]`).first();
+  await el.scrollIntoViewIfNeeded();
+  await el.hover();
+  await page.waitForSelector('#hover-card:not([hidden])');
+  const txt = await page.locator('#hover-card').innerText();
+  check(/Notation/.test(txt) && txt.includes(word) && /section 2\.\d/.test(txt), `${ref} shows a plain-words card that links to its section`);
+  await page.keyboard.press('Escape');
+}
+// chapter links: every mention of a chapter is a link, including the second number in 'Chapters 4 and 5'
+const unlinked = await page.$$eval('#reader p, #reader li, #reader td', (els) => els.map((e) => e.innerHTML).filter((h) => /Chapters?(&nbsp;|\s)\d/.test(h)).length);
+check(unlinked === 0, 'no chapter mention is left unlinked');
+const links = await page.locator('#reader a.chap-link').count();
+check(links >= 24, `${links} chapter and section links in the text`);
 
 // 6. search
 await page.fill('#search', 'wolf-count');

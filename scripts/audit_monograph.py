@@ -5,7 +5,8 @@ Checks:
   1. every \\ref / \\uses target exists, and labels are unique;
   2. definition-before-use: every dependency of an item appears earlier in the book;
   3. no natural language inside formal boxes (statements and Fitch proofs);
-  4. every chapter 2..12 has the five parts \\beat{1}..\\beat{5}, in order (numbers are hidden markers);
+  4. every chapter 2..12 has the five parts \\beat{1}..\\beat{5} in order; a chapter that needs several tools may run
+     the first four parts in several rounds (1 2 3 4, 1 2 3 4, ...) before the final 5 (numbers are hidden markers);
   5. every \\sketchfig names an existing TikZ file, has alt text and a built web SVG, and no figure is unused;
   6. lightness: no prose paragraph is longer than MAX_WORDS words;
   7. no meta-talk: the text must not describe itself or print the writer's scaffolding (META_PHRASES).
@@ -113,8 +114,13 @@ def check_beats(errors: list[str]) -> None:
             else:
                 seen.setdefault(chapter, []).append(int(m.group(2)))
     for ch in range(2, 13):
-        if seen.get(ch) != [1, 2, 3, 4, 5]:
-            errors.append(f"chapter {ch}: expected beats [1, 2, 3, 4, 5] in order, found {seen.get(ch)}")
+        marks = seen.get(ch, [])
+        rounds, last = marks[:-1], marks[-1:]
+        ok = last == [5] and rounds and len(rounds) % 4 == 0 and all(
+            rounds[i : i + 4] == [1, 2, 3, 4] for i in range(0, len(rounds), 4)
+        )
+        if not ok:
+            errors.append(f"chapter {ch}: expected parts (1 2 3 4) repeated, then 5; found {marks}")
 
 
 MAX_WORDS = 95

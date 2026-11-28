@@ -95,7 +95,7 @@ The pattern is plain: an odd number of wolves means the sheep is eaten, an even 
 wolves the sheep is eaten; with 100 it is not.
 
 \sketchalong{Draw the island with two wolves and a sheep. Who eats whom? Write your answer in the margin before
-reading on; Chapter~2 comes back to it.}
+reading on; Chapter~\ref{ch:language} comes back to it.}
 
 \section{Two questions the answer skips}
 
@@ -134,11 +134,11 @@ turns into a small adventure, because each missing ingredient has consequences, 
 than you might expect.
 
 First we need a way of writing that leaves no room for a hidden assumption. It is built from ordinary words (every,
-some, exactly one) and from a way of laying out a proof so that each line shows what it relies on (Chapters~2 and
-3). Then we freeze the island into a single snapshot, and look at the only thing that can ever happen on it: a wolf
-eats the sheep (Chapters~4 and 5).
+some, exactly one), from sets and functions, and from a way of laying out a proof so that each line shows what it relies on (Chapters~\ref{ch:language} and
+\ref{ch:fitch}). Then we freeze the island into a single snapshot, and look at the only thing that can ever happen on it: a wolf
+eats the sheep (Chapters~\ref{ch:state} and \ref{ch:transitions}).
 
-The first missing ingredient shows up in Chapters~6 to 8. Swap the name tags of two wolves and nothing about the
+The first missing ingredient shows up in Chapters~\ref{ch:symmetry} to \ref{ch:roadblock}. Swap the name tags of two wolves and nothing about the
 island changes. So how could any rule pick one wolf to go first? It cannot, and we prove it. Wolves that are exactly
 alike either all lunge or all wait, which is about as decisive as a committee.
 
@@ -146,88 +146,322 @@ Then we give the wolves what the riddle left out, one gift at a time. A queue ha
 question of what a wolf can see.
 
 A wolf that can only tell whether another wolf exists behaves very differently from one that can count. In
-Chapter~9 such a wolf eats only when it is alone, and so, with two or more wolves, nobody ever eats, whether the
-number is odd or even. Chapter~10 looks at that standoff as a deadlock, and at what changes when there is no grass
+Chapter~\ref{ch:lastwolf} such a wolf eats only when it is alone, and so, with two or more wolves, nobody ever eats, whether the
+number is odd or even. Chapter~\ref{ch:deadlock} looks at that standoff as a deadlock, and at what changes when there is no grass
 to wait on.
 
-Finally, Chapters~11 and 12 return to the textbook solution. We find out exactly when backward induction is allowed
+Finally, Chapters~\ref{ch:gametrees} and \ref{ch:regimes} return to the textbook solution. We find out exactly when backward induction is allowed
 to run, run it, and watch the odd-even pattern come out as a theorem, with the queue and the head-count as the price
-of admission. The same chapters map all the situations in between. Chapter~13 points to the fields this island
+of admission. The same chapters map all the situations in between. Chapter~\ref{ch:epilogue} points to the fields this island
 borrowed from, in case one of them tempts you.
 
 Every exact statement along the way has a twin in Lean, a program that checks proofs, so you can see a computer
 agree.
 
-\chapter{Two Worlds of Language}
+\chapter{From Everyday Words to Exact Symbols}
 \label{ch:language}
 
-\section{Talking about talking}
+\section{The same sentence, three ways}
+\label{sec:three_ways}
 
-\beat{1}{A foul, described twice}
-A football referee describes a foul in ordinary words: ``He shoved him from behind, right in front of the whole
-stand.'' The match report says: \texttt{34', foul, number 7}.
+\beat{1}{}
+Alpha and Beta share an island with Woolly, and somebody announces: ``One of the wolves eats.''
 
-The first version is vivid, and open to argument. The second is short, and a stranger can check it a year later.
+Is that true if both wolves eat? Ask two people and you may get two answers. One says yes: at least one of them eats,
+so it is true. The other says no: ``one'' means exactly one, and two is not one. Both readings are natural, and both
+people are right about the English.
 
-Mathematics uses both and keeps them apart. The referee's kind of language, the one this paragraph is written in, is
-called the \emph{meta-language}, $\mathcal L_{\mathrm{meta}}$. The match report's kind is the \emph{object
-language}, $\mathcal L_{\mathrm{obj}}$: the formulas in the boxed statements. A match report cannot say ``oh, come
-on,'' which is exactly why it can be trusted.
+In a story this does not matter. In a proof it is fatal, because an argument that slides from one meaning to the
+other without noticing proves nothing. Mathematics keeps ordinary language for explaining, and adds a second way of
+writing that cannot slide. This chapter builds that second way one piece at a time, out of ordinary ideas.
 
-\beat{2}{Four small words, four scenes}
-The symbols this chapter needs stand for four small words: \emph{every}, \emph{some}, \emph{exactly one} and
-\emph{the}. Each is easiest to meet as a scene. In every scene, the wolves with halos are the ones the sentence is
-about.
+\beat{2}{}
+Here is the sentence that caused the trouble, in three costumes: as words, as a picture, and as symbols.
 
-\sketchfig{quantifiers}{every wolf ($\forall$), some wolf ($\exists$), exactly one wolf ($\exists!$), that very wolf ($\iota$)}{Four small boxes each showing three wolves. In the first all three wear halos, in the second two do, in the third exactly one does, and in the fourth an arrow points at the single haloed wolf.}
+\sketchfig{words_pictures_symbols}{the same claim as words, as a picture and as symbols, and the way back by reading aloud}{Three cards in a row. The first holds the words exactly one wolf eats. The second shows Alpha, Beta and Gamma with only Beta circled and labelled eats. The third holds the symbols exists exactly one w in W such that w eats. Arrows labelled draw it and write it join the cards, and a long green arrow labelled read it aloud leads from the symbols back to the words.}
 
-\beat{3}{When ``one of them'' is not clear enough}
-Alpha and Beta share an island with Woolly. Start with an easy sentence: ``every wolf waits.'' It is true exactly
-when Alpha waits and Beta waits. The symbol for ``every'' is $\forall$.
+\beat{3}{}
+The picture is the bridge. Alpha waits, Beta eats, Gamma waits: exactly one wolf eats, and the halo shows which. The
+symbols on the right say the same thing, and the green arrow shows how to check them: read them aloud and see whether
+you arrive back at the sentence you started from.
 
-Now take ``one of the wolves eats.'' Is it true when Alpha waits and Beta eats? Yes. When both wait? No. And when
-both eat? English hesitates. If ``one'' means \emph{at least one}, the sentence is true. If it means \emph{exactly
-one}, it is false.
+Every symbol in this book makes the same round trip. It starts as an everyday sentence, gets a drawing, is tried out
+on a small island, and only then is written in symbols. If reading the symbols aloud gives a different sentence from
+the one you began with, something got lost on the way, and noticing that is the whole point.
 
-Both readings are natural, and a proof that slides from one to the other without noticing is broken. Symbols refuse
-to slide: $\exists$ means at least one, and $\exists!$ means exactly one. Written out, the second reads
-$\exists!\,w\in W\;(w\ \text{eats})$.
+The symbols on the right will make sense by the end of this chapter. For now only their shape matters: $\exists!$ is
+a short way of writing ``there is exactly one,'' and the letters next to it name a wolf and the set of all wolves.
 
-The smallest word is the sneakiest: ``the.'' ``The wolf that eats'' works when exactly one wolf eats. If both eat,
-it points at nobody in particular; if none eats, it points at nobody at all. So mathematicians allow ``the'' only
-when it works, and write $\iota x\,\varphi(x)$, ``the $x$ such that $\varphi$,'' under the condition that exactly
-one such $x$ exists. That is why ``the sheep'' is a fair phrase on this island: at every moment there is exactly one
-sheep, even when it is a former wolf.
+\sketchalong{Cover the words and the symbols, and look only at the picture. Describe it in your own words. Then
+uncover the other two cards and compare.}
 
-\sketchalong{Two wolves can each eat or wait, which makes $2^2=4$ choices. List them in a column. Beside each, mark
-whether ``at least one wolf eats'' holds, and whether ``exactly one wolf eats'' holds. The two columns disagree in
-exactly one row.}
+\beat{4}{Two languages in one book}
+There are two languages in this book, and it helps to know which is which. The English you are reading explains,
+describes and sets things up. The symbols in the boxed statements are the language the proofs are actually written
+in, exact enough that a computer can check them.
 
-\beat{4}{Two more abbreviations}
-Two more badges make the boxes below readable. Counting elements comes up constantly, and ``the number of elements
-of a set'' is a mouthful, so it gets the short name $\card{X}$. And truth sometimes has to be turned into a number:
-$1$ if a claim holds and $0$ if it does not. Here is the whole dictionary for this chapter.
+Mathematicians call the language that does the talking the \emph{meta-language}, and the language being talked about
+and built the \emph{object language}. You do not need the names, and nothing later depends on them. The idea behind
+them is what matters: the English builds and explains the symbols, and the symbols are what gets checked.
+
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Everyday English} & \textbf{Exact symbols}\\
+\midrule
+Tells the story, explains, builds the symbols & States the definitions and theorems, and holds the proofs\\
+Can hint, joke, and leave things unsaid & Says exactly what it says, and nothing more\\
+Checked by a reader & Checked line by line, by a person or a machine\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Sets: a bag with a label}
+\label{sec:sets}
+
+\beat{1}{}
+Before a sentence can say anything about ``every wolf,'' it must be clear who counts as a wolf. On our island that is
+easy: Alpha, Beta and Gamma. But a sentence about ninety-nine wolves cannot list them all each time. We need a way to
+name the whole group once, and then talk about the group.
+
+The mathematical word for such a group is a \emph{set}: a bag of distinct things, with a label on the outside.
+
+\beat{2}{}
+\sketchfig{sets_bag}{the set W of wolves as a bag with a label, with Woolly outside it}{A cloud labelled W contains the wolves Alpha, Beta and Gamma, scattered with no order. Woolly the sheep stands outside the cloud. Alpha is marked as an element of W and Woolly as not an element of W. A dashed gold ring around Beta marks the smaller set of wolves that eat, which is a subset of W.}
+
+\beat{3}{}
+The bag on the island holds the three wolves; Woolly, the sheep, stays outside. We give the bag a name, a capital
+letter, $W$, and list what is in it between curly braces: $W=\{\mathrm{Alpha},\mathrm{Beta},\mathrm{Gamma}\}$. The
+capital letter is just a label for the bag, the way a name is a label for a person.
+
+To say that Alpha is in the bag we write $\mathrm{Alpha}\in W$, read ``Alpha is an element of $W$.'' To say that
+Woolly is not, we write $\mathrm{Woolly}\notin W$. The symbol $\in$ is a stylised letter E, for \emph{element}.
+
+Two facts about bags matter later. A bag has no order: $\{\mathrm{Alpha},\mathrm{Beta}\}$ and
+$\{\mathrm{Beta},\mathrm{Alpha}\}$ are the same bag, and nothing in it comes first. And a thing is either in the bag
+or not; listing it twice changes nothing.
+
+Parts of a bag are bags too. Suppose only Beta eats. The wolves that eat form a smaller bag, $\{\mathrm{Beta}\}$, and
+every member of it is also in $W$. We call it a \emph{subset} of $W$ and write $\{\mathrm{Beta}\}\subseteq W$.
+
+Often a subset is described by a condition instead of a list. The bag of wolves that eat is written
+$\{w\in W\mid w\ \text{eats}\}$, read ``the $w$ in $W$ such that $w$ eats.'' The vertical bar means ``such that.''
+
+\sketchalong{Alpha and Gamma eat, and Beta waits. Write the set of wolves that eat twice: once by listing its members,
+once by a condition.}
+
+\beat{4}{The vocabulary of sets}
+Here is what you can now read.
 
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
 \textbf{English} & \textbf{Symbol}\\
 \midrule
-for every / for all & $\forall$\\
-there is some & $\exists$\\
-there is exactly one & $\exists!$\\
-the unique thing such that & $\iota x\,\varphi(x)$\\
-all functions from $X$ to $Y$ & $Y^X$\\
+a bag of distinct things, named by a capital letter & $W$\\
+the bag with exactly these members & $\{\mathrm{Alpha},\mathrm{Beta},\mathrm{Gamma}\}$\\
+Alpha is a member of $W$ & $\mathrm{Alpha}\in W$\\
+Woolly is not a member of $W$ & $\mathrm{Woolly}\notin W$\\
+every member of $A$ is a member of $B$ & $A\subseteq B$\\
+the members of $W$ that satisfy a condition & $\{w\in W\mid w\ \text{eats}\}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Sentences with a blank}
+\label{sec:predicates}
+
+\beat{1}{}
+``Alpha eats'' is a complete sentence: it is either true or false. ``\_\_\_ eats'' is not. It has a hole in it, and
+nobody can say whether it is true until the hole is filled.
+
+Sentences with a hole are everywhere in this book, because they let us say something about a whole group without
+naming its members. A mathematician calls such a sentence a \emph{predicate}.
+
+\beat{2}{}
+\sketchfig{predicate_blank}{a predicate as a sentence with a blank, filled with each wolf's name in turn}{A gold card reads phi of x equals blank eats, labelled as a predicate, a sentence with a blank. Arrows lead from the card to three wolves, Alpha, Beta and Gamma. Under each wolf is the card for that name filled in: Alpha eats is false, Beta eats is true, Gamma eats is false.}
+
+\beat{3}{}
+To write a predicate down, we use one letter for the sentence and one for the hole: $\varphi(x)$, read ``phi of $x$.''
+The Greek letter $\varphi$ is only a name for the sentence, and $x$ marks the blank. In our example $\varphi(x)$ is
+``$x$ eats.'' Put Beta in the blank and you get an ordinary statement, $\varphi(\mathrm{Beta})$: ``Beta eats.'' If
+Beta does eat, the statement is true. If Alpha waits, $\varphi(\mathrm{Alpha})$ is false.
+
+Now the payoff. A predicate together with a set lets us speak about a whole group at once, in three ways.
+
+\begin{itemize}
+  \item \emph{Every wolf eats:} $\forall w\in W\;\varphi(w)$. The upside-down A stands for ``all.'' It is true only if every single wolf passes.
+  \item \emph{Some wolf eats:} $\exists w\in W\;\varphi(w)$. The backwards E stands for ``exists.'' It is true if at least one wolf passes, and it does not say how many.
+  \item \emph{Exactly one wolf eats:} $\exists!\,w\in W\;\varphi(w)$. The exclamation mark adds: one, and no more.
+\end{itemize}
+
+\sketchfig{quantifiers}{every wolf, at least one wolf, exactly one wolf}{Three boxes, each with three wolves. In the first all three wolves wear halos and the symbol is an upside-down A, for every wolf. In the second two wolves wear halos and the symbol is a backwards E, for at least one wolf, maybe more. In the third exactly one wolf wears a halo and the symbol is a backwards E with an exclamation mark, for exactly one wolf.}
+
+Now back to the sentence that caused the trouble. Take Alpha and Beta, each of whom eats or waits. That gives four
+situations, and the drawing lays them out. In each one, is ``at least one wolf eats'' true? Is ``exactly one wolf
+eats''?
+
+\sketchfig{four_situations}{the four situations of two wolves, with two rows of empty boxes for the answers}{Four panels, each showing Alpha and Beta. In the first both wolves wait, in the second only Alpha eats, in the third only Beta eats, and in the fourth both eat. Below the panels are two rows of empty tick boxes, one asking whether at least one wolf eats and one asking whether exactly one wolf eats.}
+
+\sketchalong{Fill in the two rows of boxes under the four situations before reading on.}
+
+In the first situation nobody eats, so both sentences are false. In the second and third exactly one wolf eats, so
+both are true. In the fourth both wolves eat: at least one eats, so the first sentence is true, but it is not exactly
+one, so the second is false. That single situation is where the two readings of ``one of the wolves eats'' part ways.
+The symbols $\exists$ and $\exists!$ never leave the question open.
+
+Two small connecting words will also appear in the boxes: $\wedge$, read ``and,'' and $\rightarrow$, read
+``if \dots\ then.'' Chapter~\ref{ch:fitch} treats them properly; for now, read them as they sound. So will
+$:\Longleftrightarrow$, which means ``is defined to mean.''
+
+\beat{4}{Sentences and quantifiers}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+a sentence with a blank & $\varphi(x)$\\
+the sentence holds for every wolf in $W$ & $\forall w\in W\;\varphi(w)$\\
+the sentence holds for at least one wolf & $\exists w\in W\;\varphi(w)$\\
+the sentence holds for exactly one wolf & $\exists!\,w\in W\;\varphi(w)$\\
+and & $\wedge$\\
+if \dots\ then & $\rightarrow$\\
+is defined to mean & $:\Longleftrightarrow$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{One answer for every wolf}
+\label{sec:functions}
+
+\beat{1}{}
+Before the island does anything, each wolf has to decide: eat or wait. A complete plan gives every wolf exactly one
+decision. ``Alpha waits, Beta eats'' is a plan. So is ``both eat.'' ``Alpha eats and also waits'' is not a plan, and
+neither is leaving Beta undecided.
+
+That idea, one answer for every item, is called a \emph{function}. It will describe almost everything on the island:
+who is a wolf, what each animal currently is, what each wolf decides.
+
+\beat{2}{}
+\sketchfig{function_arrows}{one arrow from every wolf makes a function; two arrows or none do not}{Three diagrams, each with the wolves Alpha and Beta on the left and the decisions eat and wait on the right. In the first, Alpha has one arrow to wait and Beta has one arrow to eat, marked with a green tick as a function. In the second, Alpha has two arrows, marked with a red cross. In the third, Beta has no arrow, marked with a red cross.}
+
+\beat{3}{}
+With two wolves and the decisions eat and wait, the four situations of the last section are exactly the four possible
+plans. For three wolves there would be eight, and for ninety-nine wolves a number with thirty digits.
+
+A plan can be written as a set of pairs. The pair $(\mathrm{Alpha},\mathrm{wait})$ says what Alpha does, and a plan
+is a set of such pairs, one for each wolf. All possible pairs, wolf first and decision second, form the set
+$W\times Y$, where $Y=\{\mathrm{eat},\mathrm{wait}\}$.
+
+A plan is then a subset $f\subseteq W\times Y$ with one condition: every wolf $x$ appears in exactly one pair. That
+is a sentence about every $x$ and exactly one $y$: ``for every $x$ in $W$ there is exactly one $y$ in $Y$ with
+$(x,y)\in f$.'' The quantifiers from the last section do all the work.
+
+We write $f(x)=y$ for $(x,y)\in f$, read ``$f$ of $x$ is $y$.'' The collection of all plans, all functions from $W$ to
+$Y$, is written $Y^W$. The notation is chosen so that it counts: two decisions and two wolves give $2^2=4$ plans.
+
+\sketchalong{Write one plan for three wolves as a set of three pairs. Then break it in two different ways, so that
+it is no longer a function.}
+
+\beat{4}{Pairs and functions}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+a pair: first Alpha, then wait & $(\mathrm{Alpha},\mathrm{wait})$\\
+all pairs, the first from $X$ and the second from $Y$ & $X\times Y$\\
+a function: one answer for every $x$ & $f:X\to Y$\\
+the answer for $x$ & $f(x)$\\
+the set of all functions from $X$ to $Y$ & $Y^X$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{``The'' wolf that eats}
+\label{sec:the_one}
+
+\beat{1}{}
+Everyday speech is full of the word ``the.'' The wolf that eats. The sheep. The front of the queue. It sounds
+harmless, but it makes a promise: that there is exactly one such thing.
+
+Break the promise and the phrase stops working. If two wolves eat, which one is ``the wolf that eats''? If none does,
+who is it?
+
+\beat{2}{}
+\sketchfig{the_sheep}{``the wolf that eats'' works only when exactly one wolf eats}{Three panels, each with Alpha, Beta and Gamma. In the first only Beta wears a halo and the phrase the wolf that eats points at Beta, marked with a green tick. In the second Alpha and Beta both wear halos, so the phrase has no single target, marked with a red cross. In the third nobody wears a halo, so the phrase points at nothing, marked with a red cross.}
+
+\beat{3}{}
+The picture shows three cases. Only when exactly one wolf eats does ``the wolf that eats'' name somebody. Mathematics
+allows ``the'' only under that condition, and gives it a symbol, the Greek letter iota: $\iota x\,\varphi(x)$ reads
+``the $x$ such that $\varphi(x)$.'' It comes with a guarantee and no more: if exactly one $x$ has the property, then
+the object named does have it.
+
+This is why ``the sheep'' is a fair phrase on our island. At every moment there is exactly one sheep, even when it is
+a former wolf. Without that guarantee, a sentence about ``the sheep'' could silently point at nothing, or at two animals.
+
+\beat{4}{Pointing at the one}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+there is exactly one $x$ with the property & $\exists!\,x\;\varphi(x)$\\
+the $x$ with the property (allowed only then) & $\iota x\,\varphi(x)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Counting, and turning yes into 1}
+\label{sec:counting}
+
+\beat{1}{}
+How many wolves are there? To count a set, you point at each element in turn and say a number: one, two, three. There
+are three wolves because the last number you said was three, you pointed at every wolf, and you never said a number
+twice.
+
+A mathematician turns that habit into a definition. Counting means pairing the elements with the numbers
+$1,2,3,\dots$ with nothing left over and nothing doubled.
+
+\beat{2}{}
+\sketchfig{counting_pairs}{a correct pairing of wolves with the numbers 1, 2, 3, and a faulty one}{Two diagrams. On the left, Alpha, Beta and Gamma are joined by green arrows to the numbers 1, 2 and 3 one to one, marked with a green tick as a correct count. On the right, Alpha goes to 1 but Beta and Gamma both go to 2 and the number 3 is never used, marked with a red cross.}
+
+\beat{3}{}
+The left pairing counts the wolves: every wolf gets a number, no number is given twice, and no number up to three is
+skipped. The right pairing breaks both rules: Beta and Gamma share the number $2$, and $3$ is never used.
+
+Put in terms we have, a pairing is a function from the wolves to the numbers $\{1,2,3\}$. ``No number twice'' says that
+two wolves with the same number are the same wolf. ``None skipped'' says that the numbers the function actually
+produces, written $f[X]$, are exactly $1$, $2$ and $3$. When such a pairing exists we write $\card{W}=3$, read
+``the number of elements of $W$ is $3$.''
+
+One more small tool. Sometimes a count depends on a yes-or-no fact, and it is handy to turn the fact into a number:
+$1$ if it is true, $0$ if it is false. The motion detector of Chapter~\ref{ch:ingredients} will answer in exactly that
+way. The notation is a bracket: $\iv{\text{Beta eats}}$ is $1$ if Beta eats and $0$ if Beta waits.
+
+\sketchalong{Pair Alpha, Beta and Gamma with the numbers 1, 2, 3 in a different way from the drawing. How many
+different correct pairings are there?}
+
+\beat{4}{Numbers for things and for facts}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+the numbers from 1 to $k$ & $\{1,\dots,k\}$\\
+all the values a function $f$ takes & $f[X]$\\
 the number of elements of $X$ & $\card{X}$\\
 $1$ if the claim holds, $0$ otherwise & $\iv{\varphi}$\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-\beat{5}{The five definitions}
-Five short boxes follow: what a function is, what ``exactly one'' means, how to name that one object, how to turn
-true and false into $1$ and $0$, and how to count. Each is a line or two of symbols; the dictionary above reads them
-aloud.
+\section{The five exact definitions}
+\label{sec:exact_definitions}
+
+\beat{5}{}
+Each box below says in symbols what one of the sections above said in words. The line under each box reads it aloud,
+so that you can check the trip back to words.
 
 \begin{formalbox}{Function space}
 \begin{definition}[Function space]\label{def:function_space}
@@ -239,6 +473,9 @@ Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,(
 \end{definition}
 \end{formalbox}
 
+Read aloud: $Y^X$ is the set of all sets of pairs $f$ taken from $X\times Y$ in which every $x$ in $X$ is paired with exactly one $y$ in $Y$. For two wolves and the decisions eat and wait, it has four members.
+
+
 \begin{formalbox}{Unique existence}
 \begin{definition}[Unique existence]\label{def:unique_exists}
 \syms{\exists!}
@@ -248,6 +485,9 @@ Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,(
 \]
 \end{definition}
 \end{formalbox}
+
+Read aloud: exactly one $x$ has the property $\varphi$ means that some $x$ has it, and that any $y$ that has it is that same $x$. The first half says at least one, and the second says no two different ones.
+
 
 \begin{formalbox}{Definite description}
 \begin{definition}[Definite description]\label{def:definite_description}
@@ -260,6 +500,9 @@ Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,(
 \end{definition}
 \end{formalbox}
 
+Read aloud: if exactly one $x$ has the property $\varphi$, then the $x$ that has it does have it. That is the guarantee from the drawing: ``the'' is only used when it can point.
+
+
 \begin{formalbox}{Truth value as number}
 \begin{definition}[Iverson bracket]\label{def:iverson}
 \syms{\iv{\varphi}}
@@ -270,6 +513,9 @@ Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,(
 \end{definition}
 \end{formalbox}
 
+Read aloud: the bracket of $\varphi$ is $1$ when $\varphi$ is true, and $0$ when it is false.
+
+
 \begin{formalbox}{Cardinality}
 \begin{definition}[Cardinality]\label{def:cardinality}
 \syms{\card{X}}
@@ -279,3 +525,6 @@ Y^{X}\;:=\;\{\,f\subseteq X\times Y\;\mid\;\forall x\in X\;\exists!\,y\in Y\;\,(
 \]
 \end{definition}
 \end{formalbox}
+
+Read aloud: the number of elements of $X$ is $k$ means that there is a pairing $f$ of the elements of $X$ with the numbers $1$ to $k$ that gives no two elements the same number and uses every number from $1$ to $k$. That is exactly the pairing in the drawing.
+

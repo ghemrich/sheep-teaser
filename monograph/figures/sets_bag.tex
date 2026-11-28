@@ -1,0 +1,17 @@
+\sketchseed
+\begin{tikzpicture}
+  \node[cloudset, minimum width=7.2cm, minimum height=3.8cm, fill=SageGreen!10] at (0,0) {};
+  \node[font=\Large] at (-2.7,1.45) {$W$};
+  \wolf{-1.9,0.15}{Alpha}
+  \wolf{0.4,0.75}{Beta}
+  \wolf{1.9,-0.05}{Gamma}
+  \draw[hl, dashed] (0.4,0.55) ellipse (0.75 and 1.0);
+  \sheep{6.2,0.0}{Woolly}
+  \node[notefont, align=left, anchor=west, text width=4.6cm] at (3.1,2.35) {the wolves that eat form a smaller set, $A=\{\mathrm{Beta}\}$, and $A\subseteq W$};
+  \draw[sketcharrow, PencilGray] (3.05,2.15) to[bend right=15] (1.2,1.5);
+  \node[font=\sffamily\footnotesize\itshape, text=FountainInk] at (-1.9,-2.35) {$\mathrm{Alpha}\in W$};
+  \draw[sketcharrow, PencilGray] (-1.9,-2.1) -- (-1.9,-1.05);
+  \node[font=\sffamily\footnotesize\itshape, text=FountainInk] at (6.2,-2.35) {$\mathrm{Woolly}\notin W$};
+  \draw[sketcharrow, PencilGray] (6.2,-2.1) -- (6.2,-0.85);
+  \node[notefont, text width=3.4cm, align=center] at (0.4,-3.1) {a bag with a label: no first, no second, no repeats};
+\end{tikzpicture}

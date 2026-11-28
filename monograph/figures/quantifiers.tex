@@ -7,13 +7,11 @@
     \ifnum#2=1 \draw[hl] (0,0.5) ellipse (0.2 and 0.07); \fi
   \end{scope}}
 \begin{tikzpicture}
-  \foreach \x/\a/\b/\c/\sym/\cap in {0/1/1/1/{\forall}/{every wolf}, 3.6/1/1/0/{\exists}/{at least one (maybe more)},
-      7.2/0/1/0/{\exists!}/{exactly one}, 10.8/0/1/0/{\iota}/{``that one''}} {
-    \draw[pencildraw, rounded corners=4pt, fill=white] (\x-1.5,-0.7) rectangle (\x+1.5,1.2);
-    \mini{\x-0.9,0.2}{\a}{}\mini{\x,0.2}{\b}{}\mini{\x+0.9,0.2}{\c}{}
+  \foreach \x/\a/\b/\c/\sym/\cap in {0/1/1/1/{\forall}/{every wolf}, 3.9/1/1/0/{\exists}/{at least one wolf (maybe more)},
+      7.8/0/1/0/{\exists!}/{exactly one wolf}} {
+    \draw[pencildraw, rounded corners=4pt, fill=white] (\x-1.6,-0.7) rectangle (\x+1.6,1.2);
+    \mini{\x-0.95,0.2}{\a}{}\mini{\x,0.2}{\b}{}\mini{\x+0.95,0.2}{\c}{}
     \node[font=\large] at (\x,1.7) {$\sym$};
-    \node[notefont] at (\x,-1.0) {\cap};
+    \node[notefont, text width=3.2cm, align=center] at (\x,-1.1) {\cap};
   }
-  \draw[sketcharrow, PencilGray] (10.8,2.3) to[bend left=15] (10.8,0.85);
-  \node[notefont] at (10.8,2.55) {points at the one wolf};
 \end{tikzpicture}

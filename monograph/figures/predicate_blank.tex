@@ -1,0 +1,17 @@
+\sketchseed
+\begin{tikzpicture}
+  \draw[pencildraw, fill=HighlighterGold!22] (-2.4,2.8) rectangle (2.4,4.0);
+  \node at (0,3.4) {$\varphi(x)$ : ``\rule{0.9cm}{0.5pt}\ eats''};
+  \node[notefont, anchor=west] at (2.7,3.4) {a predicate: a sentence with a blank};
+  \foreach \x/\n/\v/\c in {-4.2/Alpha/false/CrimsonRed, 0/Beta/true/SageGreen, 4.2/Gamma/false/CrimsonRed} {
+    \wolf{\x,1.0}{}
+    \draw[sketcharrow, PencilGray] (\x*0.55,2.75) -- (\x,1.75);
+    \draw[pencildraw, fill=white] (\x-1.5,-1.2) rectangle (\x+1.5,-0.1);
+    \node[inkfont] at (\x,-0.4) {``\n\ eats''};
+    \node[tag, draw=\c, fill=\c!15, text=\c!70!black] at (\x,-0.88) {\v};
+  }
+  \node[font=\sffamily\footnotesize\itshape, text=FountainInk] at (-4.4,2.3) {$\varphi(\mathrm{Alpha})$};
+  \node[font=\sffamily\footnotesize\itshape, text=FountainInk] at (0.95,2.3) {$\varphi(\mathrm{Beta})$};
+  \node[font=\sffamily\footnotesize\itshape, text=FountainInk] at (4.8,2.3) {$\varphi(\mathrm{Gamma})$};
+  \node[notefont, text width=9cm, align=center] at (0,-1.75) {put a name in the blank and the sentence becomes a statement that is true or false};
+\end{tikzpicture}

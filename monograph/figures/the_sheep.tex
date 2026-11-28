@@ -1,0 +1,21 @@
+\sketchseed
+\newcommand{\panel}[2]{\begin{scope}[shift={(#1,0)}]
+    \draw[pencildraw, fill=white] (-2.5,-1.2) rectangle (2.5,1.9);
+    #2
+  \end{scope}}
+\begin{tikzpicture}
+  \panel{0}{\wolf{-1.5,0.3}{Alpha}\wolf{0,0.3}{Beta}\wolf{1.5,0.3}{Gamma}
+    \draw[hl] (0,0.42) ellipse (0.5 and 0.75);
+    \node[tag] at (0,1.5) {the wolf that eats};
+    \node[notefont] at (0,-1.55) {exactly one eats: ``the'' points at Beta};
+    \draw[SageGreen!70!black, line width=1.6pt, line cap=round] (1.85,1.35) -- (2.05,1.1) -- (2.35,1.6);}
+  \panel{6.2}{\wolf{-1.5,0.3}{Alpha}\wolf{0,0.3}{Beta}\wolf{1.5,0.3}{Gamma}
+    \draw[hl] (-1.5,0.42) ellipse (0.5 and 0.75); \draw[hl] (0,0.42) ellipse (0.5 and 0.75);
+    \node[tag] at (0,1.5) {the wolf that eats: which?};
+    \node[notefont] at (0,-1.55) {two eat: ``the'' has no single target};
+    \draw[CrimsonRed, line width=1.6pt, line cap=round] (1.95,1.15) -- (2.35,1.6) (1.95,1.6) -- (2.35,1.15);}
+  \panel{12.4}{\wolf{-1.5,0.3}{Alpha}\wolf{0,0.3}{Beta}\wolf{1.5,0.3}{Gamma}
+    \node[tag] at (0,1.5) {the wolf that eats: who?};
+    \node[notefont] at (0,-1.55) {nobody eats: ``the'' points at nothing};
+    \draw[CrimsonRed, line width=1.6pt, line cap=round] (1.95,1.15) -- (2.35,1.6) (1.95,1.6) -- (2.35,1.15);}
+\end{tikzpicture}
