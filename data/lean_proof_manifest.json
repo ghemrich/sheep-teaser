@@ -1,0 +1,699 @@
+{
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "zero_sorry_verified": true,
+  "mappings": [
+    {
+      "latex_id": "def:function_space",
+      "lean_decl": "WolvesSheep.FunSpace",
+      "lean_decls": [
+        "WolvesSheep.FunSpace"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 13,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:unique_exists",
+      "lean_decl": "WolvesSheep.unique_exists_iff",
+      "lean_decls": [
+        "WolvesSheep.unique_exists_iff"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 16,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:definite_description",
+      "lean_decl": "WolvesSheep.iota_spec",
+      "lean_decls": [
+        "WolvesSheep.iota",
+        "WolvesSheep.iota_spec"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 25,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:iverson",
+      "lean_decl": "WolvesSheep.iverson",
+      "lean_decls": [
+        "WolvesSheep.iverson"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 29,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:cardinality",
+      "lean_decl": "WolvesSheep.card_eq_iff_equiv",
+      "lean_decls": [
+        "WolvesSheep.card_eq_iff_equiv"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 35,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:inference_rules",
+      "lean_decl": "WolvesSheep.inference_rules",
+      "lean_decls": [
+        "WolvesSheep.inference_rules"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 40,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:hyp_syllogism",
+      "lean_decl": "WolvesSheep.hyp_syllogism",
+      "lean_decls": [
+        "WolvesSheep.hyp_syllogism"
+      ],
+      "file": "WolvesSheep/Logic.lean",
+      "line": 63,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:entity_set",
+      "lean_decl": "WolvesSheep.Entity",
+      "lean_decls": [
+        "WolvesSheep.Entity"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 30,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:status_alphabet",
+      "lean_decl": "WolvesSheep.Status",
+      "lean_decls": [
+        "WolvesSheep.Status"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 20,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:state_space",
+      "lean_decl": "WolvesSheep.State",
+      "lean_decls": [
+        "WolvesSheep.State"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 34,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:projections",
+      "lean_decl": "WolvesSheep.activeWolves",
+      "lean_decls": [
+        "WolvesSheep.activeWolves",
+        "WolvesSheep.currentSheep"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 42,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:initial_state",
+      "lean_decl": "WolvesSheep.initState",
+      "lean_decls": [
+        "WolvesSheep.initState"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 69,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:sheep_not_wolf",
+      "lean_decl": "WolvesSheep.sheep_not_wolf",
+      "lean_decls": [
+        "WolvesSheep.sheep_not_wolf"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 61,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "lem:initial_valid",
+      "lean_decl": "WolvesSheep.initial_valid",
+      "lean_decls": [
+        "WolvesSheep.initial_valid"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 80,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:action_alphabet",
+      "lean_decl": "WolvesSheep.Action",
+      "lean_decls": [
+        "WolvesSheep.Action"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 87,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:apply",
+      "lean_decl": "WolvesSheep.applyEat",
+      "lean_decls": [
+        "WolvesSheep.applyEat",
+        "WolvesSheep.apply"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 99,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:transition",
+      "lean_decl": "WolvesSheep.Delta",
+      "lean_decls": [
+        "WolvesSheep.Delta"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 129,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:preference",
+      "lean_decl": "WolvesSheep.Prefers",
+      "lean_decls": [
+        "WolvesSheep.Prefers"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 91,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:wolf_count_decrement",
+      "lean_decl": "WolvesSheep.wolf_count_decrement",
+      "lean_decls": [
+        "WolvesSheep.wolf_count_decrement"
+      ],
+      "file": "WolvesSheep/Basic.lean",
+      "line": 147,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:sym_action",
+      "lean_decl": "WolvesSheep.hatPerm",
+      "lean_decls": [
+        "WolvesSheep.hatPerm",
+        "WolvesSheep.permuteState",
+        "WolvesSheep.permuteAction"
+      ],
+      "file": "WolvesSheep/Symmetry.lean",
+      "line": 14,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:transposition",
+      "lean_decl": "WolvesSheep.transposition_perm",
+      "lean_decls": [
+        "WolvesSheep.transposition_perm"
+      ],
+      "file": "WolvesSheep/Symmetry.lean",
+      "line": 98,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:transposition_perm",
+      "lean_decl": "WolvesSheep.transposition_is_perm",
+      "lean_decls": [
+        "WolvesSheep.transposition_is_perm"
+      ],
+      "file": "WolvesSheep/Symmetry.lean",
+      "line": 103,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "lem:automorphism_invariance",
+      "lean_decl": "WolvesSheep.automorphism_invariance",
+      "lean_decls": [
+        "WolvesSheep.automorphism_invariance"
+      ],
+      "file": "WolvesSheep/Symmetry.lean",
+      "line": 108,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "ax:o1",
+      "lean_decl": "WolvesSheep.STO.irrefl",
+      "lean_decls": [
+        "WolvesSheep.STO.irrefl"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 19,
+      "status": "hypothesis"
+    },
+    {
+      "latex_id": "ax:o2",
+      "lean_decl": "WolvesSheep.STO.trans",
+      "lean_decls": [
+        "WolvesSheep.STO.trans"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 21,
+      "status": "hypothesis"
+    },
+    {
+      "latex_id": "ax:o3",
+      "lean_decl": "WolvesSheep.STO.total",
+      "lean_decls": [
+        "WolvesSheep.STO.total"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 23,
+      "status": "hypothesis"
+    },
+    {
+      "latex_id": "def:sto",
+      "lean_decl": "WolvesSheep.STO",
+      "lean_decls": [
+        "WolvesSheep.STO"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 17,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:scheduler",
+      "lean_decl": "WolvesSheep.scheduler",
+      "lean_decls": [
+        "WolvesSheep.scheduler"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 63,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:observation_classes",
+      "lean_decl": "WolvesSheep.ObsKind",
+      "lean_decls": [
+        "WolvesSheep.ObsKind",
+        "WolvesSheep.ObsKind.V",
+        "WolvesSheep.viewOf",
+        "WolvesSheep.ObsKind.g"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 75,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:extended_model",
+      "lean_decl": "WolvesSheep.ExtModel",
+      "lean_decls": [
+        "WolvesSheep.ExtModel"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 100,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:scheduler_exists_unique",
+      "lean_decl": "WolvesSheep.scheduler_exists_unique",
+      "lean_decls": [
+        "WolvesSheep.scheduler_exists_unique"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 54,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "lem:views_count",
+      "lean_decl": "WolvesSheep.views_count",
+      "lean_decls": [
+        "WolvesSheep.views_count"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 106,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:equivariant_scheduler",
+      "lean_decl": "WolvesSheep.IsEquivariant",
+      "lean_decls": [
+        "WolvesSheep.IsEquivariant"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 118,
+      "status": "defined"
+    },
+    {
+      "latex_id": "thm:no_equivariant_scheduler",
+      "lean_decl": "WolvesSheep.no_equivariant_scheduler",
+      "lean_decls": [
+        "WolvesSheep.no_equivariant_scheduler"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 123,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:anonymous_policy",
+      "lean_decl": "WolvesSheep.Decision",
+      "lean_decls": [
+        "WolvesSheep.Decision",
+        "WolvesSheep.eaters"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 135,
+      "status": "defined"
+    },
+    {
+      "latex_id": "cor:all_or_nothing",
+      "lean_decl": "WolvesSheep.all_or_nothing",
+      "lean_decls": [
+        "WolvesSheep.all_or_nothing"
+      ],
+      "file": "WolvesSheep/Impossibility.lean",
+      "line": 145,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:info_set",
+      "lean_decl": "WolvesSheep.InfoSet",
+      "lean_decls": [
+        "WolvesSheep.InfoSet"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 19,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:worst_case_safety",
+      "lean_decl": "WolvesSheep.Out",
+      "lean_decls": [
+        "WolvesSheep.Out",
+        "WolvesSheep.SafeEat",
+        "WolvesSheep.Safe"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 23,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:maximin_policy",
+      "lean_decl": "WolvesSheep.MM",
+      "lean_decls": [
+        "WolvesSheep.MM"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 36,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:last_wolf_rule",
+      "lean_decl": "WolvesSheep.rhoLast",
+      "lean_decls": [
+        "WolvesSheep.rhoLast"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 40,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:run_semantics",
+      "lean_decl": "WolvesSheep.Step",
+      "lean_decls": [
+        "WolvesSheep.Step",
+        "WolvesSheep.Reach"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 44,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:exist_info_sets",
+      "lean_decl": "WolvesSheep.exist_info_sets",
+      "lean_decls": [
+        "WolvesSheep.exist_info_sets"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 73,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "thm:last_wolf_optimality",
+      "lean_decl": "WolvesSheep.last_wolf_optimality",
+      "lean_decls": [
+        "WolvesSheep.last_wolf_optimality"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 147,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:wait_for_graph",
+      "lean_decl": "WolvesSheep.waitFor",
+      "lean_decls": [
+        "WolvesSheep.waitFor",
+        "WolvesSheep.waitForPlus"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 180,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:coffman_conditions",
+      "lean_decl": "WolvesSheep.C1",
+      "lean_decls": [
+        "WolvesSheep.C1",
+        "WolvesSheep.C2",
+        "WolvesSheep.C3",
+        "WolvesSheep.C4",
+        "WolvesSheep.Dead"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 188,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:c1_c3_always",
+      "lean_decl": "WolvesSheep.c1_c3_always",
+      "lean_decls": [
+        "WolvesSheep.c1_c3_always"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 210,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "lem:wait_for_complete",
+      "lean_decl": "WolvesSheep.wait_for_complete",
+      "lean_decls": [
+        "WolvesSheep.wait_for_complete"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 217,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "thm:coffman_deadlock_with_grass",
+      "lean_decl": "WolvesSheep.coffman_deadlock_with_grass",
+      "lean_decls": [
+        "WolvesSheep.coffman_deadlock_with_grass"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 231,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:grassless_model",
+      "lean_decl": "WolvesSheep.StatusX",
+      "lean_decls": [
+        "WolvesSheep.StatusX",
+        "WolvesSheep.StateX",
+        "WolvesSheep.activeWolvesX",
+        "WolvesSheep.Starv",
+        "WolvesSheep.Legal"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 259,
+      "status": "defined"
+    },
+    {
+      "latex_id": "thm:starvation_or_collision_without_grass",
+      "lean_decl": "WolvesSheep.starvation_or_collision_without_grass",
+      "lean_decls": [
+        "WolvesSheep.starvation_or_collision_without_grass"
+      ],
+      "file": "WolvesSheep/Deadlock.lean",
+      "line": 306,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:game_tree",
+      "lean_decl": "WolvesSheep.GameTree",
+      "lean_decls": [
+        "WolvesSheep.GameTree",
+        "WolvesSheep.GameTree.SingleMover",
+        "WolvesSheep.GameTree.PerfInfo",
+        "WolvesSheep.GameTree.DefBI"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 24,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:selector_path",
+      "lean_decl": "WolvesSheep.Sel",
+      "lean_decls": [
+        "WolvesSheep.Sel",
+        "WolvesSheep.pathState",
+        "WolvesSheep.Path"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 48,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:aut_model",
+      "lean_decl": "WolvesSheep.Aut",
+      "lean_decls": [
+        "WolvesSheep.Aut",
+        "WolvesSheep.IsEquivariantUnder"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 65,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:model_game",
+      "lean_decl": "WolvesSheep.DSet",
+      "lean_decls": [
+        "WolvesSheep.DSet",
+        "WolvesSheep.modelGame"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 74,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:bi_admissible",
+      "lean_decl": "WolvesSheep.DefBI",
+      "lean_decls": [
+        "WolvesSheep.DefBI"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 86,
+      "status": "defined"
+    },
+    {
+      "latex_id": "def:count_resolving",
+      "lean_decl": "WolvesSheep.CountResolving",
+      "lean_decls": [
+        "WolvesSheep.CountResolving"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 90,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:aut_trivial",
+      "lean_decl": "WolvesSheep.aut_trivial",
+      "lean_decls": [
+        "WolvesSheep.aut_trivial"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 116,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "lem:path_counts",
+      "lean_decl": "WolvesSheep.path_counts",
+      "lean_decls": [
+        "WolvesSheep.path_counts"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 138,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "thm:bi_admissibility_iff",
+      "lean_decl": "WolvesSheep.bi_admissibility_iff",
+      "lean_decls": [
+        "WolvesSheep.bi_admissibility_iff"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 178,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:outcome_evaluator",
+      "lean_decl": "WolvesSheep.phiEat",
+      "lean_decls": [
+        "WolvesSheep.phiEat",
+        "WolvesSheep.phi",
+        "WolvesSheep.decOf"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 242,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:decide_recurrence",
+      "lean_decl": "WolvesSheep.decide_recurrence",
+      "lean_decls": [
+        "WolvesSheep.decide_recurrence"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 266,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "thm:internal_parity",
+      "lean_decl": "WolvesSheep.internal_parity",
+      "lean_decls": [
+        "WolvesSheep.internal_parity"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 278,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:scheduled_run",
+      "lean_decl": "WolvesSheep.rhoBI",
+      "lean_decls": [
+        "WolvesSheep.rhoBI",
+        "WolvesSheep.StepSched",
+        "WolvesSheep.Eaten"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 287,
+      "status": "defined"
+    },
+    {
+      "latex_id": "lem:eaten_iff_first_eat",
+      "lean_decl": "WolvesSheep.eaten_iff_first_eat",
+      "lean_decls": [
+        "WolvesSheep.eaten_iff_first_eat"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 299,
+      "status": "verified_zero_sorry"
+    },
+    {
+      "latex_id": "def:regime",
+      "lean_decl": "WolvesSheep.Regime",
+      "lean_decls": [
+        "WolvesSheep.Regime",
+        "WolvesSheep.reg"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 315,
+      "status": "defined"
+    },
+    {
+      "latex_id": "thm:regime_classification",
+      "lean_decl": "WolvesSheep.regime_classification",
+      "lean_decls": [
+        "WolvesSheep.regime_classification"
+      ],
+      "file": "WolvesSheep/ParityAndRegimes.lean",
+      "line": 336,
+      "status": "verified_zero_sorry"
+    }
+  ]
+}

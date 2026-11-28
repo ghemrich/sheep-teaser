@@ -20,7 +20,7 @@ The informal argument is in [docs/source/argument.md](docs/source/argument.md).
 | Stage | Output | Location | Status |
 |---|---|---|---|
 | 1 | LaTeX monograph (13 chapters) + `registry.json` | [monograph/](monograph), [data/registry.json](data/registry.json) | done |
-| 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean) | planned |
+| 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean), [data/lean_proof_manifest.json](data/lean_proof_manifest.json) | done |
 | 3 | Dependency DAG + interactive web reader | [web/](web), [data/](data) | planned |
 
 See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow.
@@ -33,6 +33,15 @@ Requires a TeX Live installation with `pdflatex`, `tcolorbox` and `hyperref`, an
 make -C monograph            # builds monograph/main.pdf
 python3 scripts/audit_monograph.py   # definition-before-use, no prose in formal boxes, four beats
 python3 scripts/build_registry.py    # regenerates data/registry.json (needs main.aux from the build)
+```
+
+## Build the Lean proofs
+
+Requires [elan](https://github.com/leanprover/elan); Mathlib is fetched from its cache.
+
+```
+cd lean && lake build
+python3 scripts/build_lean_manifest.py --axioms   # data/lean_proof_manifest.json
 ```
 
 ## Repository layout

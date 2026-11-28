@@ -39,3 +39,13 @@ jobs:
         with:
           name: monograph
           path: monograph/main.pdf
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Check Lean manifest (zero sorry, standard axioms only)
+        run: python3 scripts/build_lean_manifest.py --axioms --check
