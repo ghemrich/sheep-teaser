@@ -1,5 +1,9 @@
 # sheep-teaser
 
+[![CI](https://github.com/ghemrich/sheep-teaser/actions/workflows/ci.yml/badge.svg)](https://github.com/ghemrich/sheep-teaser/actions/workflows/ci.yml)
+
+**Live reader:** https://ghemrich.github.io/sheep-teaser/
+
 A formal reconstruction of the *"99 Wolves and 1 Sheep"* (and *"100 Tigers and 1 Sheep"*) brain teaser.
 
 ## Thesis
@@ -23,7 +27,8 @@ The informal argument is in [docs/source/argument.md](docs/source/argument.md).
 | 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean), [data/lean_proof_manifest.json](data/lean_proof_manifest.json) | done |
 | 3 | Dependency DAG + interactive web reader | [web/](web), [data/dependency_graph.json](data/dependency_graph.json) | done |
 
-See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow.
+See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow, and
+[CONTRIBUTING.md](CONTRIBUTING.md) for the quality gates.
 
 ## Build the monograph
 
