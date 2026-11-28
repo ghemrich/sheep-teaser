@@ -49,3 +49,19 @@ jobs:
           lake-package-directory: lean
       - name: Check Lean manifest (zero sorry, standard axioms only)
         run: python3 scripts/build_lean_manifest.py --axioms --check
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild graph and data bundle
+        run: |
+          python3 scripts/build_dependency_graph.py
+          python3 scripts/build_web_data.py
+          git diff --exit-code data/dependency_graph.json data/dependency_graph.mmd web/data.js
+      - name: Install Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" playwright
+          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium
+      - name: Browser smoke test (zero console errors)
+        run: PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright" node web/tests/smoke.mjs
