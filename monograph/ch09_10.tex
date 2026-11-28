@@ -1,0 +1,324 @@
+\chapter[Worst-Case Safety and the Last-Wolf Rule]{Worst-Case Safety and the Last-Wolf Rule}
+\label{ch:lastwolf}
+
+\section{Eating only when nobody can bite back}
+
+\beat{Beat 1 --- Intuition}{beat:last1}
+Suppose you cannot see the whole island, only a hint. You must decide whether to take the juicy
+sheep, but if another wolf is still around, you become the next sheep. A careful wolf asks: in
+\emph{every} situation that looks like mine, is eating safe? If the answer is ever ``no'', the
+careful wolf waits. This is worst-case (maximin) reasoning: judge a choice by the worst
+situation your information leaves open.
+
+\beat{Beat 2 --- Toy island ($n=3$)}{beat:last2}
+Gamma sees only whether another wolf is alive ($\Oex$). With Alpha and Beta alive, the hint reads
+``yes''. Situations that read ``yes'' include ones where eating gets Gamma eaten, so Gamma waits.
+Alpha and Beta reason identically, so everyone waits. If Alpha and Beta had been eaten earlier,
+the hint would read ``no'', every situation that reads ``no'' leaves Gamma alone, and eating is
+safe: Gamma eats. The policy ``eat if and only if you are alone'' is the \textbf{last-wolf
+rule}.
+
+\beat{Beat 3 --- Dictionary}{beat:last3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+all situations that look like what $w$ sees as $v$ & $\mathcal K_w(v)$\\
+all states $w$ may reach by eating from those & $\mathrm{Out}_w(v)$\\
+eating is safe against every such state & $\mathrm{Safe}_w(v,\EAT)$\\
+a rule that eats exactly when it is safe & maximin-rational\\
+eat if and only if alone & $\rho_{\mathrm{last}}$\\
+states reachable when everybody follows $\rho$ & $\Reach_{\rho}$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:last4}
+\begin{formalbox}{Information sets}
+\begin{definition}[Information set]\label{def:info_set}
+\syms{\mathcal K_w(v)}
+\plain{All states in which wolf w is a wolf and sees the value v.}
+\uses{def:observation_classes,def:projections}
+\[
+\mathcal K_w(v):=\{\,s\in\St\mid w\in W(s)\ \wedge\ \mathrm{view}_w(s)=v\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Worst-case safety}
+\begin{definition}[Worst-case safety]\label{def:worst_case_safety}
+\syms{\mathrm{Out}_w(v)|\mathrm{Safe}_w(v,d)}
+\plain{Eating is safe if, in every state the wolf might be in, no wolf is left to eat it afterwards; waiting is always safe.}
+\uses{def:info_set,def:apply,def:preference}
+\begin{align*}
+\mathrm{Out}_w(v)&:=\{\,\apply(s,\eatact{w})\mid s\in\mathcal K_w(v)\,\}\\
+\mathrm{Safe}_w(v,\EAT)&:\Longleftrightarrow\forall s'\in\mathrm{Out}_w(v)\;\bigl(W(s')=\emptyset\bigr)\\
+\mathrm{Safe}_w(v,\WAIT)&:\Longleftrightarrow\top
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Maximin rationality}
+\begin{definition}[Maximin-rational policy]\label{def:maximin_policy}
+\syms{\rho\ \text{maximin}}
+\plain{A shared rule that eats exactly when eating is worst-case safe.}
+\uses{def:worst_case_safety,def:anonymous_policy}
+\[
+\mathrm{MM}(\rho)\;:\Longleftrightarrow\;\forall w\in W\;\forall v\in V\;\Bigl(\mathcal K_w(v)\neq\emptyset\rightarrow\bigl(\rho(v)=\EAT\leftrightarrow\mathrm{Safe}_w(v,\EAT)\bigr)\Bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The last-wolf rule}
+\begin{definition}[Last-wolf rule]\label{def:last_wolf_rule}
+\syms{\rho_{\mathrm{last}}}
+\plain{Eat if and only if no other wolf exists.}
+\uses{def:observation_classes,def:anonymous_policy}
+\[
+\rho_{\mathrm{last}}\in\{\EAT,\WAIT\}^{\{0,1\}}\qquad\rho_{\mathrm{last}}(v)=\EAT\;:\Longleftrightarrow\;v=0
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Runs}
+\begin{definition}[Run semantics]\label{def:run_semantics}
+\syms{\mathrm{Step}_{\rho}|\Reach_{\rho}}
+\plain{A step is any single meal by a wolf whose rule says eat; the reachable states are everything obtained from the initial state by steps.}
+\uses{def:apply,def:anonymous_policy,def:initial_state}
+\begin{align*}
+\mathrm{Step}_{\rho}(s,s')&:\Longleftrightarrow\exists w\in W(s)\;\bigl(\rho(\mathrm{view}_w(s))=\EAT\wedge s'=\apply(s,\eatact{w})\bigr)\\
+\Reach_{\rho}&:=\bigcap\{\,R\subseteq\St\mid s_0\in R\wedge\forall s\in R\;\forall s'\;(\mathrm{Step}_{\rho}(s,s')\rightarrow s'\in R)\,\}
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{What an existence sensor sees}
+\begin{lemma}[Information sets under $\Oex$]\label{lem:exist_info_sets}
+\plain{Under the existence sensor, value 0 means the wolf is alone and value 1 means company; with two or more wolves both values occur.}
+\uses{def:info_set,def:observation_classes,lem:views_count,lem:initial_valid,def:iverson}
+\begin{align*}
+\mathcal O=\Oex\ \rightarrow\ \forall w\in W\;\Bigl[\;&\mathcal K_w(0)=\{s\in\St\mid W(s)=\{w\}\}\\
+\wedge\;&\mathcal K_w(1)=\{s\in\St\mid w\in W(s)\wedge\card{W(s)}\geq2\}\\
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\mathcal K_w(0)\neq\emptyset\wedge\mathcal K_w(1)\neq\emptyset\bigr)\;\Bigr]
+\end{align*}
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\mathcal O=\Oex\wedge w\in W}{Prem}
+\fline{2}{\forall s\,(w\in W(s)\rightarrow(\mathrm{view}_w(s)=0\leftrightarrow W(s)=\{w\}))}{D\ref{def:observation_classes},\ref{def:iverson}}
+\fline{3}{\mathcal K_w(0)=\{s\in\St\mid W(s)=\{w\}\}}{D\ref{def:info_set}; 2}
+\fline{4}{\forall s\,(w\in W(s)\rightarrow(\mathrm{view}_w(s)=1\leftrightarrow\card{W(s)}\geq2))}{L\ref{lem:views_count}; 1}
+\fline{5}{\mathcal K_w(1)=\{s\in\St\mid w\in W(s)\wedge\card{W(s)}\geq2\}}{D\ref{def:info_set}; 4}
+\fline{6}{\fa\,\card{W}\geq2}{Hyp}
+\fline{7}{\fa\,s_0\in\mathcal K_w(1)}{L\ref{lem:initial_valid}; 5,6}
+\fline{8}{\fa\,s_w(\sigma_0)=\SHEEP\wedge s_w(w)=\WOLF\wedge\forall u\in W\setminus\{w\}\,(s_w(u)=\EATEN)}{Def}
+\fline{9}{\fa\,s_w\in\St\wedge W(s_w)=\{w\}}{D\ref{def:state_space},\ref{def:projections}; 8}
+\fline{10}{\fa\,s_w\in\mathcal K_w(0)}{3,9}
+\fline{11}{\mathcal K_w(0)\neq\emptyset\wedge\mathcal K_w(1)\neq\emptyset}{CP 6--10}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Optimality of the last-wolf rule}
+\begin{theorem}[Last-wolf optimality]\label{thm:last_wolf_optimality}
+\plain{With the existence sensor, the last-wolf rule is the only worst-case safe rule, and with two or more wolves the original sheep is never eaten.}
+\uses{def:maximin_policy,def:last_wolf_rule,def:run_semantics,lem:exist_info_sets,lem:wolf_count_decrement,lem:initial_valid}
+\begin{align*}
+\mathcal O=\Oex\ \rightarrow\ \Bigl[\;&\mathrm{MM}(\rho_{\mathrm{last}})\\
+\wedge\;&\forall\rho\;\bigl(\mathrm{MM}(\rho)\rightarrow\forall v\,(\exists w\,\mathcal K_w(v)\neq\emptyset\rightarrow\rho(v)=\rho_{\mathrm{last}}(v))\bigr)\\
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\forall s\in\Reach_{\rho_{\mathrm{last}}}\,(\sigma(s)=\sigma_0)\bigr)\;\Bigr]
+\end{align*}
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\mathcal O=\Oex}{Prem}
+\fline{2}{\fa\,w\in W\wedge\mathcal K_w(0)\neq\emptyset}{Hyp}
+\fline{3}{\fa\,\forall s\in\mathcal K_w(0)\,(W(\apply(s,\eatact{w}))=W(s)\setminus\{w\}=\emptyset)}{L\ref{lem:exist_info_sets},\ref{lem:wolf_count_decrement}}
+\fline{4}{\fa\,\mathrm{Safe}_w(0,\EAT)}{D\ref{def:worst_case_safety}; 3}
+\fline{5}{\fa\,w\in W\wedge\mathcal K_w(1)\neq\emptyset}{Hyp}
+\fline{6}{\fa\,\exists s\in\mathcal K_w(1)\,(W(\apply(s,\eatact{w}))\neq\emptyset)}{L\ref{lem:exist_info_sets},\ref{lem:wolf_count_decrement}; EE 5}
+\fline{7}{\fa\,\neg\,\mathrm{Safe}_w(1,\EAT)}{D\ref{def:worst_case_safety}; 6}
+\fline{8}{\forall w,v\,(\mathcal K_w(v)\neq\emptyset\rightarrow(\mathrm{Safe}_w(v,\EAT)\leftrightarrow v=0))}{Cases 2--4,5--7}
+\fline{9}{\mathrm{MM}(\rho_{\mathrm{last}})}{D\ref{def:maximin_policy},\ref{def:last_wolf_rule}; 8}
+\fline{10}{\fa\,\mathrm{MM}(\rho)\wedge\mathcal K_w(v)\neq\emptyset}{Hyp}
+\fline{11}{\fa\,\rho(v)=\EAT\leftrightarrow v=0\leftrightarrow\rho_{\mathrm{last}}(v)=\EAT}{D\ref{def:maximin_policy},\ref{def:last_wolf_rule}; 8,10}
+\fline{12}{\fa\,\rho(v)=\rho_{\mathrm{last}}(v)}{11}
+\fline{13}{\forall\rho\,(\mathrm{MM}(\rho)\rightarrow\forall v\,(\exists w\,\mathcal K_w(v)\neq\emptyset\rightarrow\rho(v)=\rho_{\mathrm{last}}(v)))}{CP 10--12; UG}
+\fline{14}{\fa\,\card{W}\geq2}{Hyp}
+\fline{15}{\fa\,s_0\in\Reach_{\rho_{\mathrm{last}}}}{D\ref{def:run_semantics}}
+\fline{16}{\fa\,\forall w\in W(s_0)\;\bigl(\mathrm{view}_w(s_0)=1\wedge\rho_{\mathrm{last}}(1)=\WAIT\bigr)}{L\ref{lem:initial_valid},\ref{lem:exist_info_sets}; 14}
+\fline{17}{\fa\,\neg\exists s'\;\mathrm{Step}_{\rho_{\mathrm{last}}}(s_0,s')}{D\ref{def:run_semantics}; 16}
+\fline{18}{\fa\,\forall s\in\{s_0\}\;\forall s'\,(\mathrm{Step}_{\rho_{\mathrm{last}}}(s,s')\rightarrow s'\in\{s_0\})}{17}
+\fline{19}{\fa\,\Reach_{\rho_{\mathrm{last}}}\subseteq\{s_0\}}{D\ref{def:run_semantics}; 18}
+\fline{20}{\fa\,\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\sigma(s_0)=\sigma_0}{15,19; L\ref{lem:initial_valid}}
+\fline{21}{\card{W}\geq2\rightarrow\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\forall s\in\Reach_{\rho_{\mathrm{last}}}\,(\sigma(s)=\sigma_0)}{CP 14--20}
+\fline{22}{(9)\wedge(13)\wedge(21)}{$\wedge$I}
+\end{fitchproof}
+\end{formalbox}
+
+\chapter[The Four Traps of Paralysis]{The Four Traps of Paralysis: Coffman Deadlock, Starvation and Collision}
+\label{ch:deadlock}
+
+\section{Everybody waits for everybody}
+
+\beat{Beat 1 --- Intuition}{beat:dead1}
+Four people approach a narrow bridge from both ends and each insists the other should step back
+first. Nobody moves; nobody can be forced to. Computer scientists call such a standoff a
+\emph{deadlock} and have a checklist of four conditions (Coffman's conditions) that make it
+possible. All four hold on the island.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:dead2}
+Alpha and Beta follow the last-wolf rule. Each sees company, so each waits. Draw an arrow from a
+waiting wolf to every other wolf whose action could change its mind: Alpha$\to$Beta and
+Beta$\to$Alpha. There is a cycle, and nobody can break it. If the island has no grass, waiting
+means starving, and then two things can happen: all wolves starve together, or all of them eat
+anyway, which the single-eater rule forbids.
+
+\beat{Beat 3 --- Dictionary}{beat:dead3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+who waits for whom in state $s$ & $E_s$\\
+the same, followed through any number of arrows & $E_s^{+}$\\
+each wolf owns its own wolf-state & $\mathrm{C}_1$ (mutual exclusion)\\
+a waiting wolf holds its state and waits for another & $\mathrm{C}_2$ (hold and wait)\\
+nobody can force another wolf to eat & $\mathrm{C}_3$ (no preemption)\\
+some wolf waits, in the end, for itself & $\mathrm{C}_4$ (circular wait)\\
+nothing can happen any more & $\mathrm{Dead}(\rho,s)$\\
+starved & $\STARVED$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:dead4}
+\begin{formalbox}{Wait-for graph}
+\begin{definition}[Wait-for graph]\label{def:wait_for_graph}
+\syms{E_s|E_s^{+}}
+\plain{A waiting wolf points at every other living wolf; the plus version follows arrows repeatedly.}
+\uses{def:anonymous_policy,def:projections}
+\begin{align*}
+E_s&:=\{\,(w,u)\in W(s)\times W(s)\mid w\neq u\wedge\rho(\mathrm{view}_w(s))=\WAIT\,\}\\
+E_s^{+}&:=\bigcap\{\,R\mid E_s\subseteq R\wedge\forall x,y,z\,(R(x,y)\wedge R(y,z)\rightarrow R(x,z))\,\}
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Coffman conditions}
+\begin{definition}[Coffman conditions]\label{def:coffman_conditions}
+\syms{\mathrm{C}_1|\mathrm{C}_2|\mathrm{C}_3|\mathrm{C}_4|\mathrm{Dead}}
+\plain{The four classical ingredients of a deadlock, stated for the wolves' states, and the statement that no step is possible.}
+\uses{def:wait_for_graph,def:apply,def:run_semantics}
+\begin{align*}
+\mathrm{C}_1(s)&:\Longleftrightarrow\forall w\in W(s)\;\exists!\,u\in W(s)\;(u=\mathrm{holder}(r_w))\qquad\mathrm{holder}(r_w):=w\\
+\mathrm{C}_2(\rho,s)&:\Longleftrightarrow\forall w\in W(s)\;\bigl(\rho(\mathrm{view}_w(s))=\WAIT\\
+&\qquad\rightarrow s(w)=\WOLF\wedge\exists u\in W(s)\,((w,u)\in E_s)\bigr)\\
+\mathrm{C}_3(s)&:\Longleftrightarrow\forall w,u\in W(s)\;\bigl(w\neq u\rightarrow u\in W(\apply(s,\eatact{w}))\bigr)\\
+\mathrm{C}_4(\rho,s)&:\Longleftrightarrow\exists w\in W(s)\;\bigl((w,w)\in E_s^{+}\bigr)\\
+\mathrm{Dead}(\rho,s)&:\Longleftrightarrow W(s)\neq\emptyset\wedge\neg\exists s'\;\mathrm{Step}_{\rho}(s,s')
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Two conditions hold in every state}
+\begin{lemma}[Exclusion and no preemption]\label{lem:c1_c3_always}
+\plain{Every wolf owns its own state, and no meal can remove another living wolf.}
+\uses{def:coffman_conditions,lem:wolf_count_decrement}
+\[
+\forall s\in\St\;\bigl(\mathrm{C}_1(s)\wedge\mathrm{C}_3(s)\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{s\in\St}{Prem}
+\fline{2}{\forall w\in W(s)\;\exists!\,u\in W(s)\,(u=w)}{D\ref{def:coffman_conditions}}
+\fline{3}{\mathrm{C}_1(s)}{D\ref{def:coffman_conditions}; 2}
+\fline{4}{\fa\,w,u\in W(s)\wedge w\neq u}{Hyp}
+\fline{5}{\fa\,W(\apply(s,\eatact{w}))=W(s)\setminus\{w\}}{L\ref{lem:wolf_count_decrement}; 4}
+\fline{6}{\fa\,u\in W(\apply(s,\eatact{w}))}{4,5}
+\fline{7}{\mathrm{C}_3(s)}{D\ref{def:coffman_conditions}; CP 4--6; UG}
+\fline{8}{\mathrm{C}_1(s)\wedge\mathrm{C}_3(s)}{$\wedge$I 3,7}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Everybody waits}
+\begin{lemma}[Complete wait-for graph]\label{lem:wait_for_complete}
+\plain{If two or more wolves all wait, each waits for every other, so there is a cycle.}
+\uses{def:wait_for_graph,def:coffman_conditions}
+\begin{align*}
+\card{W(s)}\geq2\wedge\forall w\in W(s)\,(\rho(\mathrm{view}_w(s))=\WAIT)\ \rightarrow\ &E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}\\
+&\wedge\ \mathrm{C}_4(\rho,s)
+\end{align*}
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\card{W(s)}\geq2\wedge\forall w\in W(s)\,(\rho(\mathrm{view}_w(s))=\WAIT)}{Prem}
+\fline{2}{E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}}{D\ref{def:wait_for_graph}; 1}
+\fline{3}{\exists w,u\in W(s)\,(w\neq u)}{D\ref{def:cardinality}; 1}
+\fline{4}{\fa\,w,u\in W(s)\wedge w\neq u}{Hyp (EE 3)}
+\fline{5}{\fa\,(w,u)\in E_s\wedge(u,w)\in E_s}{2,4}
+\fline{6}{\fa\,(w,w)\in E_s^{+}}{D\ref{def:wait_for_graph}; 5}
+\fline{7}{\mathrm{C}_4(\rho,s)}{D\ref{def:coffman_conditions}; EE 3,4--6}
+\fline{8}{E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}\wedge\mathrm{C}_4(\rho,s)}{$\wedge$I 2,7}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Deadlock with grass}
+\begin{theorem}[Coffman deadlock with grass]\label{thm:coffman_deadlock_with_grass}
+\plain{With grass, two or more wolves following the last-wolf rule satisfy all four Coffman conditions in every reachable state, nothing ever happens, and the sheep is never eaten.}
+\uses{thm:last_wolf_optimality,lem:exist_info_sets,lem:c1_c3_always,lem:wait_for_complete,def:coffman_conditions,lem:initial_valid}
+\begin{align*}
+\mathcal O=\Oex\wedge\card{W}\geq2\ \rightarrow\ \forall s\in\Reach_{\rho_{\mathrm{last}}}\;\Bigl(&\mathrm{C}_1(s)\wedge\mathrm{C}_2(\rho_{\mathrm{last}},s)\wedge\mathrm{C}_3(s)\wedge\mathrm{C}_4(\rho_{\mathrm{last}},s)\\
+&\wedge\ \mathrm{Dead}(\rho_{\mathrm{last}},s)\wedge\sigma(s)=\sigma_0\Bigr)
+\end{align*}
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\mathcal O=\Oex\wedge\card{W}\geq2}{Prem}
+\fline{2}{\Reach_{\rho_{\mathrm{last}}}=\{s_0\}\wedge\sigma(s_0)=\sigma_0}{T\ref{thm:last_wolf_optimality}; 1}
+\fline{3}{\fa\,s\in\Reach_{\rho_{\mathrm{last}}}}{Hyp}
+\fline{4}{\fa\,s=s_0\wedge W(s_0)=W}{2; L\ref{lem:initial_valid}}
+\fline{5}{\fa\,\forall w\in W(s)\;(\mathrm{view}_w(s)=1\wedge\rho_{\mathrm{last}}(1)=\WAIT)}{L\ref{lem:exist_info_sets}; 1,4}
+\fline{6}{\fa\,\mathrm{C}_1(s)\wedge\mathrm{C}_3(s)}{L\ref{lem:c1_c3_always}}
+\fline{7}{\fa\,E_s=\{(w,u)\in W(s)^{2}\mid w\neq u\}\wedge\mathrm{C}_4(\rho_{\mathrm{last}},s)}{L\ref{lem:wait_for_complete}; 1,4,5}
+\fline{8}{\fa\,\mathrm{C}_2(\rho_{\mathrm{last}},s)}{D\ref{def:coffman_conditions}; L\ref{lem:initial_valid}; 5,7}
+\fline{9}{\fa\,\mathrm{Dead}(\rho_{\mathrm{last}},s)}{D\ref{def:coffman_conditions}; T\ref{thm:last_wolf_optimality}; 4,5}
+\fline{10}{\fa\,\mathrm{C}_1\wedge\mathrm{C}_2\wedge\mathrm{C}_3\wedge\mathrm{C}_4\wedge\mathrm{Dead}\wedge\sigma(s)=\sigma_0}{$\wedge$I 2,4,6--9}
+\fline{11}{\forall s\in\Reach_{\rho_{\mathrm{last}}}\,(\ldots)}{UG 3--10}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Without grass}
+\begin{definition}[Grassless model]\label{def:grassless_model}
+\syms{\STARVED|\St_{X}|\mathrm{Starv}|\mathrm{Legal}}
+\plain{Without grass, waiting wolves starve all at once, and at most one wolf may eat per step.}
+\uses{def:state_space,def:anonymous_policy,def:projections}
+\begin{align*}
+\Sigma_{X}&:=\Sigma\cup\{\STARVED\}\\
+\St_{X}&:=\{\,s\in\Sigma_{X}^{E}\mid s(\sigma_0)\neq\WOLF\wedge\exists!\,e\in E\,(s(e)=\SHEEP)\,\}\\
+\mathrm{Starv}(s,s')&:\Longleftrightarrow s\in\St_{X}\wedge W(s)\neq\emptyset\wedge\Eat(s)=\emptyset\\
+&\qquad\wedge\ \forall w\in W(s)\,(s'(w)=\STARVED)\wedge\forall e\in E\setminus W(s)\,(s'(e)=s(e))\\
+\mathrm{Legal}(s)&:\Longleftrightarrow\card{\Eat(s)}\leq1
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Starvation or collision}
+\begin{theorem}[Starvation or collision without grass]\label{thm:starvation_or_collision_without_grass}
+\plain{Without grass and with a shared rule, either every wolf waits and starves together while the sheep lives, or every wolf eats at once, which is not a legal step.}
+\uses{def:grassless_model,cor:all_or_nothing,lem:initial_valid}
+\begin{align*}
+\card{W}\geq2\ \rightarrow\ \forall\mathcal O\;\forall\rho\;\Bigl[\;&\bigl(\Eat(s_0)=\emptyset\rightarrow\exists!\,s'\,(\mathrm{Starv}(s_0,s')\wedge W(s')=\emptyset\wedge\sigma(s')=\sigma_0)\bigr)\\
+\wedge\;&\bigl(\Eat(s_0)\neq\emptyset\rightarrow\neg\,\mathrm{Legal}(s_0)\bigr)\;\Bigr]
+\end{align*}
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\card{W}\geq2}{Prem}
+\fline{2}{\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2}{Cor\,\ref{cor:all_or_nothing}; 1}
+\fline{3}{\fa\,\Eat(s_0)=\emptyset}{Hyp}
+\fline{4}{\fa\,s'(w)=\STARVED\ (w\in W)\wedge s'(\sigma_0)=\SHEEP}{D\ref{def:grassless_model}; L\ref{lem:initial_valid}; Def}
+\fline{5}{\fa\,\mathrm{Starv}(s_0,s')\wedge W(s')=\emptyset\wedge\sigma(s')=\sigma_0}{D\ref{def:grassless_model}; 4}
+\fline{6}{\fa\,\forall s''\,(\mathrm{Starv}(s_0,s'')\rightarrow s''=s')}{D\ref{def:function_space}; 4}
+\fline{7}{\fa\,\exists!\,s'\,(\ldots)}{D\ref{def:unique_exists}; 5,6}
+\fline{8}{\fa\,\Eat(s_0)\neq\emptyset}{Hyp}
+\fline{9}{\fa\,\card{\Eat(s_0)}\geq2}{2,8}
+\fline{10}{\fa\,\neg\,\mathrm{Legal}(s_0)}{D\ref{def:grassless_model}; 9}
+\fline{11}{(7)\wedge(10)}{CP 3--7, 8--10; $\wedge$I}
+\end{fitchproof}
+\end{formalbox}

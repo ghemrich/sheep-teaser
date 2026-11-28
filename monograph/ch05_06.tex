@@ -1,0 +1,218 @@
+\chapter{Operators, Transitions, and the Wolf-Count Lemma}
+\label{ch:transitions}
+
+\section{The only thing that can happen}
+
+\beat{Beat 1 --- Intuition}{beat:trans1}
+On this island the world changes in exactly one way: a wolf eats the sheep. The sheep becomes
+\emph{eaten}, the eater becomes the new \emph{sheep}. Everything else stays as it was. Writing
+this down as an operator on photographs lets us prove things about every possible future
+without drawing every possible future.
+
+\beat{Beat 2 --- Toy island ($n=3$)}{beat:trans2}
+Alpha, Beta, Gamma and Woolly. Initially Woolly is the sheep and three wolves remain. Suppose
+Gamma eats Woolly. Now Woolly is eaten, Gamma is the sheep, and Alpha and Beta are the two wolves
+left. The sheep is not Woolly any more; ``$n-1$ wolves and one sheep'' is a summary of the new
+photograph. Two facts are visible: only an animal that is currently a wolf can eat, and after
+the meal the number of wolves has dropped by exactly one.
+
+\beat{Beat 3 --- Dictionary}{beat:trans3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+wolf $w$ eats the sheep & $\eatact{w}$\\
+the set of all possible meals & $A$\\
+the photograph after the meal & $\apply(s,\eatact{w})$\\
+a legal step from $s$ to $s'$ by action $a$ & $(s,a,s')\in\Delta$\\
+a wolf prefers outcome $x$ to $y$ & $x\succ_{w}y$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:trans4}
+\begin{formalbox}{Actions}
+\begin{definition}[Action alphabet]\label{def:action_alphabet}
+\syms{A|\eatact{w}}
+\plain{The only action is a wolf eating the sheep.}
+\uses{def:entity_set}
+\[
+A:=\{\,\eatact{w}\mid w\in W\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{The operator}
+\begin{definition}[Apply]\label{def:apply}
+\syms{\apply}
+\plain{A wolf eats the sheep: the sheep becomes eaten and the eater becomes the sheep.}
+\uses{def:action_alphabet,def:projections}
+\[
+(s,\eatact{w})\in\mathrm{dom}(\apply)\;:\Longleftrightarrow\;s\in\St\ \wedge\ w\in W(s)
+\]
+\[
+\apply(s,\eatact{w})(e):=\begin{cases}
+\EATEN & e=\sigma(s)\\
+\SHEEP & e=w\\
+s(e) & e\notin\{\sigma(s),w\}
+\end{cases}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Transitions}
+\begin{definition}[Transition relation]\label{def:transition}
+\syms{\Delta}
+\plain{The set of all legal single steps.}
+\uses{def:apply}
+\[
+\Delta:=\{\,(s,a,s')\in\St\times A\times\St\;\mid\;s'=\apply(s,a)\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Wishes}
+\begin{definition}[Preference]\label{def:preference}
+\syms{\succ_w}
+\plain{Every wolf ranks: ends as a safe sheep, then stays a wolf, then is eaten.}
+\uses{def:status_alphabet}
+\[
+\succ\;:=\;\{(\SHEEP,\WOLF),\,(\WOLF,\EATEN),\,(\SHEEP,\EATEN)\}
+\qquad
+\forall w\in W\;\bigl(\succ_{w}\,:=\,\succ\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{One meal, one wolf fewer}
+\begin{lemma}[Wolf-count decrement]\label{lem:wolf_count_decrement}
+\plain{After a legal meal the state is still valid, the eater is the sheep, and exactly one wolf is gone.}
+\uses{def:apply,lem:sheep_not_wolf,def:cardinality,def:projections}
+\begin{multline*}
+\forall s\in\St\;\forall w\in W(s)\;\Bigl(s':=\apply(s,\eatact{w})\ \rightarrow\ s'\in\St\ \wedge\ \sigma(s')=w\\
+\wedge\ W(s')=W(s)\setminus\{w\}\ \wedge\ \card{W(s')}=\card{W(s)}-1\Bigr)
+\end{multline*}
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{s\in\St\wedge w\in W(s)\wedge s'=\apply(s,\eatact{w})}{Prem}
+\fline{2}{\sigma(s)\neq w}{L\ref{lem:sheep_not_wolf}; Subst 1}
+\fline{3}{s'(\sigma(s))=\EATEN\wedge s'(w)=\SHEEP}{D\ref{def:apply}; 1,2}
+\fline{4}{\forall e\notin\{\sigma(s),w\}\,(s'(e)=s(e))}{D\ref{def:apply}; 1}
+\fline{5}{\forall e\notin\{\sigma(s),w\}\,(s(e)\neq\SHEEP)}{D\ref{def:projections},\ref{def:state_space}; UI}
+\fline{6}{\forall e\in E\,(s'(e)=\SHEEP\leftrightarrow e=w)}{Cases 3,4,5}
+\fline{7}{\exists!\,e\in E\,(s'(e)=\SHEEP)}{D\ref{def:unique_exists}; EI 6}
+\fline{8}{s'(\sigma_0)\neq\WOLF}{Cases 3,4; D\ref{def:entity_set}}
+\fline{9}{s'\in\St}{D\ref{def:state_space}; $\wedge$I 7,8}
+\fline{10}{\sigma(s')=w}{D\ref{def:definite_description}; 6,7}
+\fline{11}{W(s')=W(s)\setminus\{w\}}{D\ref{def:projections}; 3,4,L\ref{lem:sheep_not_wolf}}
+\fline{12}{\card{W(s')}=\card{W(s)}-1}{D\ref{def:cardinality}; 1,11}
+\fline{13}{s'\in\St\wedge\sigma(s')=w\wedge W(s')=W(s)\setminus\{w\}\wedge\card{W(s')}=\card{W(s)}-1}{$\wedge$I 9--12}
+\end{fitchproof}
+\end{formalbox}
+
+\chapter{The Mirror Test: Permutation Symmetry}
+\label{ch:symmetry}
+
+\section{Wolves with no name tags}
+
+\beat{Beat 1 --- Intuition}{beat:sym1}
+Imagine the wolves are identical twins who have swapped name tags overnight. If nobody can tell
+the difference, then any rule that is stated \emph{only in terms of the island} must give the same
+answer after the swap. A rule that says ``Alpha goes first'' is not stated in terms of the island:
+it refers to a name tag. Symmetry is the mathematics of ``swap the tags and see what changes''.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:sym2}
+Swap Alpha and Beta. The initial photograph (Alpha$\mapsto\WOLF$, Beta$\mapsto\WOLF$,
+Woolly$\mapsto\SHEEP$) is carried to itself: the swapped photograph is identical. If Alpha eating
+leads to some photograph, then Beta eating leads to the swapped photograph. The island itself
+has no preferred wolf.
+
+\beat{Beat 3 --- Dictionary}{beat:sym3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+a reshuffling of the wolves' name tags & $\pi\in\Sym(W)$\\
+swapping just two wolves $a$ and $b$ & $(a\,b)$\\
+the same reshuffling applied to a photograph & $\pi\cdot s$\\
+the same reshuffling applied to an action & $\pi\cdot a$\\
+the reshuffled set of wolves & $\pi[X]$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:sym4}
+\begin{formalbox}{Symmetric group and its action}
+\begin{definition}[Symmetric group action]\label{def:sym_action}
+\syms{\Sym(W)|\pi\cdot s|\pi\cdot a|\hat\pi}
+\plain{All reshufflings of the wolves, and how they act on photographs and actions; the sheep sigma-zero is never moved.}
+\uses{def:entity_set,def:state_space,def:action_alphabet,def:function_space}
+\begin{gather*}
+\Sym(W):=\{\,\pi\in W^{W}\mid\exists\pi'\in W^{W}\,(\pi'\circ\pi=\mathrm{id}_W\wedge\pi\circ\pi'=\mathrm{id}_W)\,\}\\
+\hat\pi(w):=\pi(w)\ \ (w\in W)\qquad\hat\pi(\sigma_0):=\sigma_0\\
+(\pi\cdot s)(e):=s\bigl(\hat\pi^{-1}(e)\bigr)\qquad\pi\cdot\eatact{w}:=\eatact{\pi(w)}
+\end{gather*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Transpositions}
+\begin{definition}[Transposition]\label{def:transposition}
+\syms{(a\,b)}
+\plain{The reshuffling that swaps two wolves and leaves the others alone.}
+\uses{def:sym_action}
+\[
+(a\,b)(x):=\begin{cases}b & x=a\\ a & x=b\\ x & x\notin\{a,b\}\end{cases}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Swaps are reshufflings}
+\begin{lemma}[Transposition is a permutation]\label{lem:transposition_perm}
+\plain{Swapping two wolves is a legal reshuffling and sends the first wolf to the second.}
+\uses{def:transposition,def:sym_action}
+\[
+\forall a,b\in W\;\bigl((a\,b)\in\Sym(W)\ \wedge\ (a\,b)(a)=b\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{a,b\in W}{Prem}
+\fline{2}{\forall x\in W\,((a\,b)((a\,b)(x))=x)}{D\ref{def:transposition}; Cases}
+\fline{3}{(a\,b)\circ(a\,b)=\mathrm{id}_W}{D\ref{def:function_space}; UG 2}
+\fline{4}{(a\,b)\in\Sym(W)}{D\ref{def:sym_action}; EI 3}
+\fline{5}{(a\,b)(a)=b}{D\ref{def:transposition}}
+\fline{6}{(a\,b)\in\Sym(W)\wedge(a\,b)(a)=b}{$\wedge$I 4,5}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{The island has no preferred wolf}
+\begin{lemma}[Automorphism invariance]\label{lem:automorphism_invariance}
+\plain{Reshuffling the wolves keeps states valid, moves wolf and sheep data along, fixes the initial state, and commutes with eating.}
+\uses{def:sym_action,def:state_space,def:projections,def:apply,def:initial_state,lem:initial_valid}
+\begin{align*}
+\forall\pi\in\Sym(W)\;\Bigl[\;&\forall s\in\St\;\bigl(\pi\cdot s\in\St\ \wedge\ W(\pi\cdot s)=\pi[W(s)]\ \wedge\ \sigma(\pi\cdot s)=\hat\pi(\sigma(s))\bigr)\\
+\wedge\;&\pi\cdot s_0=s_0\\
+\wedge\;&\forall s\in\St\;\forall w\in W(s)\;\bigl(\pi(w)\in W(\pi\cdot s)\\
+&\qquad\wedge\ \apply(\pi\cdot s,\pi\cdot\eatact{w})=\pi\cdot\apply(s,\eatact{w})\bigr)\;\Bigr]
+\end{align*}
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\pi\in\Sym(W)\wedge s\in\St}{Prem}
+\fline{2}{\exists\hat\pi^{-1}\,(\hat\pi^{-1}\circ\hat\pi=\mathrm{id}_E\wedge\hat\pi\circ\hat\pi^{-1}=\mathrm{id}_E)}{D\ref{def:sym_action}; 1}
+\fline{3}{\hat\pi(\sigma_0)=\sigma_0\wedge\hat\pi^{-1}(\sigma_0)=\sigma_0}{D\ref{def:sym_action}; 2}
+\fline{4}{\forall e\in E\,((\pi\cdot s)(\hat\pi(e))=s(e))}{D\ref{def:sym_action}; 2}
+\fline{5}{\exists!\,e\in E\,((\pi\cdot s)(e)=\SHEEP)}{D\ref{def:unique_exists}; EI 1,2,4}
+\fline{6}{(\pi\cdot s)(\sigma_0)=s(\sigma_0)\neq\WOLF}{D\ref{def:state_space}; 3,4}
+\fline{7}{\pi\cdot s\in\St}{D\ref{def:state_space}; $\wedge$I 5,6}
+\fline{8}{W(\pi\cdot s)=\pi[W(s)]}{D\ref{def:projections}; 2,4}
+\fline{9}{\sigma(\pi\cdot s)=\hat\pi(\sigma(s))}{D\ref{def:definite_description}; 4,5}
+\fline{10}{\forall e\in E\,((\pi\cdot s_0)(e)=s_0(e))}{D\ref{def:initial_state}; 2,3; Cases}
+\fline{11}{\pi\cdot s_0=s_0}{D\ref{def:function_space}; UG 10}
+\fline{12}{w\in W(s)}{Hyp}
+\fline{13}{\pi(w)\in W(\pi\cdot s)}{8,12}
+\fline{14}{\forall e\in E\,(\apply(\pi\cdot s,\pi\cdot\eatact{w})(e)=(\pi\cdot\apply(s,\eatact{w}))(e))}{D\ref{def:apply}; 4,9,12; Cases}
+\fline{15}{\apply(\pi\cdot s,\pi\cdot\eatact{w})=\pi\cdot\apply(s,\eatact{w})}{D\ref{def:function_space}; UG 14}
+\fline{16}{(7)\wedge(8)\wedge(9)\wedge(11)\wedge(13)\wedge(15)}{$\wedge$I; UG}
+\end{fitchproof}
+\end{formalbox}

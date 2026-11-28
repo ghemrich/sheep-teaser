@@ -19,11 +19,21 @@ The informal argument is in [docs/source/argument.md](docs/source/argument.md).
 
 | Stage | Output | Location | Status |
 |---|---|---|---|
-| 1 | LaTeX monograph (13 chapters) + `registry.json` | [monograph/](monograph) | planned |
+| 1 | LaTeX monograph (13 chapters) + `registry.json` | [monograph/](monograph), [data/registry.json](data/registry.json) | done |
 | 2 | Lean 4 proofs, zero `sorry`, zero `axiom` | [lean/](lean) | planned |
 | 3 | Dependency DAG + interactive web reader | [web/](web), [data/](data) | planned |
 
 See [docs/PLAN.md](docs/PLAN.md) for the repository layout, data contracts and workflow.
+
+## Build the monograph
+
+Requires a TeX Live installation with `pdflatex`, `tcolorbox` and `hyperref`, and Python 3.
+
+```
+make -C monograph            # builds monograph/main.pdf
+python3 scripts/audit_monograph.py   # definition-before-use, no prose in formal boxes, four beats
+python3 scripts/build_registry.py    # regenerates data/registry.json (needs main.aux from the build)
+```
 
 ## Repository layout
 

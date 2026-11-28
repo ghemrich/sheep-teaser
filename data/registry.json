@@ -1,0 +1,1205 @@
+{
+  "monograph_title": "Wolves, Sheep, and Symmetry: A Formal Reconstruction",
+  "katex_macros": {
+    "\\card": "\\lvert #1\\rvert",
+    "\\WOLF": "\\mathtt{WOLF}",
+    "\\SHEEP": "\\mathtt{SHEEP}",
+    "\\EATEN": "\\mathtt{EATEN}",
+    "\\STARVED": "\\mathtt{STARVED}",
+    "\\EAT": "\\mathtt{EAT}",
+    "\\WAIT": "\\mathtt{WAIT}",
+    "\\eatact": "\\mathtt{eat}(#1)",
+    "\\St": "\\mathcal{S}",
+    "\\Mm": "\\mathcal{M}",
+    "\\Sym": "\\mathrm{Sym}",
+    "\\apply": "\\mathrm{apply}",
+    "\\ordW": "\\prec_{W}",
+    "\\Dec": "\\mathcal{D}",
+    "\\Oemp": "\\mathcal{O}_{\\emptyset}",
+    "\\Oex": "\\mathcal{O}_{\\mathrm{exist}}",
+    "\\Ocnt": "\\mathcal{O}_{\\mathrm{count}}",
+    "\\iv": "\\mathbf{1}[#1]",
+    "\\Reach": "\\mathrm{Reach}",
+    "\\Eat": "D_{\\mathrm{eat}}",
+    "\\fa": "\\mid\\,",
+    "\\fb": "\\mid\\,\\mid\\,",
+    "\\fc": "\\mid\\,\\mid\\,\\mid\\,"
+  },
+  "items": [
+    {
+      "id": "def:function_space",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.1",
+      "title": "Function space",
+      "symbols_introduced": [
+        "Y^X"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\nY^{X}\\;:=\\;\\{\\,f\\subseteq X\\times Y\\;\\mid\\;\\forall x\\in X\\;\\exists!\\,y\\in Y\\;\\,((x,y)\\in f)\\,\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The set of all functions from X to Y; a global state will be such a function."
+    },
+    {
+      "id": "def:unique_exists",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.2",
+      "title": "Unique existence",
+      "symbols_introduced": [
+        "\\exists!"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\n\\exists!\\,x\\;\\varphi(x)\\;:\\Longleftrightarrow\\;\\exists x\\,\\bigl(\\varphi(x)\\wedge\\forall y\\,(\\varphi(y)\\rightarrow y=x)\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "There is exactly one object with the property."
+    },
+    {
+      "id": "def:definite_description",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.3",
+      "title": "Definite description",
+      "symbols_introduced": [
+        "\\iota x\\,\\varphi(x)"
+      ],
+      "dependencies": [
+        "def:unique_exists"
+      ],
+      "latex_body": "\\[\n\\exists!\\,x\\;\\varphi(x)\\;\\rightarrow\\;\\varphi\\bigl(\\iota x\\,\\varphi(x)\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Names the one object with a property, whenever there is exactly one."
+    },
+    {
+      "id": "def:iverson",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.4",
+      "title": "Iverson bracket",
+      "symbols_introduced": [
+        "\\iv{\\varphi}"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\n\\iv{\\varphi}\\;:=\\;\\begin{cases}1 & \\varphi\\\\ 0 & \\neg\\varphi\\end{cases}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The number 1 if a claim is true and 0 if it is false."
+    },
+    {
+      "id": "def:cardinality",
+      "type": "definition",
+      "chapter": 2,
+      "number": "2.5",
+      "title": "Cardinality",
+      "symbols_introduced": [
+        "\\card{X}"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\n\\card{X}=k\\;:\\Longleftrightarrow\\;\\exists f\\in\\{1,\\dots,k\\}^{X}\\;\\bigl(\\forall x,y\\in X\\,(f(x)=f(y)\\rightarrow x=y)\\wedge f[X]=\\{1,\\dots,k\\}\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The number of elements of a finite set."
+    },
+    {
+      "id": "def:inference_rules",
+      "type": "definition",
+      "chapter": 3,
+      "number": "3.1",
+      "title": "Inference rules",
+      "symbols_introduced": [
+        "\\vdash",
+        "\\mathrm{MP}",
+        "\\mathrm{MT}",
+        "\\mathrm{UI}",
+        "\\mathrm{UG}",
+        "\\mathrm{RAA}",
+        "\\mathrm{Cases}",
+        "\\mathrm{IND}"
+      ],
+      "dependencies": [],
+      "latex_body": "\\begin{align*}\n\\mathrm{Prem},\\mathrm{Hyp}:\\quad & \\varphi\\vdash\\varphi\\\\\n\\wedge\\mathrm{I}:\\quad & \\varphi,\\ \\psi\\ \\vdash\\ \\varphi\\wedge\\psi\\\\\n\\wedge\\mathrm{E}:\\quad & \\varphi\\wedge\\psi\\ \\vdash\\ \\varphi\\qquad\\varphi\\wedge\\psi\\ \\vdash\\ \\psi\\\\\n\\vee\\mathrm{I}:\\quad & \\varphi\\ \\vdash\\ \\varphi\\vee\\psi\\\\\n\\mathrm{CP}:\\quad & [\\varphi\\vdash\\psi]\\ \\vdash\\ \\varphi\\rightarrow\\psi\\\\\n\\mathrm{MP}:\\quad & \\varphi,\\ \\varphi\\rightarrow\\psi\\ \\vdash\\ \\psi\\\\\n\\mathrm{MT}:\\quad & \\neg\\psi,\\ \\varphi\\rightarrow\\psi\\ \\vdash\\ \\neg\\varphi\\\\\n\\mathrm{UI}:\\quad & \\forall x\\,\\varphi(x)\\ \\vdash\\ \\varphi(t)\\\\\n\\mathrm{UG}:\\quad & \\varphi(a)\\ \\vdash\\ \\forall x\\,\\varphi(x)\\qquad(a\\notin\\mathrm{FV})\\\\\n\\mathrm{EI}:\\quad & \\varphi(t)\\ \\vdash\\ \\exists x\\,\\varphi(x)\\\\\n\\mathrm{EE}:\\quad & \\exists x\\,\\varphi(x),\\ [\\varphi(a)\\vdash\\chi]\\ \\vdash\\ \\chi\\qquad(a\\notin\\mathrm{FV})\\\\\n\\mathrm{RAA}:\\quad & [\\neg\\varphi\\vdash\\bot]\\ \\vdash\\ \\varphi\\\\\n\\mathrm{Cases}:\\quad & \\varphi\\vee\\psi,\\ [\\varphi\\vdash\\chi],\\ [\\psi\\vdash\\chi]\\ \\vdash\\ \\chi\\\\\n\\mathrm{IND}:\\quad & \\varphi(0),\\ \\forall k\\,(\\varphi(k)\\rightarrow\\varphi(k+1))\\ \\vdash\\ \\forall k\\,\\varphi(k)\\\\\n\\mathrm{Subst}:\\quad & a=b,\\ \\varphi(a)\\ \\vdash\\ \\varphi(b)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "The fixed list of steps a proof is allowed to take."
+    },
+    {
+      "id": "lem:hyp_syllogism",
+      "type": "lemma",
+      "chapter": 3,
+      "number": "3.1",
+      "title": "Hypothetical syllogism",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:inference_rules"
+      ],
+      "latex_body": "\\[\n(P\\rightarrow Q)\\wedge(Q\\rightarrow R)\\ \\vdash\\ P\\rightarrow R\n\\]",
+      "latex_proof": "\\fline{1}{(P\\rightarrow Q)\\wedge(Q\\rightarrow R)}{Prem}\n\\fline{2}{P\\rightarrow Q}{$\\wedge$E 1}\n\\fline{3}{Q\\rightarrow R}{$\\wedge$E 1}\n\\fline{4}{\\fa\\,P}{Hyp}\n\\fline{5}{\\fa\\,Q}{MP 2,4}\n\\fline{6}{\\fa\\,R}{MP 3,5}\n\\fline{7}{P\\rightarrow R}{CP 4--6}",
+      "plain_summary": "If P leads to Q and Q leads to R, then P leads to R."
+    },
+    {
+      "id": "def:entity_set",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.1",
+      "title": "Entity set",
+      "symbols_introduced": [
+        "W",
+        "\\sigma_0",
+        "E"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\n\\card{W}=n\\in\\mathbb N\\ \\wedge\\ \\sigma_0\\notin W\\ \\wedge\\ E:=W\\cup\\{\\sigma_0\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "A finite set of wolves plus one original sheep that is not a wolf."
+    },
+    {
+      "id": "def:status_alphabet",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.2",
+      "title": "Status alphabet",
+      "symbols_introduced": [
+        "\\Sigma"
+      ],
+      "dependencies": [],
+      "latex_body": "\\[\n\\Sigma:=\\{\\WOLF,\\SHEEP,\\EATEN\\}\\ \\wedge\\ \\WOLF\\neq\\SHEEP\\ \\wedge\\ \\WOLF\\neq\\EATEN\\ \\wedge\\ \\SHEEP\\neq\\EATEN\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Every animal is exactly one of: wolf, sheep, eaten."
+    },
+    {
+      "id": "def:state_space",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.3",
+      "title": "State space",
+      "symbols_introduced": [
+        "\\St",
+        "\\Mm"
+      ],
+      "dependencies": [
+        "def:entity_set",
+        "def:status_alphabet",
+        "def:function_space",
+        "def:unique_exists"
+      ],
+      "latex_body": "\\[\n\\St:=\\{\\,s\\in\\Sigma^{E}\\;\\mid\\;s(\\sigma_0)\\neq\\WOLF\\ \\wedge\\ \\exists!\\,e\\in E\\;(s(e)=\\SHEEP)\\,\\}\n\\qquad\n\\Mm:=(E,\\Sigma,\\St)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "A state gives each animal a status; the original sheep is never a wolf and exactly one animal is the sheep."
+    },
+    {
+      "id": "def:projections",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.4",
+      "title": "Projections",
+      "symbols_introduced": [
+        "W(s)",
+        "\\sigma(s)"
+      ],
+      "dependencies": [
+        "def:state_space",
+        "def:definite_description"
+      ],
+      "latex_body": "\\[\nW(s):=\\{\\,w\\in W\\mid s(w)=\\WOLF\\,\\}\\qquad\n\\sigma(s):=\\iota\\,e\\in E\\;(s(e)=\\SHEEP)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "W(s) is the set of animals that are still wolves in state s; sigma(s) is the current sheep."
+    },
+    {
+      "id": "def:initial_state",
+      "type": "definition",
+      "chapter": 4,
+      "number": "4.5",
+      "title": "Initial state",
+      "symbols_introduced": [
+        "s_0"
+      ],
+      "dependencies": [
+        "def:state_space"
+      ],
+      "latex_body": "\\[\ns_0(\\sigma_0)=\\SHEEP\\ \\wedge\\ \\forall w\\in W\\;(s_0(w)=\\WOLF)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "All wolves are wolves and the original sheep is the sheep."
+    },
+    {
+      "id": "lem:sheep_not_wolf",
+      "type": "lemma",
+      "chapter": 4,
+      "number": "4.1",
+      "title": "Disjointness",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:projections",
+        "def:status_alphabet",
+        "def:state_space",
+        "def:definite_description"
+      ],
+      "latex_body": "\\[\n\\forall s\\in\\St\\;\\bigl(\\sigma(s)\\in E\\ \\wedge\\ W(s)\\cap\\{\\sigma(s)\\}=\\emptyset\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{s\\in\\St}{Prem}\n\\fline{2}{\\exists!\\,e\\in E\\,(s(e)=\\SHEEP)}{D\\ref{def:state_space}, $\\wedge$E 1}\n\\fline{3}{\\sigma(s)\\in E\\wedge s(\\sigma(s))=\\SHEEP}{D\\ref{def:definite_description},\\ref{def:projections}; MP 2}\n\\fline{4}{\\fa\\,\\sigma(s)\\in W(s)}{Hyp}\n\\fline{5}{\\fa\\,s(\\sigma(s))=\\WOLF}{D\\ref{def:projections} 4}\n\\fline{6}{\\fa\\,\\WOLF=\\SHEEP}{Subst 3,5}\n\\fline{7}{\\fa\\,\\bot}{D\\ref{def:status_alphabet} 6}\n\\fline{8}{\\sigma(s)\\notin W(s)}{RAA 4--7}\n\\fline{9}{\\sigma(s)\\in E\\wedge W(s)\\cap\\{\\sigma(s)\\}=\\emptyset}{$\\wedge$I 3,8}\n\\fline{10}{\\forall s\\in\\St\\,(\\sigma(s)\\in E\\wedge W(s)\\cap\\{\\sigma(s)\\}=\\emptyset)}{UG 1--9}",
+      "plain_summary": "In every state the current sheep is on the island and is not one of the wolves."
+    },
+    {
+      "id": "lem:initial_valid",
+      "type": "lemma",
+      "chapter": 4,
+      "number": "4.2",
+      "title": "Initial state is valid",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:initial_state",
+        "def:projections",
+        "def:state_space",
+        "def:status_alphabet",
+        "def:entity_set",
+        "def:unique_exists",
+        "def:definite_description"
+      ],
+      "latex_body": "\\[\ns_0\\in\\St\\ \\wedge\\ W(s_0)=W\\ \\wedge\\ \\sigma(s_0)=\\sigma_0\n\\]",
+      "latex_proof": "\\fline{1}{\\forall w\\in W\\,(s_0(w)=\\WOLF)\\wedge s_0(\\sigma_0)=\\SHEEP}{D\\ref{def:initial_state}}\n\\fline{2}{s_0(\\sigma_0)\\neq\\WOLF}{D\\ref{def:status_alphabet}; Subst 1}\n\\fline{3}{\\forall e\\in E\\,(s_0(e)=\\SHEEP\\leftrightarrow e=\\sigma_0)}{1; D\\ref{def:entity_set},\\ref{def:status_alphabet}; Cases}\n\\fline{4}{\\exists!\\,e\\in E\\,(s_0(e)=\\SHEEP)}{D\\ref{def:unique_exists}; EI,UI 3}\n\\fline{5}{s_0\\in\\St}{D\\ref{def:state_space}; $\\wedge$I 2,4}\n\\fline{6}{W(s_0)=W}{D\\ref{def:projections}; 1}\n\\fline{7}{\\sigma(s_0)=\\sigma_0}{D\\ref{def:definite_description}; 3,4}\n\\fline{8}{s_0\\in\\St\\wedge W(s_0)=W\\wedge\\sigma(s_0)=\\sigma_0}{$\\wedge$I 5,6,7}",
+      "plain_summary": "The starting position is a legal state, all wolves are wolves, and the original sheep is the sheep."
+    },
+    {
+      "id": "def:action_alphabet",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.1",
+      "title": "Action alphabet",
+      "symbols_introduced": [
+        "A",
+        "\\eatact{w}"
+      ],
+      "dependencies": [
+        "def:entity_set"
+      ],
+      "latex_body": "\\[\nA:=\\{\\,\\eatact{w}\\mid w\\in W\\,\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The only action is a wolf eating the sheep."
+    },
+    {
+      "id": "def:apply",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.2",
+      "title": "Apply",
+      "symbols_introduced": [
+        "\\apply"
+      ],
+      "dependencies": [
+        "def:action_alphabet",
+        "def:projections"
+      ],
+      "latex_body": "\\[\n(s,\\eatact{w})\\in\\mathrm{dom}(\\apply)\\;:\\Longleftrightarrow\\;s\\in\\St\\ \\wedge\\ w\\in W(s)\n\\]\n\\[\n\\apply(s,\\eatact{w})(e):=\\begin{cases}\n\\EATEN & e=\\sigma(s)\\\\\n\\SHEEP & e=w\\\\\ns(e) & e\\notin\\{\\sigma(s),w\\}\n\\end{cases}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "A wolf eats the sheep: the sheep becomes eaten and the eater becomes the sheep."
+    },
+    {
+      "id": "def:transition",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.3",
+      "title": "Transition relation",
+      "symbols_introduced": [
+        "\\Delta"
+      ],
+      "dependencies": [
+        "def:apply"
+      ],
+      "latex_body": "\\[\n\\Delta:=\\{\\,(s,a,s')\\in\\St\\times A\\times\\St\\;\\mid\\;s'=\\apply(s,a)\\,\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The set of all legal single steps."
+    },
+    {
+      "id": "def:preference",
+      "type": "definition",
+      "chapter": 5,
+      "number": "5.4",
+      "title": "Preference",
+      "symbols_introduced": [
+        "\\succ_w"
+      ],
+      "dependencies": [
+        "def:status_alphabet"
+      ],
+      "latex_body": "\\[\n\\succ\\;:=\\;\\{(\\SHEEP,\\WOLF),\\,(\\WOLF,\\EATEN),\\,(\\SHEEP,\\EATEN)\\}\n\\qquad\n\\forall w\\in W\\;\\bigl(\\succ_{w}\\,:=\\,\\succ\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Every wolf ranks: ends as a safe sheep, then stays a wolf, then is eaten."
+    },
+    {
+      "id": "lem:wolf_count_decrement",
+      "type": "lemma",
+      "chapter": 5,
+      "number": "5.1",
+      "title": "Wolf-count decrement",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:apply",
+        "lem:sheep_not_wolf",
+        "def:cardinality",
+        "def:projections",
+        "def:state_space",
+        "def:unique_exists",
+        "def:entity_set",
+        "def:definite_description"
+      ],
+      "latex_body": "\\begin{multline*}\n\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\Bigl(s':=\\apply(s,\\eatact{w})\\ \\rightarrow\\ s'\\in\\St\\ \\wedge\\ \\sigma(s')=w\\\\\n\\wedge\\ W(s')=W(s)\\setminus\\{w\\}\\ \\wedge\\ \\card{W(s')}=\\card{W(s)}-1\\Bigr)\n\\end{multline*}",
+      "latex_proof": "\\fline{1}{s\\in\\St\\wedge w\\in W(s)\\wedge s'=\\apply(s,\\eatact{w})}{Prem}\n\\fline{2}{\\sigma(s)\\neq w}{L\\ref{lem:sheep_not_wolf}; Subst 1}\n\\fline{3}{s'(\\sigma(s))=\\EATEN\\wedge s'(w)=\\SHEEP}{D\\ref{def:apply}; 1,2}\n\\fline{4}{\\forall e\\notin\\{\\sigma(s),w\\}\\,(s'(e)=s(e))}{D\\ref{def:apply}; 1}\n\\fline{5}{\\forall e\\notin\\{\\sigma(s),w\\}\\,(s(e)\\neq\\SHEEP)}{D\\ref{def:projections},\\ref{def:state_space}; UI}\n\\fline{6}{\\forall e\\in E\\,(s'(e)=\\SHEEP\\leftrightarrow e=w)}{Cases 3,4,5}\n\\fline{7}{\\exists!\\,e\\in E\\,(s'(e)=\\SHEEP)}{D\\ref{def:unique_exists}; EI 6}\n\\fline{8}{s'(\\sigma_0)\\neq\\WOLF}{Cases 3,4; D\\ref{def:entity_set}}\n\\fline{9}{s'\\in\\St}{D\\ref{def:state_space}; $\\wedge$I 7,8}\n\\fline{10}{\\sigma(s')=w}{D\\ref{def:definite_description}; 6,7}\n\\fline{11}{W(s')=W(s)\\setminus\\{w\\}}{D\\ref{def:projections}; 3,4,L\\ref{lem:sheep_not_wolf}}\n\\fline{12}{\\card{W(s')}=\\card{W(s)}-1}{D\\ref{def:cardinality}; 1,11}\n\\fline{13}{s'\\in\\St\\wedge\\sigma(s')=w\\wedge W(s')=W(s)\\setminus\\{w\\}\\wedge\\card{W(s')}=\\card{W(s)}-1}{$\\wedge$I 9--12}",
+      "plain_summary": "After a legal meal the state is still valid, the eater is the sheep, and exactly one wolf is gone."
+    },
+    {
+      "id": "def:sym_action",
+      "type": "definition",
+      "chapter": 6,
+      "number": "6.1",
+      "title": "Symmetric group action",
+      "symbols_introduced": [
+        "\\Sym(W)",
+        "\\pi\\cdot s",
+        "\\pi\\cdot a",
+        "\\hat\\pi"
+      ],
+      "dependencies": [
+        "def:entity_set",
+        "def:state_space",
+        "def:action_alphabet",
+        "def:function_space"
+      ],
+      "latex_body": "\\begin{gather*}\n\\Sym(W):=\\{\\,\\pi\\in W^{W}\\mid\\exists\\pi'\\in W^{W}\\,(\\pi'\\circ\\pi=\\mathrm{id}_W\\wedge\\pi\\circ\\pi'=\\mathrm{id}_W)\\,\\}\\\\\n\\hat\\pi(w):=\\pi(w)\\ \\ (w\\in W)\\qquad\\hat\\pi(\\sigma_0):=\\sigma_0\\\\\n(\\pi\\cdot s)(e):=s\\bigl(\\hat\\pi^{-1}(e)\\bigr)\\qquad\\pi\\cdot\\eatact{w}:=\\eatact{\\pi(w)}\n\\end{gather*}",
+      "latex_proof": "",
+      "plain_summary": "All reshufflings of the wolves, and how they act on photographs and actions; the sheep sigma-zero is never moved."
+    },
+    {
+      "id": "def:transposition",
+      "type": "definition",
+      "chapter": 6,
+      "number": "6.2",
+      "title": "Transposition",
+      "symbols_introduced": [
+        "(a\\,b)"
+      ],
+      "dependencies": [
+        "def:sym_action"
+      ],
+      "latex_body": "\\[\n(a\\,b)(x):=\\begin{cases}b & x=a\\\\ a & x=b\\\\ x & x\\notin\\{a,b\\}\\end{cases}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The reshuffling that swaps two wolves and leaves the others alone."
+    },
+    {
+      "id": "lem:transposition_perm",
+      "type": "lemma",
+      "chapter": 6,
+      "number": "6.1",
+      "title": "Transposition is a permutation",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:transposition",
+        "def:sym_action",
+        "def:function_space"
+      ],
+      "latex_body": "\\[\n\\forall a,b\\in W\\;\\bigl((a\\,b)\\in\\Sym(W)\\ \\wedge\\ (a\\,b)(a)=b\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{a,b\\in W}{Prem}\n\\fline{2}{\\forall x\\in W\\,((a\\,b)((a\\,b)(x))=x)}{D\\ref{def:transposition}; Cases}\n\\fline{3}{(a\\,b)\\circ(a\\,b)=\\mathrm{id}_W}{D\\ref{def:function_space}; UG 2}\n\\fline{4}{(a\\,b)\\in\\Sym(W)}{D\\ref{def:sym_action}; EI 3}\n\\fline{5}{(a\\,b)(a)=b}{D\\ref{def:transposition}}\n\\fline{6}{(a\\,b)\\in\\Sym(W)\\wedge(a\\,b)(a)=b}{$\\wedge$I 4,5}",
+      "plain_summary": "Swapping two wolves is a legal reshuffling and sends the first wolf to the second."
+    },
+    {
+      "id": "lem:automorphism_invariance",
+      "type": "lemma",
+      "chapter": 6,
+      "number": "6.2",
+      "title": "Automorphism invariance",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:sym_action",
+        "def:state_space",
+        "def:projections",
+        "def:apply",
+        "def:initial_state",
+        "lem:initial_valid",
+        "def:unique_exists",
+        "def:definite_description",
+        "def:function_space"
+      ],
+      "latex_body": "\\begin{align*}\n\\forall\\pi\\in\\Sym(W)\\;\\Bigl[\\;&\\forall s\\in\\St\\;\\bigl(\\pi\\cdot s\\in\\St\\ \\wedge\\ W(\\pi\\cdot s)=\\pi[W(s)]\\ \\wedge\\ \\sigma(\\pi\\cdot s)=\\hat\\pi(\\sigma(s))\\bigr)\\\\\n\\wedge\\;&\\pi\\cdot s_0=s_0\\\\\n\\wedge\\;&\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\bigl(\\pi(w)\\in W(\\pi\\cdot s)\\\\\n&\\qquad\\wedge\\ \\apply(\\pi\\cdot s,\\pi\\cdot\\eatact{w})=\\pi\\cdot\\apply(s,\\eatact{w})\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\pi\\in\\Sym(W)\\wedge s\\in\\St}{Prem}\n\\fline{2}{\\exists\\hat\\pi^{-1}\\,(\\hat\\pi^{-1}\\circ\\hat\\pi=\\mathrm{id}_E\\wedge\\hat\\pi\\circ\\hat\\pi^{-1}=\\mathrm{id}_E)}{D\\ref{def:sym_action}; 1}\n\\fline{3}{\\hat\\pi(\\sigma_0)=\\sigma_0\\wedge\\hat\\pi^{-1}(\\sigma_0)=\\sigma_0}{D\\ref{def:sym_action}; 2}\n\\fline{4}{\\forall e\\in E\\,((\\pi\\cdot s)(\\hat\\pi(e))=s(e))}{D\\ref{def:sym_action}; 2}\n\\fline{5}{\\exists!\\,e\\in E\\,((\\pi\\cdot s)(e)=\\SHEEP)}{D\\ref{def:unique_exists}; EI 1,2,4}\n\\fline{6}{(\\pi\\cdot s)(\\sigma_0)=s(\\sigma_0)\\neq\\WOLF}{D\\ref{def:state_space}; 3,4}\n\\fline{7}{\\pi\\cdot s\\in\\St}{D\\ref{def:state_space}; $\\wedge$I 5,6}\n\\fline{8}{W(\\pi\\cdot s)=\\pi[W(s)]}{D\\ref{def:projections}; 2,4}\n\\fline{9}{\\sigma(\\pi\\cdot s)=\\hat\\pi(\\sigma(s))}{D\\ref{def:definite_description}; 4,5}\n\\fline{10}{\\forall e\\in E\\,((\\pi\\cdot s_0)(e)=s_0(e))}{D\\ref{def:initial_state}; 2,3; Cases}\n\\fline{11}{\\pi\\cdot s_0=s_0}{D\\ref{def:function_space}; UG 10}\n\\fline{12}{w\\in W(s)}{Hyp}\n\\fline{13}{\\pi(w)\\in W(\\pi\\cdot s)}{8,12}\n\\fline{14}{\\forall e\\in E\\,(\\apply(\\pi\\cdot s,\\pi\\cdot\\eatact{w})(e)=(\\pi\\cdot\\apply(s,\\eatact{w}))(e))}{D\\ref{def:apply}; 4,9,12; Cases}\n\\fline{15}{\\apply(\\pi\\cdot s,\\pi\\cdot\\eatact{w})=\\pi\\cdot\\apply(s,\\eatact{w})}{D\\ref{def:function_space}; UG 14}\n\\fline{16}{(7)\\wedge(8)\\wedge(9)\\wedge(11)\\wedge(13)\\wedge(15)}{$\\wedge$I; UG}",
+      "plain_summary": "Reshuffling the wolves keeps states valid, moves wolf and sheep data along, fixes the initial state, and commutes with eating."
+    },
+    {
+      "id": "ax:o1",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.1",
+      "title": "Irreflexivity",
+      "symbols_introduced": [
+        "\\ordW"
+      ],
+      "dependencies": [
+        "def:entity_set"
+      ],
+      "latex_body": "\\[\n\\forall w\\in W\\;\\neg(w\\ordW w)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "No wolf is in front of itself in the queue."
+    },
+    {
+      "id": "ax:o2",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.2",
+      "title": "Transitivity",
+      "symbols_introduced": [],
+      "dependencies": [],
+      "latex_body": "\\[\n\\forall u,v,w\\in W\\;\\bigl(u\\ordW v\\wedge v\\ordW w\\rightarrow u\\ordW w\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "If u is ahead of v and v is ahead of w, then u is ahead of w."
+    },
+    {
+      "id": "ax:o3",
+      "type": "axiom",
+      "chapter": 7,
+      "number": "7.3",
+      "title": "Totality",
+      "symbols_introduced": [],
+      "dependencies": [],
+      "latex_body": "\\[\n\\forall u,v\\in W\\;\\bigl(u\\neq v\\rightarrow u\\ordW v\\vee v\\ordW u\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Any two different wolves are comparable: one is ahead of the other."
+    },
+    {
+      "id": "def:sto",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.1",
+      "title": "Strict total order",
+      "symbols_introduced": [
+        "\\mathrm{STO}(W,\\ordW)"
+      ],
+      "dependencies": [
+        "ax:o1",
+        "ax:o2",
+        "ax:o3"
+      ],
+      "latex_body": "\\[\n\\mathrm{STO}(W,\\ordW)\\;:\\Longleftrightarrow\\;\\mathrm{O1}\\wedge\\mathrm{O2}\\wedge\\mathrm{O3}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "A queue: all three order axioms hold."
+    },
+    {
+      "id": "def:scheduler",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.2",
+      "title": "Scheduler",
+      "symbols_introduced": [
+        "\\tau(s)",
+        "\\min_{\\prec_W}"
+      ],
+      "dependencies": [
+        "def:sto",
+        "def:projections",
+        "def:definite_description"
+      ],
+      "latex_body": "\\[\n\\tau(s)\\;:=\\;\\iota\\,w\\in W(s)\\;\\forall v\\in W(s)\\,\\bigl(v\\neq w\\rightarrow w\\ordW v\\bigr)\\qquad(W(s)\\neq\\emptyset)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The wolf at the front of the queue among the wolves that are still wolves."
+    },
+    {
+      "id": "def:observation_classes",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.3",
+      "title": "Observation classes",
+      "symbols_introduced": [
+        "\\Oemp",
+        "\\Oex",
+        "\\Ocnt",
+        "\\mathrm{view}_w(s)",
+        "g_{\\mathcal O}"
+      ],
+      "dependencies": [
+        "def:projections",
+        "def:iverson",
+        "def:cardinality"
+      ],
+      "latex_body": "\\begin{align*}\n\\Oemp:\\quad & V=\\{\\star\\},\\ \\ \\mathrm{view}_w(s):=\\star,\\ \\ g_{\\emptyset}(k):=\\star\\\\\n\\Oex:\\quad & V=\\{0,1\\},\\ \\ \\mathrm{view}_w(s):=\\iv{W(s)\\setminus\\{w\\}\\neq\\emptyset},\\ \\ g_{\\mathrm{exist}}(k):=\\iv{k\\geq2}\\\\\n\\Ocnt:\\quad & V=\\mathbb N,\\ \\ \\mathrm{view}_w(s):=\\card{W(s)},\\ \\ g_{\\mathrm{count}}(k):=k\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "Three kinds of wolf vision: nothing, whether another wolf lives, or the exact wolf count."
+    },
+    {
+      "id": "def:extended_model",
+      "type": "definition",
+      "chapter": 7,
+      "number": "7.4",
+      "title": "Extended model",
+      "symbols_introduced": [
+        "\\Mm^{*}"
+      ],
+      "dependencies": [
+        "def:sto",
+        "def:observation_classes",
+        "def:state_space"
+      ],
+      "latex_body": "\\[\n\\Mm^{*}:=(\\Mm,\\mathrm{ord},\\mathcal O)\\qquad\n\\mathrm{ord}\\in\\{\\bot\\}\\cup\\{\\,\\ordW\\mid\\mathrm{STO}(W,\\ordW)\\,\\}\\qquad\n\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The island together with either no queue or a queue, and one kind of wolf vision."
+    },
+    {
+      "id": "lem:scheduler_exists_unique",
+      "type": "lemma",
+      "chapter": 7,
+      "number": "7.1",
+      "title": "Scheduler exists and is unique",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:sto",
+        "def:scheduler",
+        "def:cardinality",
+        "ax:o1",
+        "ax:o2",
+        "ax:o3",
+        "def:unique_exists"
+      ],
+      "latex_body": "\\[\n\\mathrm{STO}(W,\\ordW)\\ \\vdash\\ \\forall X\\subseteq W\\,\\bigl(X\\neq\\emptyset\\rightarrow\\exists!\\,x\\in X\\;\\forall y\\in X\\,(y\\neq x\\rightarrow x\\ordW y)\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\mathrm{STO}(W,\\ordW)}{Prem}\n\\fline{2}{\\mathrm{Min}(x,X):\\Leftrightarrow x\\in X\\wedge\\forall y\\in X\\,(y\\neq x\\rightarrow x\\ordW y)}{Def}\n\\fline{3}{\\fa\\,\\card{X}=1}{Hyp}\n\\fline{4}{\\fa\\,X=\\{a\\}}{D\\ref{def:cardinality}; EE 3}\n\\fline{5}{\\fa\\,\\mathrm{Min}(a,X)}{4}\n\\fline{6}{\\forall X\\subseteq W\\,(\\card{X}=1\\rightarrow\\exists x\\,\\mathrm{Min}(x,X))}{CP 3--5; UG}\n\\fline{7}{\\fa\\,\\forall X\\subseteq W\\,(\\card{X}=k\\rightarrow\\exists x\\,\\mathrm{Min}(x,X))}{Hyp (IH), $k\\geq1$}\n\\fline{8}{\\fa\\,\\fa\\,\\card{X}=k+1}{Hyp}\n\\fline{9}{\\fa\\,\\fa\\,a\\in X\\wedge X'=X\\setminus\\{a\\}\\wedge\\card{X'}=k}{D\\ref{def:cardinality}; EE 8}\n\\fline{10}{\\fa\\,\\fa\\,\\mathrm{Min}(m,X')}{EE 7,9}\n\\fline{11}{\\fa\\,\\fa\\,a\\neq m}{9,10}\n\\fline{12}{\\fa\\,\\fa\\,a\\ordW m\\vee m\\ordW a}{Ax\\,\\ref{ax:o3}; 11}\n\\fline{13}{\\fa\\,\\fa\\,\\fa\\,a\\ordW m}{Hyp}\n\\fline{14}{\\fa\\,\\fa\\,\\fa\\,\\forall y\\in X\\,(y\\neq a\\rightarrow a\\ordW y)}{Ax\\,\\ref{ax:o2}; 10,13}\n\\fline{15}{\\fa\\,\\fa\\,\\fa\\,\\exists x\\,\\mathrm{Min}(x,X)}{EI 14}\n\\fline{16}{\\fa\\,\\fa\\,\\fa\\,m\\ordW a}{Hyp}\n\\fline{17}{\\fa\\,\\fa\\,\\fa\\,\\forall y\\in X\\,(y\\neq m\\rightarrow m\\ordW y)}{10,16}\n\\fline{18}{\\fa\\,\\fa\\,\\fa\\,\\exists x\\,\\mathrm{Min}(x,X)}{EI 17}\n\\fline{19}{\\fa\\,\\fa\\,\\exists x\\,\\mathrm{Min}(x,X)}{Cases 12,13--15,16--18}\n\\fline{20}{\\fa\\,\\forall X\\subseteq W\\,(\\card{X}=k+1\\rightarrow\\exists x\\,\\mathrm{Min}(x,X))}{CP 8--19; UG}\n\\fline{21}{\\forall k\\geq1\\,\\forall X\\subseteq W\\,(\\card{X}=k\\rightarrow\\exists x\\,\\mathrm{Min}(x,X))}{IND 6,7--20}\n\\fline{22}{\\fa\\,\\mathrm{Min}(x,X)\\wedge\\mathrm{Min}(x',X)\\wedge x\\neq x'}{Hyp}\n\\fline{23}{\\fa\\,x\\ordW x'\\wedge x'\\ordW x}{$\\wedge$E 22}\n\\fline{24}{\\fa\\,x\\ordW x}{Ax\\,\\ref{ax:o2}; 23}\n\\fline{25}{\\fa\\,\\bot}{Ax\\,\\ref{ax:o1}; 24}\n\\fline{26}{\\forall x,x'\\,(\\mathrm{Min}(x,X)\\wedge\\mathrm{Min}(x',X)\\rightarrow x=x')}{RAA 22--25}\n\\fline{27}{\\forall X\\subseteq W\\,(X\\neq\\emptyset\\rightarrow\\exists!\\,x\\in X\\,\\forall y\\in X\\,(y\\neq x\\rightarrow x\\ordW y))}{D\\ref{def:unique_exists}; 21,26}",
+      "plain_summary": "In a queue, every non-empty group of wolves has exactly one wolf at the front, so the scheduler is well defined."
+    },
+    {
+      "id": "lem:views_count",
+      "type": "lemma",
+      "chapter": 7,
+      "number": "7.2",
+      "title": "Views factor through the wolf count",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:observation_classes",
+        "def:cardinality",
+        "def:iverson",
+        "def:projections"
+      ],
+      "latex_body": "\\[\n\\forall\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\\;\\forall s\\in\\St\\;\\forall w\\in W(s)\\;\\bigl(\\mathrm{view}^{\\mathcal O}_w(s)=g_{\\mathcal O}(\\card{W(s)})\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{s\\in\\St\\wedge w\\in W(s)}{Prem}\n\\fline{2}{\\mathrm{view}^{\\emptyset}_w(s)=\\star=g_{\\emptyset}(\\card{W(s)})}{D\\ref{def:observation_classes}}\n\\fline{3}{\\card{W(s)\\setminus\\{w\\}}=\\card{W(s)}-1}{D\\ref{def:cardinality}; 1}\n\\fline{4}{W(s)\\setminus\\{w\\}\\neq\\emptyset\\leftrightarrow\\card{W(s)}\\geq2}{D\\ref{def:cardinality}; 3}\n\\fline{5}{\\mathrm{view}^{\\mathrm{exist}}_w(s)=g_{\\mathrm{exist}}(\\card{W(s)})}{D\\ref{def:observation_classes},\\ref{def:iverson}; 4}\n\\fline{6}{\\mathrm{view}^{\\mathrm{count}}_w(s)=g_{\\mathrm{count}}(\\card{W(s)})}{D\\ref{def:observation_classes}}\n\\fline{7}{\\forall\\mathcal O\\,\\forall s\\,\\forall w\\,(\\mathrm{view}^{\\mathcal O}_w(s)=g_{\\mathcal O}(\\card{W(s)}))}{Cases 2,5,6; UG}",
+      "plain_summary": "What a wolf sees is a fixed function of how many wolves remain, the same for all wolves."
+    },
+    {
+      "id": "def:equivariant_scheduler",
+      "type": "definition",
+      "chapter": 8,
+      "number": "8.1",
+      "title": "Equivariant scheduler",
+      "symbols_introduced": [
+        "\\St^{+}",
+        "\\mathrm{Equiv}(\\tau)"
+      ],
+      "dependencies": [
+        "def:sym_action",
+        "def:projections",
+        "lem:automorphism_invariance"
+      ],
+      "latex_body": "\\begin{align*}\n\\St^{+}&:=\\{\\,s\\in\\St\\mid W(s)\\neq\\emptyset\\,\\}\\\\\n\\mathrm{Equiv}(\\tau)&:\\Longleftrightarrow\\;\\tau\\in W^{\\St^{+}}\\wedge\\forall\\pi\\in\\Sym(W)\\;\\forall s\\in\\St^{+}\\;\\bigl(\\tau(\\pi\\cdot s)=\\pi(\\tau(s))\\bigr)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "A turn rule that commutes with every reshuffling of the wolves."
+    },
+    {
+      "id": "thm:no_equivariant_scheduler",
+      "type": "theorem",
+      "chapter": 8,
+      "number": "8.1",
+      "title": "No equivariant scheduler",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:equivariant_scheduler",
+        "lem:transposition_perm",
+        "lem:automorphism_invariance",
+        "lem:initial_valid"
+      ],
+      "latex_body": "\\[\n\\card{W}\\geq2\\ \\rightarrow\\ \\neg\\exists\\tau\\;\\mathrm{Equiv}(\\tau)\n\\]",
+      "latex_proof": "\\fline{1}{\\card{W}\\geq2}{Prem}\n\\fline{2}{\\fa\\,\\exists\\tau\\;\\mathrm{Equiv}(\\tau)}{Hyp}\n\\fline{3}{\\fa\\,\\fa\\,\\mathrm{Equiv}(\\tau)}{Hyp (EE 2)}\n\\fline{4}{\\fa\\,\\fa\\,s_0\\in\\St^{+}}{L\\ref{lem:initial_valid}; 1}\n\\fline{5}{\\fa\\,\\fa\\,w:=\\tau(s_0)}{Def}\n\\fline{6}{\\fa\\,\\fa\\,\\exists w'\\in W\\,(w'\\neq w)}{1}\n\\fline{7}{\\fa\\,\\fa\\,\\fa\\,w'\\in W\\wedge w'\\neq w}{Hyp (EE 6)}\n\\fline{8}{\\fa\\,\\fa\\,\\fa\\,\\pi:=(w\\,w')\\in\\Sym(W)\\wedge\\pi(w)=w'}{L\\ref{lem:transposition_perm}}\n\\fline{9}{\\fa\\,\\fa\\,\\fa\\,\\pi\\cdot s_0=s_0}{L\\ref{lem:automorphism_invariance}; 8}\n\\fline{10}{\\fa\\,\\fa\\,\\fa\\,\\tau(\\pi\\cdot s_0)=\\pi(\\tau(s_0))}{3,4,8}\n\\fline{11}{\\fa\\,\\fa\\,\\fa\\,\\tau(s_0)=\\pi(w)=w'}{Subst 5,9,10}\n\\fline{12}{\\fa\\,\\fa\\,\\fa\\,w=w'}{5,11}\n\\fline{13}{\\fa\\,\\fa\\,\\fa\\,\\bot}{7,12}\n\\fline{14}{\\fa\\,\\fa\\,\\bot}{EE 6,7--13}\n\\fline{15}{\\fa\\,\\bot}{EE 2,3--14}\n\\fline{16}{\\neg\\exists\\tau\\;\\mathrm{Equiv}(\\tau)}{RAA 2--15}",
+      "plain_summary": "With two or more wolves, no turn rule can be independent of name tags."
+    },
+    {
+      "id": "def:anonymous_policy",
+      "type": "definition",
+      "chapter": 8,
+      "number": "8.2",
+      "title": "Anonymous policy",
+      "symbols_introduced": [
+        "\\rho",
+        "\\Eat(s)"
+      ],
+      "dependencies": [
+        "def:observation_classes",
+        "def:projections"
+      ],
+      "latex_body": "\\[\n\\rho\\in\\{\\EAT,\\WAIT\\}^{V_{\\mathcal O}}\\qquad\n\\Eat(s):=\\{\\,w\\in W(s)\\mid\\rho(\\mathrm{view}^{\\mathcal O}_w(s))=\\EAT\\,\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "All wolves use one decision rule on what they see; the eaters are the wolves whose rule says eat."
+    },
+    {
+      "id": "cor:all_or_nothing",
+      "type": "corollary",
+      "chapter": 8,
+      "number": "8.1",
+      "title": "All-or-nothing dichotomy",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:anonymous_policy",
+        "lem:views_count",
+        "thm:no_equivariant_scheduler",
+        "lem:initial_valid"
+      ],
+      "latex_body": "\\begin{align*}\n\\forall\\mathcal O\\in\\{\\Oemp,\\Oex,\\Ocnt\\}\\;\\forall\\rho\\;\\Bigl[\\;&\\forall s\\in\\St\\;\\bigl(\\Eat(s)=\\emptyset\\vee\\Eat(s)=W(s)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\neg\\exists\\tau\\,(\\mathrm{Equiv}(\\tau)\\\\\n&\\qquad\\wedge\\ \\forall s\\in\\St^{+}\\,(\\Eat(s)\\neq\\emptyset\\rightarrow\\tau(s)\\in\\Eat(s)))\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{s\\in\\St}{Prem}\n\\fline{2}{\\forall w,u\\in W(s)\\,(\\mathrm{view}_w(s)=\\mathrm{view}_u(s))}{L\\ref{lem:views_count}; 1}\n\\fline{3}{\\Eat(s)\\subseteq W(s)}{D\\ref{def:anonymous_policy}}\n\\fline{4}{\\fa\\,\\Eat(s)\\neq\\emptyset}{Hyp}\n\\fline{5}{\\fa\\,w\\in\\Eat(s)}{EE 4}\n\\fline{6}{\\fa\\,\\forall u\\in W(s)\\,(\\rho(\\mathrm{view}_u(s))=\\rho(\\mathrm{view}_w(s))=\\EAT)}{2,5; Subst}\n\\fline{7}{\\fa\\,W(s)\\subseteq\\Eat(s)}{D\\ref{def:anonymous_policy}; 6}\n\\fline{8}{\\fa\\,\\Eat(s)=W(s)}{3,7}\n\\fline{9}{\\Eat(s)=\\emptyset\\vee\\Eat(s)=W(s)}{Cases 4--8}\n\\fline{10}{\\fa\\,\\card{W}\\geq2}{Hyp}\n\\fline{11}{\\fa\\,W(s_0)=W}{L\\ref{lem:initial_valid}}\n\\fline{12}{\\fa\\,\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2}{9,10,11; Cases}\n\\fline{13}{\\fa\\,\\neg\\exists\\tau\\,\\mathrm{Equiv}(\\tau)}{T\\ref{thm:no_equivariant_scheduler}; MP 10}\n\\fline{14}{\\fa\\,\\neg\\exists\\tau\\,(\\mathrm{Equiv}(\\tau)\\wedge\\ldots)}{13; MT}\n\\fline{15}{(9)\\wedge(12)\\wedge(14)}{$\\wedge$I 9,12,14; UG}",
+      "plain_summary": "Under a shared rule either nobody eats or every wolf wants to eat, so two or more wolves can never pick a unique eater by themselves."
+    },
+    {
+      "id": "def:info_set",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.1",
+      "title": "Information set",
+      "symbols_introduced": [
+        "\\mathcal K_w(v)"
+      ],
+      "dependencies": [
+        "def:observation_classes",
+        "def:projections"
+      ],
+      "latex_body": "\\[\n\\mathcal K_w(v):=\\{\\,s\\in\\St\\mid w\\in W(s)\\ \\wedge\\ \\mathrm{view}_w(s)=v\\,\\}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "All states in which wolf w is a wolf and sees the value v."
+    },
+    {
+      "id": "def:worst_case_safety",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.2",
+      "title": "Worst-case safety",
+      "symbols_introduced": [
+        "\\mathrm{Out}_w(v)",
+        "\\mathrm{Safe}_w(v,d)"
+      ],
+      "dependencies": [
+        "def:info_set",
+        "def:apply",
+        "def:preference"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{Out}_w(v)&:=\\{\\,\\apply(s,\\eatact{w})\\mid s\\in\\mathcal K_w(v)\\,\\}\\\\\n\\mathrm{Safe}_w(v,\\EAT)&:\\Longleftrightarrow\\forall s'\\in\\mathrm{Out}_w(v)\\;\\bigl(W(s')=\\emptyset\\bigr)\\\\\n\\mathrm{Safe}_w(v,\\WAIT)&:\\Longleftrightarrow\\top\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "Eating is safe if, in every state the wolf might be in, no wolf is left to eat it afterwards; waiting is always safe."
+    },
+    {
+      "id": "def:maximin_policy",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.3",
+      "title": "Maximin-rational policy",
+      "symbols_introduced": [
+        "\\rho\\ \\text{maximin}"
+      ],
+      "dependencies": [
+        "def:worst_case_safety",
+        "def:anonymous_policy"
+      ],
+      "latex_body": "\\[\n\\mathrm{MM}(\\rho)\\;:\\Longleftrightarrow\\;\\forall w\\in W\\;\\forall v\\in V\\;\\Bigl(\\mathcal K_w(v)\\neq\\emptyset\\rightarrow\\bigl(\\rho(v)=\\EAT\\leftrightarrow\\mathrm{Safe}_w(v,\\EAT)\\bigr)\\Bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "A shared rule that eats exactly when eating is worst-case safe."
+    },
+    {
+      "id": "def:last_wolf_rule",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.4",
+      "title": "Last-wolf rule",
+      "symbols_introduced": [
+        "\\rho_{\\mathrm{last}}"
+      ],
+      "dependencies": [
+        "def:observation_classes",
+        "def:anonymous_policy"
+      ],
+      "latex_body": "\\[\n\\rho_{\\mathrm{last}}\\in\\{\\EAT,\\WAIT\\}^{\\{0,1\\}}\\qquad\\rho_{\\mathrm{last}}(v)=\\EAT\\;:\\Longleftrightarrow\\;v=0\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Eat if and only if no other wolf exists."
+    },
+    {
+      "id": "def:run_semantics",
+      "type": "definition",
+      "chapter": 9,
+      "number": "9.5",
+      "title": "Run semantics",
+      "symbols_introduced": [
+        "\\mathrm{Step}_{\\rho}",
+        "\\Reach_{\\rho}"
+      ],
+      "dependencies": [
+        "def:apply",
+        "def:anonymous_policy",
+        "def:initial_state"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{Step}_{\\rho}(s,s')&:\\Longleftrightarrow\\exists w\\in W(s)\\;\\bigl(\\rho(\\mathrm{view}_w(s))=\\EAT\\wedge s'=\\apply(s,\\eatact{w})\\bigr)\\\\\n\\Reach_{\\rho}&:=\\bigcap\\{\\,R\\subseteq\\St\\mid s_0\\in R\\wedge\\forall s\\in R\\;\\forall s'\\;(\\mathrm{Step}_{\\rho}(s,s')\\rightarrow s'\\in R)\\,\\}\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "A step is any single meal by a wolf whose rule says eat; the reachable states are everything obtained from the initial state by steps."
+    },
+    {
+      "id": "lem:exist_info_sets",
+      "type": "lemma",
+      "chapter": 9,
+      "number": "9.1",
+      "title": "Information sets under $\\Oex$",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:info_set",
+        "def:observation_classes",
+        "lem:views_count",
+        "lem:initial_valid",
+        "def:iverson",
+        "def:state_space",
+        "def:projections"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\ \\rightarrow\\ \\forall w\\in W\\;\\Bigl[\\;&\\mathcal K_w(0)=\\{s\\in\\St\\mid W(s)=\\{w\\}\\}\\\\\n\\wedge\\;&\\mathcal K_w(1)=\\{s\\in\\St\\mid w\\in W(s)\\wedge\\card{W(s)}\\geq2\\}\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\mathcal K_w(0)\\neq\\emptyset\\wedge\\mathcal K_w(1)\\neq\\emptyset\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\mathcal O=\\Oex\\wedge w\\in W}{Prem}\n\\fline{2}{\\forall s\\,(w\\in W(s)\\rightarrow(\\mathrm{view}_w(s)=0\\leftrightarrow W(s)=\\{w\\}))}{D\\ref{def:observation_classes},\\ref{def:iverson}}\n\\fline{3}{\\mathcal K_w(0)=\\{s\\in\\St\\mid W(s)=\\{w\\}\\}}{D\\ref{def:info_set}; 2}\n\\fline{4}{\\forall s\\,(w\\in W(s)\\rightarrow(\\mathrm{view}_w(s)=1\\leftrightarrow\\card{W(s)}\\geq2))}{L\\ref{lem:views_count}; 1}\n\\fline{5}{\\mathcal K_w(1)=\\{s\\in\\St\\mid w\\in W(s)\\wedge\\card{W(s)}\\geq2\\}}{D\\ref{def:info_set}; 4}\n\\fline{6}{\\fa\\,\\card{W}\\geq2}{Hyp}\n\\fline{7}{\\fa\\,s_0\\in\\mathcal K_w(1)}{L\\ref{lem:initial_valid}; 5,6}\n\\fline{8}{\\fa\\,s_w(\\sigma_0)=\\SHEEP\\wedge s_w(w)=\\WOLF\\wedge\\forall u\\in W\\setminus\\{w\\}\\,(s_w(u)=\\EATEN)}{Def}\n\\fline{9}{\\fa\\,s_w\\in\\St\\wedge W(s_w)=\\{w\\}}{D\\ref{def:state_space},\\ref{def:projections}; 8}\n\\fline{10}{\\fa\\,s_w\\in\\mathcal K_w(0)}{3,9}\n\\fline{11}{\\mathcal K_w(0)\\neq\\emptyset\\wedge\\mathcal K_w(1)\\neq\\emptyset}{CP 6--10}",
+      "plain_summary": "Under the existence sensor, value 0 means the wolf is alone and value 1 means company; with two or more wolves both values occur."
+    },
+    {
+      "id": "thm:last_wolf_optimality",
+      "type": "theorem",
+      "chapter": 9,
+      "number": "9.1",
+      "title": "Last-wolf optimality",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:maximin_policy",
+        "def:last_wolf_rule",
+        "def:run_semantics",
+        "lem:exist_info_sets",
+        "lem:wolf_count_decrement",
+        "lem:initial_valid",
+        "def:worst_case_safety"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\ \\rightarrow\\ \\Bigl[\\;&\\mathrm{MM}(\\rho_{\\mathrm{last}})\\\\\n\\wedge\\;&\\forall\\rho\\;\\bigl(\\mathrm{MM}(\\rho)\\rightarrow\\forall v\\,(\\exists w\\,\\mathcal K_w(v)\\neq\\emptyset\\rightarrow\\rho(v)=\\rho_{\\mathrm{last}}(v))\\bigr)\\\\\n\\wedge\\;&\\bigl(\\card{W}\\geq2\\rightarrow\\Reach_{\\rho_{\\mathrm{last}}}=\\{s_0\\}\\wedge\\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\,(\\sigma(s)=\\sigma_0)\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\mathcal O=\\Oex}{Prem}\n\\fline{2}{\\fa\\,w\\in W\\wedge\\mathcal K_w(0)\\neq\\emptyset}{Hyp}\n\\fline{3}{\\fa\\,\\forall s\\in\\mathcal K_w(0)\\,(W(\\apply(s,\\eatact{w}))=W(s)\\setminus\\{w\\}=\\emptyset)}{L\\ref{lem:exist_info_sets},\\ref{lem:wolf_count_decrement}}\n\\fline{4}{\\fa\\,\\mathrm{Safe}_w(0,\\EAT)}{D\\ref{def:worst_case_safety}; 3}\n\\fline{5}{\\fa\\,w\\in W\\wedge\\mathcal K_w(1)\\neq\\emptyset}{Hyp}\n\\fline{6}{\\fa\\,\\exists s\\in\\mathcal K_w(1)\\,(W(\\apply(s,\\eatact{w}))\\neq\\emptyset)}{L\\ref{lem:exist_info_sets},\\ref{lem:wolf_count_decrement}; EE 5}\n\\fline{7}{\\fa\\,\\neg\\,\\mathrm{Safe}_w(1,\\EAT)}{D\\ref{def:worst_case_safety}; 6}\n\\fline{8}{\\forall w,v\\,(\\mathcal K_w(v)\\neq\\emptyset\\rightarrow(\\mathrm{Safe}_w(v,\\EAT)\\leftrightarrow v=0))}{Cases 2--4,5--7}\n\\fline{9}{\\mathrm{MM}(\\rho_{\\mathrm{last}})}{D\\ref{def:maximin_policy},\\ref{def:last_wolf_rule}; 8}\n\\fline{10}{\\fa\\,\\mathrm{MM}(\\rho)\\wedge\\mathcal K_w(v)\\neq\\emptyset}{Hyp}\n\\fline{11}{\\fa\\,\\rho(v)=\\EAT\\leftrightarrow v=0\\leftrightarrow\\rho_{\\mathrm{last}}(v)=\\EAT}{D\\ref{def:maximin_policy},\\ref{def:last_wolf_rule}; 8,10}\n\\fline{12}{\\fa\\,\\rho(v)=\\rho_{\\mathrm{last}}(v)}{11}\n\\fline{13}{\\forall\\rho\\,(\\mathrm{MM}(\\rho)\\rightarrow\\forall v\\,(\\exists w\\,\\mathcal K_w(v)\\neq\\emptyset\\rightarrow\\rho(v)=\\rho_{\\mathrm{last}}(v)))}{CP 10--12; UG}\n\\fline{14}{\\fa\\,\\card{W}\\geq2}{Hyp}\n\\fline{15}{\\fa\\,s_0\\in\\Reach_{\\rho_{\\mathrm{last}}}}{D\\ref{def:run_semantics}}\n\\fline{16}{\\fa\\,\\forall w\\in W(s_0)\\;\\bigl(\\mathrm{view}_w(s_0)=1\\wedge\\rho_{\\mathrm{last}}(1)=\\WAIT\\bigr)}{L\\ref{lem:initial_valid},\\ref{lem:exist_info_sets}; 14}\n\\fline{17}{\\fa\\,\\neg\\exists s'\\;\\mathrm{Step}_{\\rho_{\\mathrm{last}}}(s_0,s')}{D\\ref{def:run_semantics}; 16}\n\\fline{18}{\\fa\\,\\forall s\\in\\{s_0\\}\\;\\forall s'\\,(\\mathrm{Step}_{\\rho_{\\mathrm{last}}}(s,s')\\rightarrow s'\\in\\{s_0\\})}{17}\n\\fline{19}{\\fa\\,\\Reach_{\\rho_{\\mathrm{last}}}\\subseteq\\{s_0\\}}{D\\ref{def:run_semantics}; 18}\n\\fline{20}{\\fa\\,\\Reach_{\\rho_{\\mathrm{last}}}=\\{s_0\\}\\wedge\\sigma(s_0)=\\sigma_0}{15,19; L\\ref{lem:initial_valid}}\n\\fline{21}{\\card{W}\\geq2\\rightarrow\\Reach_{\\rho_{\\mathrm{last}}}=\\{s_0\\}\\wedge\\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\,(\\sigma(s)=\\sigma_0)}{CP 14--20}\n\\fline{22}{(9)\\wedge(13)\\wedge(21)}{$\\wedge$I}",
+      "plain_summary": "With the existence sensor, the last-wolf rule is the only worst-case safe rule, and with two or more wolves the original sheep is never eaten."
+    },
+    {
+      "id": "def:wait_for_graph",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.1",
+      "title": "Wait-for graph",
+      "symbols_introduced": [
+        "E_s",
+        "E_s^{+}"
+      ],
+      "dependencies": [
+        "def:anonymous_policy",
+        "def:projections"
+      ],
+      "latex_body": "\\begin{align*}\nE_s&:=\\{\\,(w,u)\\in W(s)\\times W(s)\\mid w\\neq u\\wedge\\rho(\\mathrm{view}_w(s))=\\WAIT\\,\\}\\\\\nE_s^{+}&:=\\bigcap\\{\\,R\\mid E_s\\subseteq R\\wedge\\forall x,y,z\\,(R(x,y)\\wedge R(y,z)\\rightarrow R(x,z))\\,\\}\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "A waiting wolf points at every other living wolf; the plus version follows arrows repeatedly."
+    },
+    {
+      "id": "def:coffman_conditions",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.2",
+      "title": "Coffman conditions",
+      "symbols_introduced": [
+        "\\mathrm{C}_1",
+        "\\mathrm{C}_2",
+        "\\mathrm{C}_3",
+        "\\mathrm{C}_4",
+        "\\mathrm{Dead}"
+      ],
+      "dependencies": [
+        "def:wait_for_graph",
+        "def:apply",
+        "def:run_semantics"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{C}_1(s)&:\\Longleftrightarrow\\forall w\\in W(s)\\;\\exists!\\,u\\in W(s)\\;(u=\\mathrm{holder}(r_w))\\qquad\\mathrm{holder}(r_w):=w\\\\\n\\mathrm{C}_2(\\rho,s)&:\\Longleftrightarrow\\forall w\\in W(s)\\;\\bigl(\\rho(\\mathrm{view}_w(s))=\\WAIT\\\\\n&\\qquad\\rightarrow s(w)=\\WOLF\\wedge\\exists u\\in W(s)\\,((w,u)\\in E_s)\\bigr)\\\\\n\\mathrm{C}_3(s)&:\\Longleftrightarrow\\forall w,u\\in W(s)\\;\\bigl(w\\neq u\\rightarrow u\\in W(\\apply(s,\\eatact{w}))\\bigr)\\\\\n\\mathrm{C}_4(\\rho,s)&:\\Longleftrightarrow\\exists w\\in W(s)\\;\\bigl((w,w)\\in E_s^{+}\\bigr)\\\\\n\\mathrm{Dead}(\\rho,s)&:\\Longleftrightarrow W(s)\\neq\\emptyset\\wedge\\neg\\exists s'\\;\\mathrm{Step}_{\\rho}(s,s')\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "The four classical ingredients of a deadlock, stated for the wolves' states, and the statement that no step is possible."
+    },
+    {
+      "id": "lem:c1_c3_always",
+      "type": "lemma",
+      "chapter": 10,
+      "number": "10.1",
+      "title": "Exclusion and no preemption",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:coffman_conditions",
+        "lem:wolf_count_decrement"
+      ],
+      "latex_body": "\\[\n\\forall s\\in\\St\\;\\bigl(\\mathrm{C}_1(s)\\wedge\\mathrm{C}_3(s)\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{s\\in\\St}{Prem}\n\\fline{2}{\\forall w\\in W(s)\\;\\exists!\\,u\\in W(s)\\,(u=w)}{D\\ref{def:coffman_conditions}}\n\\fline{3}{\\mathrm{C}_1(s)}{D\\ref{def:coffman_conditions}; 2}\n\\fline{4}{\\fa\\,w,u\\in W(s)\\wedge w\\neq u}{Hyp}\n\\fline{5}{\\fa\\,W(\\apply(s,\\eatact{w}))=W(s)\\setminus\\{w\\}}{L\\ref{lem:wolf_count_decrement}; 4}\n\\fline{6}{\\fa\\,u\\in W(\\apply(s,\\eatact{w}))}{4,5}\n\\fline{7}{\\mathrm{C}_3(s)}{D\\ref{def:coffman_conditions}; CP 4--6; UG}\n\\fline{8}{\\mathrm{C}_1(s)\\wedge\\mathrm{C}_3(s)}{$\\wedge$I 3,7}",
+      "plain_summary": "Every wolf owns its own state, and no meal can remove another living wolf."
+    },
+    {
+      "id": "lem:wait_for_complete",
+      "type": "lemma",
+      "chapter": 10,
+      "number": "10.2",
+      "title": "Complete wait-for graph",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:wait_for_graph",
+        "def:coffman_conditions",
+        "def:cardinality"
+      ],
+      "latex_body": "\\begin{align*}\n\\card{W(s)}\\geq2\\wedge\\forall w\\in W(s)\\,(\\rho(\\mathrm{view}_w(s))=\\WAIT)\\ \\rightarrow\\ &E_s=\\{(w,u)\\in W(s)^{2}\\mid w\\neq u\\}\\\\\n&\\wedge\\ \\mathrm{C}_4(\\rho,s)\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\card{W(s)}\\geq2\\wedge\\forall w\\in W(s)\\,(\\rho(\\mathrm{view}_w(s))=\\WAIT)}{Prem}\n\\fline{2}{E_s=\\{(w,u)\\in W(s)^{2}\\mid w\\neq u\\}}{D\\ref{def:wait_for_graph}; 1}\n\\fline{3}{\\exists w,u\\in W(s)\\,(w\\neq u)}{D\\ref{def:cardinality}; 1}\n\\fline{4}{\\fa\\,w,u\\in W(s)\\wedge w\\neq u}{Hyp (EE 3)}\n\\fline{5}{\\fa\\,(w,u)\\in E_s\\wedge(u,w)\\in E_s}{2,4}\n\\fline{6}{\\fa\\,(w,w)\\in E_s^{+}}{D\\ref{def:wait_for_graph}; 5}\n\\fline{7}{\\mathrm{C}_4(\\rho,s)}{D\\ref{def:coffman_conditions}; EE 3,4--6}\n\\fline{8}{E_s=\\{(w,u)\\in W(s)^{2}\\mid w\\neq u\\}\\wedge\\mathrm{C}_4(\\rho,s)}{$\\wedge$I 2,7}",
+      "plain_summary": "If two or more wolves all wait, each waits for every other, so there is a cycle."
+    },
+    {
+      "id": "thm:coffman_deadlock_with_grass",
+      "type": "theorem",
+      "chapter": 10,
+      "number": "10.1",
+      "title": "Coffman deadlock with grass",
+      "symbols_introduced": [],
+      "dependencies": [
+        "thm:last_wolf_optimality",
+        "lem:exist_info_sets",
+        "lem:c1_c3_always",
+        "lem:wait_for_complete",
+        "def:coffman_conditions",
+        "lem:initial_valid"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathcal O=\\Oex\\wedge\\card{W}\\geq2\\ \\rightarrow\\ \\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\;\\Bigl(&\\mathrm{C}_1(s)\\wedge\\mathrm{C}_2(\\rho_{\\mathrm{last}},s)\\wedge\\mathrm{C}_3(s)\\wedge\\mathrm{C}_4(\\rho_{\\mathrm{last}},s)\\\\\n&\\wedge\\ \\mathrm{Dead}(\\rho_{\\mathrm{last}},s)\\wedge\\sigma(s)=\\sigma_0\\Bigr)\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\mathcal O=\\Oex\\wedge\\card{W}\\geq2}{Prem}\n\\fline{2}{\\Reach_{\\rho_{\\mathrm{last}}}=\\{s_0\\}\\wedge\\sigma(s_0)=\\sigma_0}{T\\ref{thm:last_wolf_optimality}; 1}\n\\fline{3}{\\fa\\,s\\in\\Reach_{\\rho_{\\mathrm{last}}}}{Hyp}\n\\fline{4}{\\fa\\,s=s_0\\wedge W(s_0)=W}{2; L\\ref{lem:initial_valid}}\n\\fline{5}{\\fa\\,\\forall w\\in W(s)\\;(\\mathrm{view}_w(s)=1\\wedge\\rho_{\\mathrm{last}}(1)=\\WAIT)}{L\\ref{lem:exist_info_sets}; 1,4}\n\\fline{6}{\\fa\\,\\mathrm{C}_1(s)\\wedge\\mathrm{C}_3(s)}{L\\ref{lem:c1_c3_always}}\n\\fline{7}{\\fa\\,E_s=\\{(w,u)\\in W(s)^{2}\\mid w\\neq u\\}\\wedge\\mathrm{C}_4(\\rho_{\\mathrm{last}},s)}{L\\ref{lem:wait_for_complete}; 1,4,5}\n\\fline{8}{\\fa\\,\\mathrm{C}_2(\\rho_{\\mathrm{last}},s)}{D\\ref{def:coffman_conditions}; L\\ref{lem:initial_valid}; 5,7}\n\\fline{9}{\\fa\\,\\mathrm{Dead}(\\rho_{\\mathrm{last}},s)}{D\\ref{def:coffman_conditions}; T\\ref{thm:last_wolf_optimality}; 4,5}\n\\fline{10}{\\fa\\,\\mathrm{C}_1\\wedge\\mathrm{C}_2\\wedge\\mathrm{C}_3\\wedge\\mathrm{C}_4\\wedge\\mathrm{Dead}\\wedge\\sigma(s)=\\sigma_0}{$\\wedge$I 2,4,6--9}\n\\fline{11}{\\forall s\\in\\Reach_{\\rho_{\\mathrm{last}}}\\,(\\ldots)}{UG 3--10}",
+      "plain_summary": "With grass, two or more wolves following the last-wolf rule satisfy all four Coffman conditions in every reachable state, nothing ever happens, and the sheep is never eaten."
+    },
+    {
+      "id": "def:grassless_model",
+      "type": "definition",
+      "chapter": 10,
+      "number": "10.3",
+      "title": "Grassless model",
+      "symbols_introduced": [
+        "\\STARVED",
+        "\\St_{X}",
+        "\\mathrm{Starv}",
+        "\\mathrm{Legal}"
+      ],
+      "dependencies": [
+        "def:state_space",
+        "def:anonymous_policy",
+        "def:projections"
+      ],
+      "latex_body": "\\begin{align*}\n\\Sigma_{X}&:=\\Sigma\\cup\\{\\STARVED\\}\\\\\n\\St_{X}&:=\\{\\,s\\in\\Sigma_{X}^{E}\\mid s(\\sigma_0)\\neq\\WOLF\\wedge\\exists!\\,e\\in E\\,(s(e)=\\SHEEP)\\,\\}\\\\\n\\mathrm{Starv}(s,s')&:\\Longleftrightarrow s\\in\\St_{X}\\wedge W(s)\\neq\\emptyset\\wedge\\Eat(s)=\\emptyset\\\\\n&\\qquad\\wedge\\ \\forall w\\in W(s)\\,(s'(w)=\\STARVED)\\wedge\\forall e\\in E\\setminus W(s)\\,(s'(e)=s(e))\\\\\n\\mathrm{Legal}(s)&:\\Longleftrightarrow\\card{\\Eat(s)}\\leq1\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "Without grass, waiting wolves starve all at once, and at most one wolf may eat per step."
+    },
+    {
+      "id": "thm:starvation_or_collision_without_grass",
+      "type": "theorem",
+      "chapter": 10,
+      "number": "10.2",
+      "title": "Starvation or collision without grass",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:grassless_model",
+        "cor:all_or_nothing",
+        "lem:initial_valid",
+        "def:function_space",
+        "def:unique_exists"
+      ],
+      "latex_body": "\\begin{align*}\n\\card{W}\\geq2\\ \\rightarrow\\ \\forall\\mathcal O\\;\\forall\\rho\\;\\Bigl[\\;&\\bigl(\\Eat(s_0)=\\emptyset\\rightarrow\\exists!\\,s'\\,(\\mathrm{Starv}(s_0,s')\\wedge W(s')=\\emptyset\\wedge\\sigma(s')=\\sigma_0)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\Eat(s_0)\\neq\\emptyset\\rightarrow\\neg\\,\\mathrm{Legal}(s_0)\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\card{W}\\geq2}{Prem}\n\\fline{2}{\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2}{Cor\\,\\ref{cor:all_or_nothing}; 1}\n\\fline{3}{\\fa\\,\\Eat(s_0)=\\emptyset}{Hyp}\n\\fline{4}{\\fa\\,s'(w)=\\STARVED\\ (w\\in W)\\wedge s'(\\sigma_0)=\\SHEEP}{D\\ref{def:grassless_model}; L\\ref{lem:initial_valid}; Def}\n\\fline{5}{\\fa\\,\\mathrm{Starv}(s_0,s')\\wedge W(s')=\\emptyset\\wedge\\sigma(s')=\\sigma_0}{D\\ref{def:grassless_model}; 4}\n\\fline{6}{\\fa\\,\\forall s''\\,(\\mathrm{Starv}(s_0,s'')\\rightarrow s''=s')}{D\\ref{def:function_space}; 4}\n\\fline{7}{\\fa\\,\\exists!\\,s'\\,(\\ldots)}{D\\ref{def:unique_exists}; 5,6}\n\\fline{8}{\\fa\\,\\Eat(s_0)\\neq\\emptyset}{Hyp}\n\\fline{9}{\\fa\\,\\card{\\Eat(s_0)}\\geq2}{2,8}\n\\fline{10}{\\fa\\,\\neg\\,\\mathrm{Legal}(s_0)}{D\\ref{def:grassless_model}; 9}\n\\fline{11}{(7)\\wedge(10)}{CP 3--7, 8--10; $\\wedge$I}",
+      "plain_summary": "Without grass and with a shared rule, either every wolf waits and starves together while the sheep lives, or every wolf eats at once, which is not a legal step."
+    },
+    {
+      "id": "def:game_tree",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.1",
+      "title": "Game tree",
+      "symbols_introduced": [
+        "\\Gamma",
+        "\\mathrm{SingleMover}",
+        "\\mathrm{PerfInfo}",
+        "\\mathrm{Def}(\\mathcal{BI})"
+      ],
+      "dependencies": [
+        "def:entity_set"
+      ],
+      "latex_body": "\\begin{align*}\n\\Gamma&=(D,\\mu,\\mathcal I)\\qquad\\card{D}\\in\\mathbb N,\\ \\ \\mu:D\\rightharpoonup W,\\ \\ \\mathcal I\\in\\mathrm{Part}(D)\\\\\n\\mathrm{SingleMover}(\\Gamma)&:\\Longleftrightarrow\\forall h\\in D\\;\\bigl(\\mu(h)\\in W\\bigr)\\\\\n\\mathrm{PerfInfo}(\\Gamma)&:\\Longleftrightarrow\\forall I\\in\\mathcal I\\;\\bigl(\\card{I}=1\\bigr)\\\\\n\\mathrm{Def}(\\mathcal{BI}(\\Gamma))&:\\Longleftrightarrow\\mathrm{SingleMover}(\\Gamma)\\wedge\\mathrm{PerfInfo}(\\Gamma)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "A finite set of positions with a partial mover function and a partition into information sets; backward induction is defined when every position has a mover and every information set is a single position."
+    },
+    {
+      "id": "def:selector_path",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.2",
+      "title": "Selector and played path",
+      "symbols_introduced": [
+        "\\mathrm{Sel}(\\tau)",
+        "s^{\\tau}_{j}",
+        "\\mathrm{Path}_{\\tau}"
+      ],
+      "dependencies": [
+        "def:equivariant_scheduler",
+        "def:apply",
+        "def:initial_state"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{Sel}(\\tau)&:\\Longleftrightarrow\\tau\\in W^{\\St^{+}}\\wedge\\forall s\\in\\St^{+}\\;\\bigl(\\tau(s)\\in W(s)\\bigr)\\\\\ns^{\\tau}_{0}&:=s_0\\qquad s^{\\tau}_{j+1}:=\\apply\\bigl(s^{\\tau}_{j},\\eatact{\\tau(s^{\\tau}_{j})}\\bigr)\\\\\n\\mathrm{Path}_{\\tau}&:=\\{\\,s^{\\tau}_{j}\\mid 0\\leq j\\leq\\card{W}\\,\\}\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "A selector names a living wolf in every state with wolves; the played path starts at the initial state and repeatedly lets the selected wolf eat."
+    },
+    {
+      "id": "def:aut_model",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.3",
+      "title": "Automorphisms of $\\Mm^{*}$",
+      "symbols_introduced": [
+        "\\mathrm{Aut}(\\Mm^{*})",
+        "\\mathrm{Equiv}_{G}(\\tau)"
+      ],
+      "dependencies": [
+        "def:extended_model",
+        "def:sym_action",
+        "def:equivariant_scheduler"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{Aut}(\\Mm^{*})&:=\\begin{cases}\\Sym(W) & \\mathrm{ord}=\\bot\\\\ \\{\\,\\pi\\in\\Sym(W)\\mid\\forall u,v\\in W\\,(u\\ordW v\\leftrightarrow\\pi(u)\\ordW\\pi(v))\\,\\} & \\mathrm{ord}=\\ordW\\end{cases}\\\\\n\\mathrm{Equiv}_{G}(\\tau)&:\\Longleftrightarrow\\forall\\pi\\in G\\;\\forall s\\in\\St^{+}\\;\\bigl(\\tau(\\pi\\cdot s)=\\pi(\\tau(s))\\bigr)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "All reshufflings if there is no queue, and only those that keep the queue if there is one."
+    },
+    {
+      "id": "def:model_game",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.4",
+      "title": "Game of the extended model",
+      "symbols_introduced": [
+        "\\Gamma(\\Mm^{*},\\tau)"
+      ],
+      "dependencies": [
+        "def:selector_path",
+        "def:game_tree",
+        "def:observation_classes"
+      ],
+      "latex_body": "\\begin{align*}\nD_{\\tau}&:=\\mathrm{Path}_{\\tau}\\cap\\St^{+}\\qquad I_{v}:=\\{\\,s\\in D_{\\tau}\\mid\\mathrm{view}_{\\tau(s)}(s)=v\\,\\}\\\\\n\\Gamma(\\Mm^{*},\\tau)&:=\\bigl(D_{\\tau},\\ \\tau|_{D_{\\tau}},\\ \\{\\,I_{v}\\mid v\\in V,\\ I_{v}\\neq\\emptyset\\,\\}\\bigr)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "Positions are the played states with wolves; the mover is the selected wolf; two positions are in one information set when that wolf sees the same value."
+    },
+    {
+      "id": "def:bi_admissible",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.5",
+      "title": "Backward induction admissible",
+      "symbols_introduced": [
+        "\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))"
+      ],
+      "dependencies": [
+        "def:aut_model",
+        "def:model_game",
+        "def:selector_path",
+        "def:game_tree"
+      ],
+      "latex_body": "\\[\n\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*})):\\Longleftrightarrow\\exists\\tau\\;\\bigl(\\mathrm{Sel}(\\tau)\\wedge\\mathrm{Equiv}_{\\mathrm{Aut}(\\Mm^{*})}(\\tau)\\wedge\\mathrm{Def}(\\mathcal{BI}(\\Gamma(\\Mm^{*},\\tau)))\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Backward induction is defined for the model if some turn rule is invariant under all symmetries of the model and gives a game with single movers and perfect information."
+    },
+    {
+      "id": "def:count_resolving",
+      "type": "definition",
+      "chapter": 11,
+      "number": "11.6",
+      "title": "At least as informative as the count",
+      "symbols_introduced": [
+        "\\mathcal O\\succeq\\Ocnt"
+      ],
+      "dependencies": [
+        "def:observation_classes"
+      ],
+      "latex_body": "\\[\n\\mathcal O\\succeq\\Ocnt\\;:\\Longleftrightarrow\\;\\forall k,k'\\in\\{1,\\dots,\\card{W}\\}\\;\\bigl(g_{\\mathcal O}(k)=g_{\\mathcal O}(k')\\rightarrow k=k'\\bigr)\n\\]",
+      "latex_proof": "",
+      "plain_summary": "The vision gives different values for different head-counts."
+    },
+    {
+      "id": "lem:aut_trivial",
+      "type": "lemma",
+      "chapter": 11,
+      "number": "11.1",
+      "title": "Automorphism group",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:aut_model",
+        "def:sto",
+        "ax:o1",
+        "ax:o2",
+        "def:sym_action",
+        "def:entity_set",
+        "ax:o3"
+      ],
+      "latex_body": "\\[\n\\bigl(\\mathrm{ord}=\\bot\\rightarrow\\mathrm{Aut}(\\Mm^{*})=\\Sym(W)\\bigr)\\wedge\\bigl(\\mathrm{STO}(W,\\ordW)\\rightarrow\\mathrm{Aut}(\\Mm^{*})=\\{\\mathrm{id}_W\\}\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\mathrm{ord}=\\bot\\rightarrow\\mathrm{Aut}(\\Mm^{*})=\\Sym(W)}{D\\ref{def:aut_model}}\n\\fline{2}{\\fa\\,\\mathrm{STO}(W,\\ordW)\\wedge\\pi\\in\\mathrm{Aut}(\\Mm^{*})\\wedge\\pi\\neq\\mathrm{id}_W}{Hyp}\n\\fline{3}{\\fa\\,\\exists u\\in W\\,(\\pi(u)\\neq u)}{2}\n\\fline{4}{\\fa\\,\\exists m\\geq1\\,(\\pi^{m}=\\mathrm{id}_W)}{D\\ref{def:entity_set},\\ref{def:sym_action}; Pigeonhole}\n\\fline{5}{\\fa\\,u\\ordW\\pi(u)\\vee\\pi(u)\\ordW u}{Ax\\,\\ref{ax:o3}; 3}\n\\fline{6}{\\fa\\,\\fa\\,u\\ordW\\pi(u)}{Hyp}\n\\fline{7}{\\fa\\,\\fa\\,\\forall k\\geq1\\;(\\pi^{k}(u)\\ordW\\pi^{k+1}(u))}{D\\ref{def:aut_model}; IND 6}\n\\fline{8}{\\fa\\,\\fa\\,\\forall k\\geq1\\;(u\\ordW\\pi^{k}(u))}{Ax\\,\\ref{ax:o2}; IND 6,7}\n\\fline{9}{\\fa\\,\\fa\\,u\\ordW u}{4,8; Subst}\n\\fline{10}{\\fa\\,\\fa\\,\\bot}{Ax\\,\\ref{ax:o1}; 9}\n\\fline{11}{\\fa\\,\\fa\\,\\pi(u)\\ordW u}{Hyp}\n\\fline{12}{\\fa\\,\\fa\\,\\forall k\\geq1\\;(\\pi^{k+1}(u)\\ordW\\pi^{k}(u))}{D\\ref{def:aut_model}; IND 11}\n\\fline{13}{\\fa\\,\\fa\\,\\forall k\\geq1\\;(\\pi^{k}(u)\\ordW u)}{Ax\\,\\ref{ax:o2}; IND 11,12}\n\\fline{14}{\\fa\\,\\fa\\,u\\ordW u}{4,13; Subst}\n\\fline{15}{\\fa\\,\\fa\\,\\bot}{Ax\\,\\ref{ax:o1}; 14}\n\\fline{16}{\\fa\\,\\bot}{Cases 5,6--10,11--15}\n\\fline{17}{\\mathrm{STO}(W,\\ordW)\\rightarrow\\mathrm{Aut}(\\Mm^{*})\\subseteq\\{\\mathrm{id}_W\\}}{RAA 2--16}\n\\fline{18}{\\mathrm{Aut}(\\Mm^{*})=\\{\\mathrm{id}_W\\}}{17; D\\ref{def:sym_action}}\n\\fline{19}{(1)\\wedge(18)}{$\\wedge$I}",
+      "plain_summary": "Without a queue every reshuffling is a symmetry; with a queue only the identity is."
+    },
+    {
+      "id": "lem:path_counts",
+      "type": "lemma",
+      "chapter": 11,
+      "number": "11.2",
+      "title": "Path counts",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:selector_path",
+        "lem:wolf_count_decrement",
+        "lem:initial_valid"
+      ],
+      "latex_body": "\\begin{align*}\n\\mathrm{Sel}(\\tau)\\rightarrow\\Bigl(&\\forall j\\leq\\card{W}\\;\\bigl(s^{\\tau}_{j}\\in\\St\\wedge\\card{W(s^{\\tau}_{j})}=\\card{W}-j\\bigr)\\\\\n&\\wedge\\ \\forall s,s'\\in\\mathrm{Path}_{\\tau}\\;\\bigl(\\card{W(s)}=\\card{W(s')}\\rightarrow s=s'\\bigr)\\Bigr)\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\mathrm{Sel}(\\tau)}{Prem}\n\\fline{2}{s^{\\tau}_{0}\\in\\St\\wedge\\card{W(s^{\\tau}_{0})}=\\card{W}-0}{L\\ref{lem:initial_valid}}\n\\fline{3}{\\fa\\,s^{\\tau}_{j}\\in\\St\\wedge\\card{W(s^{\\tau}_{j})}=\\card{W}-j\\wedge j<\\card{W}}{Hyp (IH)}\n\\fline{4}{\\fa\\,s^{\\tau}_{j}\\in\\St^{+}\\wedge\\tau(s^{\\tau}_{j})\\in W(s^{\\tau}_{j})}{D\\ref{def:selector_path}; 1,3}\n\\fline{5}{\\fa\\,s^{\\tau}_{j+1}\\in\\St\\wedge\\card{W(s^{\\tau}_{j+1})}=\\card{W(s^{\\tau}_{j})}-1}{L\\ref{lem:wolf_count_decrement}; 4}\n\\fline{6}{\\fa\\,\\card{W(s^{\\tau}_{j+1})}=\\card{W}-(j+1)}{3,5}\n\\fline{7}{\\forall j\\leq\\card{W}\\,(s^{\\tau}_{j}\\in\\St\\wedge\\card{W(s^{\\tau}_{j})}=\\card{W}-j)}{IND 2,3--6}\n\\fline{8}{\\fa\\,s=s^{\\tau}_{j}\\wedge s'=s^{\\tau}_{j'}\\wedge\\card{W(s)}=\\card{W(s')}}{Hyp}\n\\fline{9}{\\fa\\,\\card{W}-j=\\card{W}-j'}{7,8}\n\\fline{10}{\\fa\\,j=j'\\wedge s=s'}{9; Subst}\n\\fline{11}{(7)\\wedge\\forall s,s'\\in\\mathrm{Path}_{\\tau}\\,(\\card{W(s)}=\\card{W(s')}\\rightarrow s=s')}{$\\wedge$I 7,8--10}",
+      "plain_summary": "Along the played path the wolf count falls by one at each step, so a state on the path is determined by its wolf count."
+    },
+    {
+      "id": "thm:bi_admissibility_iff",
+      "type": "theorem",
+      "chapter": 11,
+      "number": "11.1",
+      "title": "Admissibility equivalence",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:bi_admissible",
+        "def:count_resolving",
+        "lem:aut_trivial",
+        "lem:path_counts",
+        "thm:no_equivariant_scheduler",
+        "lem:scheduler_exists_unique",
+        "lem:views_count",
+        "def:scheduler",
+        "def:game_tree",
+        "def:model_game"
+      ],
+      "latex_body": "\\[\n\\card{W}\\geq2\\ \\rightarrow\\ \\Bigl(\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\ \\longleftrightarrow\\ \\mathrm{ord}\\neq\\bot\\ \\wedge\\ \\mathcal O\\succeq\\Ocnt\\Bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\card{W}\\geq2}{Prem}\n\\fline{2}{\\fa\\,\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))}{Hyp}\n\\fline{3}{\\fa\\,\\mathrm{Sel}(\\tau)\\wedge\\mathrm{Equiv}_{\\mathrm{Aut}}(\\tau)\\wedge\\mathrm{Def}(\\mathcal{BI}(\\Gamma(\\Mm^{*},\\tau)))}{D\\ref{def:bi_admissible}; EE 2}\n\\fline{4}{\\fa\\,\\fa\\,\\mathrm{ord}=\\bot}{Hyp}\n\\fline{5}{\\fa\\,\\fa\\,\\mathrm{Aut}(\\Mm^{*})=\\Sym(W)\\wedge\\mathrm{Equiv}(\\tau)}{L\\ref{lem:aut_trivial}; 3,4}\n\\fline{6}{\\fa\\,\\fa\\,\\bot}{T\\ref{thm:no_equivariant_scheduler}; 1,5}\n\\fline{7}{\\fa\\,\\mathrm{ord}\\neq\\bot}{RAA 4--6}\n\\fline{8}{\\fa\\,\\fa\\,k,k'\\in\\{1,\\dots,\\card{W}\\}\\wedge g_{\\mathcal O}(k)=g_{\\mathcal O}(k')}{Hyp}\n\\fline{9}{\\fa\\,\\fa\\,s:=s^{\\tau}_{\\card{W}-k},\\ s':=s^{\\tau}_{\\card{W}-k'}\\in D_{\\tau}}{L\\ref{lem:path_counts}; 3,8}\n\\fline{10}{\\fa\\,\\fa\\,\\card{W(s)}=k\\wedge\\card{W(s')}=k'}{L\\ref{lem:path_counts}; 9}\n\\fline{11}{\\fa\\,\\fa\\,\\mathrm{view}_{\\tau(s)}(s)=g_{\\mathcal O}(k)=g_{\\mathcal O}(k')=\\mathrm{view}_{\\tau(s')}(s')}{L\\ref{lem:views_count}; 3,8,10}\n\\fline{12}{\\fa\\,\\fa\\,s=s'}{D\\ref{def:game_tree}; 3,11}\n\\fline{13}{\\fa\\,\\fa\\,k=k'}{L\\ref{lem:path_counts}; 10,12}\n\\fline{14}{\\fa\\,\\mathcal O\\succeq\\Ocnt}{D\\ref{def:count_resolving}; CP 8--13; UG}\n\\fline{15}{\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\rightarrow\\mathrm{ord}\\neq\\bot\\wedge\\mathcal O\\succeq\\Ocnt}{CP 2--14}\n\\fline{16}{\\fa\\,\\mathrm{ord}=\\ordW\\wedge\\mathrm{STO}(W,\\ordW)\\wedge\\mathcal O\\succeq\\Ocnt}{Hyp}\n\\fline{17}{\\fa\\,\\tau:=\\min_{\\prec_W}\\ \\wedge\\ \\mathrm{Sel}(\\tau)}{D\\ref{def:scheduler}; L\\ref{lem:scheduler_exists_unique}; 16}\n\\fline{18}{\\fa\\,\\mathrm{Aut}(\\Mm^{*})=\\{\\mathrm{id}_W\\}\\wedge\\mathrm{Equiv}_{\\mathrm{Aut}(\\Mm^{*})}(\\tau)}{L\\ref{lem:aut_trivial}; 16,17}\n\\fline{19}{\\fa\\,\\fa\\,s,s'\\in D_{\\tau}\\wedge\\mathrm{view}_{\\tau(s)}(s)=\\mathrm{view}_{\\tau(s')}(s')}{Hyp}\n\\fline{20}{\\fa\\,\\fa\\,g_{\\mathcal O}(\\card{W(s)})=g_{\\mathcal O}(\\card{W(s')})}{L\\ref{lem:views_count}; 19}\n\\fline{21}{\\fa\\,\\fa\\,\\card{W(s)},\\card{W(s')}\\in\\{1,\\dots,\\card{W}\\}}{L\\ref{lem:path_counts}; 19}\n\\fline{22}{\\fa\\,\\fa\\,\\card{W(s)}=\\card{W(s')}\\wedge s=s'}{D\\ref{def:count_resolving}; L\\ref{lem:path_counts}; 16,20,21}\n\\fline{23}{\\fa\\,\\mathrm{SingleMover}(\\Gamma)\\wedge\\mathrm{PerfInfo}(\\Gamma)}{D\\ref{def:game_tree},\\ref{def:model_game}; 17,19--22}\n\\fline{24}{\\fa\\,\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))}{D\\ref{def:bi_admissible}; EI 17,18,23}\n\\fline{25}{(\\mathrm{ord}\\neq\\bot\\wedge\\mathcal O\\succeq\\Ocnt)\\rightarrow\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))}{CP 16--24}\n\\fline{26}{\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\leftrightarrow\\mathrm{ord}\\neq\\bot\\wedge\\mathcal O\\succeq\\Ocnt}{$\\wedge$I 15,25}",
+      "plain_summary": "For two or more wolves, backward induction is defined exactly when the model has a queue and the vision resolves the head-count."
+    },
+    {
+      "id": "def:outcome_evaluator",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.1",
+      "title": "Outcome evaluator and rational choice",
+      "symbols_introduced": [
+        "\\Phi",
+        "\\mathrm{dec}"
+      ],
+      "dependencies": [
+        "def:preference",
+        "def:status_alphabet"
+      ],
+      "latex_body": "\\begin{align*}\n\\Phi(k,\\WAIT)&:=\\WOLF\\qquad\\Phi(1,\\EAT):=\\SHEEP\\\\\n\\Phi(k+1,\\EAT)&:=\\begin{cases}\\EATEN & \\mathrm{dec}(k)=\\EAT\\\\ \\SHEEP & \\mathrm{dec}(k)=\\WAIT\\end{cases}\\\\\n\\mathrm{dec}(k)&:=\\begin{cases}\\EAT & \\Phi(k,\\EAT)\\succ\\Phi(k,\\WAIT)\\\\ \\WAIT & \\neg\\bigl(\\Phi(k,\\EAT)\\succ\\Phi(k,\\WAIT)\\bigr)\\end{cases}\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "The status a wolf ends with if it eats or waits when k wolves are alive, given that all later movers choose rationally."
+    },
+    {
+      "id": "lem:decide_recurrence",
+      "type": "lemma",
+      "chapter": 12,
+      "number": "12.1",
+      "title": "Decision recurrence",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:outcome_evaluator",
+        "def:preference",
+        "def:status_alphabet"
+      ],
+      "latex_body": "\\[\n\\mathrm{dec}(1)=\\EAT\\ \\wedge\\ \\forall k\\geq1\\;\\bigl(\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\mathrm{dec}(k)=\\WAIT\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\Phi(1,\\EAT)=\\SHEEP\\succ\\WOLF=\\Phi(1,\\WAIT)}{D\\ref{def:outcome_evaluator},\\ref{def:preference}}\n\\fline{2}{\\mathrm{dec}(1)=\\EAT}{D\\ref{def:outcome_evaluator}; 1}\n\\fline{3}{\\fa\\,k\\geq1}{Hyp}\n\\fline{4}{\\fa\\,\\Phi(k+1,\\EAT)=\\SHEEP\\leftrightarrow\\mathrm{dec}(k)=\\WAIT}{D\\ref{def:outcome_evaluator}; D\\ref{def:status_alphabet}}\n\\fline{5}{\\fa\\,\\Phi(k+1,\\EAT)\\succ\\WOLF\\leftrightarrow\\Phi(k+1,\\EAT)=\\SHEEP}{D\\ref{def:preference}}\n\\fline{6}{\\fa\\,\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\Phi(k+1,\\EAT)\\succ\\WOLF}{D\\ref{def:outcome_evaluator}}\n\\fline{7}{\\fa\\,\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\mathrm{dec}(k)=\\WAIT}{4,5,6}\n\\fline{8}{\\forall k\\geq1\\,(\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\mathrm{dec}(k)=\\WAIT)}{UG 3--7}\n\\fline{9}{\\mathrm{dec}(1)=\\EAT\\wedge\\forall k\\geq1\\,(\\ldots)}{$\\wedge$I 2,8}",
+      "plain_summary": "A wolf eats with one more wolf around exactly when the previous case waits."
+    },
+    {
+      "id": "thm:internal_parity",
+      "type": "theorem",
+      "chapter": 12,
+      "number": "12.1",
+      "title": "Internal parity",
+      "symbols_introduced": [],
+      "dependencies": [
+        "lem:decide_recurrence",
+        "def:outcome_evaluator"
+      ],
+      "latex_body": "\\[\n\\forall k\\geq1\\;\\bigl(\\mathrm{dec}(k)=\\EAT\\ \\longleftrightarrow\\ k\\bmod2=1\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\mathrm{dec}(1)=\\EAT\\wedge1\\bmod2=1}{L\\ref{lem:decide_recurrence}}\n\\fline{2}{\\mathrm{dec}(1)=\\EAT\\leftrightarrow1\\bmod2=1}{1}\n\\fline{3}{\\fa\\,k\\geq1\\wedge(\\mathrm{dec}(k)=\\EAT\\leftrightarrow k\\bmod2=1)}{Hyp (IH)}\n\\fline{4}{\\fa\\,\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow\\mathrm{dec}(k)=\\WAIT}{L\\ref{lem:decide_recurrence}; 3}\n\\fline{5}{\\fa\\,\\mathrm{dec}(k)=\\WAIT\\leftrightarrow\\neg(\\mathrm{dec}(k)=\\EAT)}{D\\ref{def:outcome_evaluator}}\n\\fline{6}{\\fa\\,\\neg(k\\bmod2=1)\\leftrightarrow(k+1)\\bmod2=1}{Arithmetic}\n\\fline{7}{\\fa\\,\\mathrm{dec}(k+1)=\\EAT\\leftrightarrow(k+1)\\bmod2=1}{3,4,5,6}\n\\fline{8}{\\forall k\\geq1\\,(\\mathrm{dec}(k)=\\EAT\\leftrightarrow k\\bmod2=1)}{IND 2,3--7}",
+      "plain_summary": "A rational wolf with k wolves alive eats exactly when k is odd."
+    },
+    {
+      "id": "def:scheduled_run",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.2",
+      "title": "Scheduled run and eaten sheep",
+      "symbols_introduced": [
+        "\\rho_{\\mathcal{BI}}",
+        "\\mathrm{Step}_{\\rho,\\tau}",
+        "\\mathrm{Eaten}(\\tau,\\rho)"
+      ],
+      "dependencies": [
+        "def:outcome_evaluator",
+        "def:selector_path",
+        "def:anonymous_policy",
+        "def:initial_state"
+      ],
+      "latex_body": "\\begin{align*}\n\\rho_{\\mathcal{BI}}(k)&:=\\mathrm{dec}(k)\\qquad(V=\\mathbb N)\\\\\n\\mathrm{Step}_{\\rho,\\tau}(s,s')&:\\Longleftrightarrow s\\in\\St^{+}\\wedge\\rho(\\mathrm{view}_{\\tau(s)}(s))=\\EAT\\wedge s'=\\apply(s,\\eatact{\\tau(s)})\\\\\n\\mathrm{Eaten}(\\tau,\\rho)&:\\Longleftrightarrow\\exists s'\\;\\bigl(\\mathrm{Step}_{\\rho,\\tau}(s_0,s')\\wedge s'(\\sigma_0)=\\EATEN\\bigr)\n\\end{align*}",
+      "latex_proof": "",
+      "plain_summary": "The scheduled wolf moves if its rule says eat; the original sheep is eaten if some scheduled step turns it into eaten."
+    },
+    {
+      "id": "lem:eaten_iff_first_eat",
+      "type": "lemma",
+      "chapter": 12,
+      "number": "12.2",
+      "title": "Eaten iff the first mover eats",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:scheduled_run",
+        "def:apply",
+        "lem:initial_valid",
+        "lem:wolf_count_decrement"
+      ],
+      "latex_body": "\\[\n\\card{W}\\geq1\\wedge\\mathrm{Sel}(\\tau)\\ \\rightarrow\\ \\bigl(\\mathrm{Eaten}(\\tau,\\rho)\\leftrightarrow\\rho(\\mathrm{view}_{\\tau(s_0)}(s_0))=\\EAT\\bigr)\n\\]",
+      "latex_proof": "\\fline{1}{\\card{W}\\geq1\\wedge\\mathrm{Sel}(\\tau)}{Prem}\n\\fline{2}{s_0\\in\\St^{+}\\wedge\\sigma(s_0)=\\sigma_0}{L\\ref{lem:initial_valid}; 1}\n\\fline{3}{\\fa\\,\\mathrm{Eaten}(\\tau,\\rho)}{Hyp}\n\\fline{4}{\\fa\\,\\rho(\\mathrm{view}_{\\tau(s_0)}(s_0))=\\EAT}{D\\ref{def:scheduled_run}; EE 3}\n\\fline{5}{\\fa\\,\\rho(\\mathrm{view}_{\\tau(s_0)}(s_0))=\\EAT}{Hyp}\n\\fline{6}{\\fa\\,s':=\\apply(s_0,\\eatact{\\tau(s_0)})\\wedge\\mathrm{Step}_{\\rho,\\tau}(s_0,s')}{D\\ref{def:scheduled_run}; 2,5}\n\\fline{7}{\\fa\\,s'(\\sigma(s_0))=\\EATEN}{D\\ref{def:apply}; 6}\n\\fline{8}{\\fa\\,\\mathrm{Eaten}(\\tau,\\rho)}{D\\ref{def:scheduled_run}; EI 2,6,7}\n\\fline{9}{\\mathrm{Eaten}(\\tau,\\rho)\\leftrightarrow\\rho(\\mathrm{view}_{\\tau(s_0)}(s_0))=\\EAT}{CP 3--4, 5--8; $\\wedge$I}",
+      "plain_summary": "The original sheep is eaten along the scheduled run exactly when the first scheduled wolf chooses to eat."
+    },
+    {
+      "id": "def:regime",
+      "type": "definition",
+      "chapter": 12,
+      "number": "12.3",
+      "title": "Regime",
+      "symbols_introduced": [
+        "\\mathrm{reg}(\\mathrm{ord},\\mathcal O)"
+      ],
+      "dependencies": [
+        "def:extended_model"
+      ],
+      "latex_body": "\\[\n\\mathrm{reg}(\\mathrm{ord},\\mathcal O):=\\begin{cases}\n\\mathrm{R}_1 & \\mathrm{ord}=\\bot\\\\\n\\mathrm{R}_2 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Ocnt\\\\\n\\mathrm{R}_3 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Oex\\\\\n\\mathrm{R}_4 & \\mathrm{ord}\\neq\\bot\\wedge\\mathcal O=\\Oemp\n\\end{cases}\n\\]",
+      "latex_proof": "",
+      "plain_summary": "Four situations: no queue; a queue with the count; a queue with the existence sensor; a queue with blind wolves."
+    },
+    {
+      "id": "thm:regime_classification",
+      "type": "theorem",
+      "chapter": 12,
+      "number": "12.2",
+      "title": "Regime classification",
+      "symbols_introduced": [],
+      "dependencies": [
+        "def:regime",
+        "thm:bi_admissibility_iff",
+        "cor:all_or_nothing",
+        "thm:internal_parity",
+        "lem:eaten_iff_first_eat",
+        "thm:last_wolf_optimality",
+        "lem:exist_info_sets",
+        "def:maximin_policy",
+        "lem:scheduler_exists_unique",
+        "def:scheduler",
+        "lem:views_count",
+        "lem:initial_valid",
+        "lem:aut_trivial",
+        "thm:no_equivariant_scheduler",
+        "lem:wolf_count_decrement"
+      ],
+      "latex_body": "\\begin{align*}\n\\card{W}\\geq2\\ \\rightarrow\\ \\Bigl[\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_1\\rightarrow\\neg\\,\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))\\wedge(\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_2\\wedge\\tau=\\min_{\\prec_W}\\rightarrow(\\mathrm{Eaten}(\\tau,\\rho_{\\mathcal{BI}})\\leftrightarrow\\card{W}\\bmod2=1)\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_3\\wedge\\tau=\\min_{\\prec_W}\\rightarrow\\forall\\rho\\,(\\mathrm{MM}(\\rho)\\rightarrow\\neg\\,\\mathrm{Eaten}(\\tau,\\rho))\\bigr)\\\\\n\\wedge\\;&\\bigl(\\mathrm{reg}=\\mathrm{R}_4\\wedge\\tau=\\min_{\\prec_W}\\rightarrow\\forall\\rho\\,(\\mathrm{MM}(\\rho)\\rightarrow\\neg\\,\\mathrm{Eaten}(\\tau,\\rho))\\bigr)\\;\\Bigr]\n\\end{align*}",
+      "latex_proof": "\\fline{1}{\\card{W}\\geq2}{Prem}\n\\fline{2}{\\fa\\,\\mathrm{reg}=\\mathrm{R}_1}{Hyp}\n\\fline{3}{\\fa\\,\\neg\\,\\mathrm{Def}(\\mathcal{BI}(\\Mm^{*}))}{T\\ref{thm:bi_admissibility_iff}; 1,2}\n\\fline{4}{\\fa\\,\\Eat(s_0)=\\emptyset\\vee\\card{\\Eat(s_0)}\\geq2}{Cor\\,\\ref{cor:all_or_nothing}; 1}\n\\fline{5}{\\fa\\,\\mathrm{reg}=\\mathrm{R}_2\\wedge\\tau:=\\min_{\\prec_W}\\wedge\\mathrm{Sel}(\\tau)}{D\\ref{def:scheduler}; L\\ref{lem:scheduler_exists_unique}}\n\\fline{6}{\\fa\\,\\mathrm{view}_{\\tau(s_0)}(s_0)=\\card{W(s_0)}=\\card{W}}{L\\ref{lem:views_count},\\ref{lem:initial_valid}; 5}\n\\fline{7}{\\fa\\,\\mathrm{Eaten}(\\tau,\\rho_{\\mathcal{BI}})\\leftrightarrow\\mathrm{dec}(\\card{W})=\\EAT}{L\\ref{lem:eaten_iff_first_eat}; 5,6}\n\\fline{8}{\\fa\\,\\mathrm{Eaten}(\\tau,\\rho_{\\mathcal{BI}})\\leftrightarrow\\card{W}\\bmod2=1}{T\\ref{thm:internal_parity}; 7}\n\\fline{9}{\\fa\\,\\mathrm{reg}=\\mathrm{R}_3\\wedge\\mathrm{MM}(\\rho)\\wedge\\mathrm{Sel}(\\tau)}{Hyp}\n\\fline{10}{\\fa\\,\\mathrm{view}_{\\tau(s_0)}(s_0)=1\\wedge\\mathcal K_{\\tau(s_0)}(1)\\neq\\emptyset}{L\\ref{lem:exist_info_sets},\\ref{lem:initial_valid}; 1,9}\n\\fline{11}{\\fa\\,\\rho(1)=\\rho_{\\mathrm{last}}(1)=\\WAIT}{T\\ref{thm:last_wolf_optimality}; 9,10}\n\\fline{12}{\\fa\\,\\neg\\,\\mathrm{Eaten}(\\tau,\\rho)}{L\\ref{lem:eaten_iff_first_eat}; 10,11}\n\\fline{13}{\\fa\\,\\mathrm{reg}=\\mathrm{R}_4\\wedge\\mathrm{MM}(\\rho)\\wedge\\mathrm{Sel}(\\tau)}{Hyp}\n\\fline{14}{\\fa\\,s_0\\in\\mathcal K_w(\\star)\\wedge\\apply(s_0,\\eatact{w})\\in\\mathrm{Out}_w(\\star)\\wedge W(\\apply(s_0,\\eatact{w}))\\neq\\emptyset}{L\\ref{lem:wolf_count_decrement},\\ref{lem:initial_valid}; 1}\n\\fline{15}{\\fa\\,\\neg\\,\\mathrm{Safe}_w(\\star,\\EAT)\\wedge\\rho(\\star)=\\WAIT}{D\\ref{def:maximin_policy}; 13,14}\n\\fline{16}{\\fa\\,\\neg\\,\\mathrm{Eaten}(\\tau,\\rho)}{L\\ref{lem:eaten_iff_first_eat}; 15}\n\\fline{17}{(3)\\wedge(4)\\wedge(8)\\wedge(12)\\wedge(16)}{$\\wedge$I; CP; UG}",
+      "plain_summary": "For two or more wolves the four regimes give: no game, parity, no meal under the existence sensor, no meal for blind wolves."
+    }
+  ]
+}

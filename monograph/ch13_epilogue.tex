@@ -1,0 +1,68 @@
+\chapter{Map of Mathematical Fields and Further Reading}
+\label{ch:epilogue}
+
+\section{Where the ideas in this book live}
+
+The island was small, but the tools you used to understand it belong to large, well-explored
+fields. This chapter is a map: for each field, what you met here, and where to go next. There
+are no boxed items in this chapter; everything above stands on its own.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Field} & \textbf{Where it appeared} & \textbf{Key idea to take away}\\
+\midrule
+First-order logic and natural deduction & Chapters 2--3; every Fitch proof & A proof is a checkable object: each line has a rule and premises\\
+Naive set and order theory & Chapters 2, 4, 7 & States are functions, wolves form a set, a queue is a strict total order\\
+Group actions and symmetry & Chapters 6, 8, 11 & A rule that ignores names must commute with every relabeling, which forces strong restrictions\\
+State-transition systems and deadlock theory & Chapters 5, 9, 10 & Reachability and the four Coffman conditions explain why nothing happens\\
+Extensive-form and epistemic game theory & Chapters 9, 11, 12 & Backward induction needs a mover at every node and perfect information\\
+Formal verification & The accompanying Lean~4 development & Every boxed item has a machine-checked counterpart with no \texttt{sorry} and no added axiom\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{What the book did, in one paragraph}
+
+The textbook answer to the puzzle is correct for a game that the puzzle does not describe. Add
+an order of the wolves and the ability to count them, and the odd/even rule is a theorem
+(Theorems~12.1 and~12.2). Remove the order, and no turn rule that ignores name tags exists
+(Theorem~8.1), so the wolves can only freeze or collide (Chapter~10). Keep the order but weaken
+the senses, and a careful wolf adopts the last-wolf rule (Theorem~9.1), or, if blind, never eats.
+Theorem~11.1 says that these are the only two ingredients that matter.
+
+\section{Honest limits}
+
+Two modelling choices deserve a second look. First, a wolf that waits ends the game in the
+internal induction (Chapter~12); this is justified because the next wolf in the queue sees the same
+head-count and reaches the same conclusion. Second, without grass we let waiting wolves starve
+\emph{simultaneously} (Definition~\ref{def:grassless_model}), because starvation, like eating, is
+a global event, and without a queue nothing can sequence it. If starvation is sequenced by an order, the
+last survivor sees no other wolf and eats, which is the last-wolf rule at work. Neither choice
+affects the main theorems, but both are choices.
+
+\section{Further reading}
+
+\paragraph{Logic and proof.}
+D.~van Dalen, \emph{Logic and Structure}, for natural deduction. F.~B.~Fitch,
+\emph{Symbolic Logic: An Introduction} (1952), for the vertical-bar proof style used here.
+
+\paragraph{Sets, orders, symmetry.}
+P.~R.~Halmos, \emph{Naive Set Theory}. B.~A.~Davey and H.~A.~Priestley,
+\emph{Introduction to Lattices and Order}. M.~A.~Armstrong, \emph{Groups and Symmetry}.
+
+\paragraph{Deadlock.}
+E.~G.~Coffman, M.~J.~Elphick and A.~Shoshani, ``System Deadlocks'', \emph{ACM Computing Surveys}
+3(2), 1971, where the four conditions were stated.
+
+\paragraph{Game theory and knowledge.}
+M.~J.~Osborne and A.~Rubinstein, \emph{A Course in Game Theory}. H.~W.~Kuhn, ``Extensive Games and
+the Problem of Information'' (1953). R.~Fagin, J.~Y.~Halpern, Y.~Moses and M.~Y.~Vardi,
+\emph{Reasoning About Knowledge}.
+
+\paragraph{The puzzle.}
+X.~Zhou, \emph{A Practical Guide to Quantitative Finance Interviews}, for the tiger-and-sheep version.
+
+\paragraph{Machine-checked proofs.}
+J.~Avigad and P.~Massot, \emph{Mathematics in Lean}, and the Lean~4 documentation, for the language
+used in the accompanying formalization.

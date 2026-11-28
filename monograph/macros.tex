@@ -1,0 +1,41 @@
+% Machine-readable annotations (invisible in the PDF, parsed by scripts/build_registry.py)
+\newcommand{\syms}[1]{}   % symbols introduced by a definition, separated by |
+\newcommand{\plain}[1]{}  % one-sentence plain-language summary for the web reader
+
+% Dependency line inside formal boxes: purely symbolic, lists referenced items
+\makeatletter
+\newcommand{\uses}[1]{\par\noindent{\footnotesize$\triangleleft$\ %
+  \@for\@tmpa:=#1\do{\ref{\@tmpa}\ }}\par\smallskip}
+\makeatother
+
+% Status alphabet and decisions
+\newcommand{\WOLF}{\mathtt{WOLF}}
+\newcommand{\SHEEP}{\mathtt{SHEEP}}
+\newcommand{\EATEN}{\mathtt{EATEN}}
+\newcommand{\STARVED}{\mathtt{STARVED}}
+\newcommand{\EAT}{\mathtt{EAT}}
+\newcommand{\WAIT}{\mathtt{WAIT}}
+\newcommand{\eatact}[1]{\mathtt{eat}(#1)}
+
+% Model symbols
+\newcommand{\St}{\mathcal{S}}
+\newcommand{\Mm}{\mathcal{M}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\apply}{\mathrm{apply}}
+\newcommand{\ordW}{\prec_{W}}
+\newcommand{\Dec}{\mathcal{D}}
+\newcommand{\Oemp}{\mathcal{O}_{\emptyset}}
+\newcommand{\Oex}{\mathcal{O}_{\mathrm{exist}}}
+\newcommand{\Ocnt}{\mathcal{O}_{\mathrm{count}}}
+\newcommand{\iv}[1]{\mathbf{1}[#1]}
+\newcommand{\Reach}{\mathrm{Reach}}
+\newcommand{\Eat}{D_{\mathrm{eat}}}
+\DeclarePairedDelimiter{\card}{\lvert}{\rvert}
+
+% Fitch scope bars: depth 1, 2, 3
+\newcommand{\fa}{\mid\,}
+\newcommand{\fb}{\mid\,\mid\,}
+\newcommand{\fc}{\mid\,\mid\,\mid\,}
+
+% Reusable beat headings
+\newcommand{\beat}[2]{\subsection*{#1}\label{#2}}
