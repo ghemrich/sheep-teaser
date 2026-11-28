@@ -67,7 +67,7 @@ python3 scripts/build_lean_manifest.py --axioms   # data/lean_proof_manifest.jso
 
 Open [web/index.html](web/index.html) in a browser (no build step, works from `file://`; KaTeX and Mermaid
 are loaded from a CDN). Hover over any reference or defined symbol for a Wikipedia-style preview with the
-statement, the Lean 4 badge and upstream dependencies; click to pin; each box has a collapsed "Show Lean code" fold with the
+statement, the Lean 4 badge and upstream dependencies; click to pin; each box and each hover card has a collapsed "Show Lean code" fold with the
 corresponding Lean declaration and a link to its lines on GitHub; switch to the dependency graph to
 highlight ancestors and descendants of any item.
 
