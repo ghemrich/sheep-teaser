@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Disclaimers (README, reader banner, PDF title page, Reader's Note) now also say that the project is heavily work in
+  progress and that a human has reviewed only chapter 1.
+- Chapter 2, first section: the round-trip drawing now reads the symbols aloud piece by piece so that the reading matches the
+  sentence, and the text no longer suggests that the formula says which wolf eats (it only says that exactly one does).
+
+### Changed
 - Chapter 2 rebuilt as "From Everyday Words to Exact Symbols": six short rounds (the same sentence three ways, sets,
   predicates and quantifiers, functions, "the", counting and 1/0), each from an everyday sentence through a drawing and a
   small island case to a dictionary, and the five exact definitions at the end, each followed by a "Read aloud" line.

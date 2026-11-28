@@ -1,25 +1,30 @@
 \sketchseed
 \begin{tikzpicture}
-  % card 1: words
-  \draw[pencildraw, fill=white] (-2.0,-1.3) rectangle (2.0,1.3);
-  \node[inkfont, text width=3.2cm, align=center] at (0,0) {``Exactly one wolf eats.''};
-  \node[notefont] at (0,1.65) {words};
-  % card 2: picture
-  \draw[pencildraw, fill=white] (4.0,-1.3) rectangle (8.8,1.3);
-  \wolf{4.9,0.0}{Alpha}\wolf{6.4,0.0}{Beta}\wolf{7.9,0.0}{Gamma}
-  \draw[hl] (6.4,0.12) ellipse (0.5 and 0.7);
-  \node[tag] at (4.9,0.95) {waits}; \node[tag] at (6.4,1.02) {eats}; \node[tag] at (7.9,0.95) {waits};
-  \node[notefont] at (6.4,1.65) {a picture};
-  % card 3: symbols
-  \draw[pencildraw, fill=white] (10.8,-1.3) rectangle (15.6,1.3);
-  \node at (13.2,0) {$\exists!\,w\in W\;(w\ \text{eats})$};
-  \node[notefont] at (13.2,1.65) {symbols};
-  % arrows between cards
-  \draw[sketcharrow, PencilGray, {Stealth}-{Stealth}] (2.15,0.35) -- (3.85,0.35);
-  \node[notefont] at (3.0,0.75) {draw it};
-  \draw[sketcharrow, PencilGray, {Stealth}-{Stealth}] (8.95,0.35) -- (10.65,0.35);
-  \node[notefont] at (9.8,0.75) {write it};
-  % way back
-  \draw[sketcharrow, SageGreen!70!black] (13.2,-1.5) to[out=-90,in=-90,looseness=0.55] (0,-1.5);
-  \node[notefont, text width=7cm, align=center] at (6.6,-3.05) {read it aloud: ``there is exactly one wolf $w$ in $W$ who eats''};
+  % the claim in words (left) and in symbols (right)
+  \draw[pencildraw, fill=white] (-2.4,-1.0) rectangle (2.4,1.4);
+  \node[inkfont, text width=4.0cm, align=center] at (0,0.2) {There is exactly one wolf that eats.};
+  \node[notefont] at (0,1.75) {the claim in words};
+  \draw[pencildraw, fill=white] (6.3,-1.0) rectangle (15.3,1.4);
+  \node (s1) at (7.7,0.55) {$\exists!$};
+  \node (s2) at (10.3,0.55) {$w\in W$};
+  \node (s3) at (13.1,0.55) {$(w\ \text{eats})$};
+  \node[notefont] at (10.8,1.75) {the same claim in symbols};
+  % the symbols, one piece at a time
+  \foreach \p/\t in {s1/{there is exactly one}, s2/{wolf}, s3/{that eats}} {
+    \draw[pen, PencilGray] ([yshift=-0.2cm]\p.south) -- ([yshift=-0.45cm]\p.south);
+    \node[tag, fill=SageGreen!15, draw=SageGreen!70!black] at ([yshift=-0.75cm]\p.south) {\t};
+  }
+  % write it / read it aloud
+  \draw[sketcharrow, PencilGray] (2.6,0.65) -- (6.1,0.65);
+  \node[notefont] at (4.35,1.0) {write it in symbols};
+  \draw[sketcharrow, SageGreen!70!black] (6.1,-0.25) -- (2.6,-0.25);
+  \node[notefont, text width=3.4cm, align=center] at (4.35,-0.95) {read it aloud, piece by piece};
+  % one picture in which the claim is true
+  \draw[pencildraw, fill=white] (-2.4,-5.55) rectangle (6.0,-2.35);
+  \wolf{-0.9,-3.7}{Alpha}\wolf{1.8,-3.7}{Beta}\wolf{4.5,-3.7}{Gamma}
+  \draw[hl] (1.8,-3.55) ellipse (0.55 and 0.75);
+  \node[tag] at (-0.9,-2.8) {waits}; \node[tag] at (1.8,-2.75) {eats}; \node[tag] at (4.5,-2.8) {waits};
+  \node[notefont] at (1.8,-6.0) {one picture in which the claim is true};
+  \draw[sketcharrow, PencilGray, dashed] (1.8,-1.15) -- (1.8,-2.2);
+  \node[notefont, anchor=west, text width=5.2cm] at (6.5,-3.5) {The claim does not say which wolf eats. With Alpha eating instead, it would still be true.};
 \end{tikzpicture}
