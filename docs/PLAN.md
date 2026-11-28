@@ -63,8 +63,9 @@ adopt the shared package once a release exists.
 
 ## Open points
 
-- The specs target an LLM executor with checkpoint gates; they are used here as requirements and
-  work breakdown, and each step is reviewed through a pull request instead.
+- **The checkpoint gates of the pipeline specs are binding.** Work one step at a time (`STEP_01`, `LEAN_STEP_01`,
+  `UPGRADE_STEP_01`, ...), stop at each checkpoint with a short report, and wait for the author's go-ahead before the
+  next step. M1 to M5 were first built in single passes, which was a mistake; later changes follow the gates.
 - The Lean toolchain in the specs (`v4.14.0`) was a placeholder; the project pins Lean v4.36.0 with the matching Mathlib tag.
 - Modelling choices that go beyond the informal argument are listed in chapter 13 of the monograph
   (a waiting wolf ends the internal induction; starvation without grass is a simultaneous global event).
