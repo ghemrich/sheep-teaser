@@ -2,6 +2,7 @@
 // reference resolves, Lean badges on every theorem, hover cards (incl. nested), graph explorer.
 //
 //   PLAYWRIGHT_PATH=/path/to/node_modules/playwright node web/tests/smoke.mjs [screenshot-dir]
+//   PW_CHANNEL=chrome uses an installed Chrome instead of Playwright's Chromium download.
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -14,7 +15,7 @@ const shots = process.argv[2];
 const failures = [];
 const check = (ok, msg) => { if (!ok) failures.push(msg); console.log((ok ? 'ok   ' : 'FAIL ') + msg); };
 
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
 const page = await browser.newPage({ viewport: { width: 1360, height: 900 } });
 const errors = [];
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text()); });

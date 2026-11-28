@@ -59,9 +59,7 @@ jobs:
           python3 scripts/build_dependency_graph.py
           python3 scripts/build_web_data.py
           git diff --exit-code data/dependency_graph.json data/dependency_graph.mmd web/data.js
-      - name: Install Playwright
-        run: |
-          npm install --prefix "$RUNNER_TEMP/pw" playwright
-          npx --prefix "$RUNNER_TEMP/pw" playwright install --with-deps chromium
+      - name: Install Playwright (uses the Chrome preinstalled on the runner)
+        run: npm install --prefix "$RUNNER_TEMP/pw" playwright
       - name: Browser smoke test (zero console errors)
-        run: PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright" node web/tests/smoke.mjs
+        run: PW_CHANNEL=chrome PLAYWRIGHT_PATH="$RUNNER_TEMP/pw/node_modules/playwright" node web/tests/smoke.mjs
