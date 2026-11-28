@@ -127,14 +127,36 @@ A first mover among equals & ``One wolf at a time,'' but not which one\\
 In mathematics a proof may only use ingredients that were actually in the problem. A solution that quietly relies on
 an unstated turn order, or an unstated wolf counter, has solved a different puzzle.
 
-\section{What the rest of the book does}
+\section{Where we go from here}
 
-If we add an order of the wolves and an exact count in each wolf's view, the parity answer becomes a theorem
-(Chapter~12). Without the order, wolves that are exactly alike cannot select an eater at all (Chapter~8) and the
-island deadlocks (Chapter~10). With the order, but only an ``is anyone else alive?'' sensor, the sheep survives for
-every $n\ge 2$ (Chapter~9).
+So the textbook answer leans on two things the riddle never handed over. That might sound like a complaint, but it
+turns into a small adventure, because each missing ingredient has consequences, and the consequences are sharper
+than you might expect.
 
-To say any of this exactly, we first need a precise language. That is next.
+First we need a way of writing that leaves no room for a hidden assumption. It is built from ordinary words (every,
+some, exactly one) and from a way of laying out a proof so that each line shows what it relies on (Chapters~2 and
+3). Then we freeze the island into a single snapshot, and look at the only thing that can ever happen on it: a wolf
+eats the sheep (Chapters~4 and 5).
+
+The first missing ingredient shows up in Chapters~6 to 8. Swap the name tags of two wolves and nothing about the
+island changes. So how could any rule pick one wolf to go first? It cannot, and we prove it. Wolves that are exactly
+alike either all lunge or all wait, which is about as decisive as a committee.
+
+Then we give the wolves what the riddle left out, one gift at a time. A queue hands out turns. After that comes the
+question of what a wolf can see.
+
+A wolf that can only tell whether another wolf exists behaves very differently from one that can count. In
+Chapter~9 such a wolf eats only when it is alone, and so, with two or more wolves, nobody ever eats, whether the
+number is odd or even. Chapter~10 looks at that standoff as a deadlock, and at what changes when there is no grass
+to wait on.
+
+Finally, Chapters~11 and 12 return to the textbook solution. We find out exactly when backward induction is allowed
+to run, run it, and watch the odd-even pattern come out as a theorem, with the queue and the head-count as the price
+of admission. The same chapters map all the situations in between. Chapter~13 points to the fields this island
+borrowed from, in case one of them tempts you.
+
+Every exact statement along the way has a twin in Lean, a program that checks proofs, so you can see a computer
+agree.
 
 \chapter{Two Worlds of Language}
 \label{ch:language}
