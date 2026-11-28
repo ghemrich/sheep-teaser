@@ -51,6 +51,17 @@ check(!/Beat \d|napkin sketch/i.test(await page.locator('#reader').innerText()),
 const beatCount = await page.$$eval('#reader section', (secs) => secs.map((s) => s.querySelectorAll('h3').length));
 check(beatCount.slice(2, 13).every((n) => n === 5), 'chapters 2 to 12 have five parts');
 
+// 1c. Lean code folds: one per formal item, collapsed, with highlighted code and a GitHub link
+check((await page.locator('details.lean-fold').count()) === items.length, `${items.length} Lean code folds rendered`);
+check((await page.locator('details.lean-fold[open]').count()) === 0, 'Lean code is collapsed by default');
+const thm = page.locator('#item-thm\\:internal_parity details.lean-fold');
+await thm.scrollIntoViewIfNeeded();
+await thm.locator('summary').click();
+check((await thm.locator('pre.lean-code .lc-kw').count()) > 3 && /theorem internal_parity/.test(await thm.innerText()), 'expanding shows highlighted Lean source');
+const href = await thm.locator('a.lean-src').first().getAttribute('href');
+check(/github\.com\/ghemrich\/sheep-teaser\/blob\/main\/lean\/WolvesSheep\/ParityAndRegimes\.lean#L\d+-L\d+$/.test(href), 'Lean link points at the file and lines on GitHub');
+await thm.locator('summary').click();
+
 // 2. references resolve
 const refs = await page.$$eval('.ref-link[data-ref-id]', (els) => els.map((e) => e.dataset.refId));
 check(refs.length > 300 && refs.every((r) => ids.has(r)), `${refs.length} reference links all resolve`);

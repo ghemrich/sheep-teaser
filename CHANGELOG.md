@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Web reader: every boxed item has a collapsed "Show Lean code" fold with its Lean declaration (syntax-highlighted by a
+  tiny built-in tokenizer, no dependency) and a link to the exact lines on GitHub. `scripts/build_web_data.py` extracts the
+  snippets; the smoke test checks the folds.
+
 ## [0.3.0] - 2026-11-28
 
 ### Changed

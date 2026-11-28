@@ -107,6 +107,54 @@
     return '<span class="lean-pill plain" title="' + title + '">Defined in Lean 4</span>';
   }
 
+
+  /* ------------------------------------------------------------ Lean code */
+
+  const LEAN = D.lean || { repo: '', snippets: {}, items: {} };
+  const LEAN_KEYWORDS = new Set((
+    'theorem lemma def abbrev structure inductive instance class where deriving namespace end open import section variable universe ' +
+    'noncomputable private protected set_option extends fun match with if then else let have show from at in by do ' +
+    'exact refine simp simp_all rw intro rintro obtain cases rcases induction apply use constructor left right omega ' +
+    'decide rfl exists ext funext congr subst contradiction by_contra by_cases split_ifs push unfold calc'
+  ).split(' '));
+  const LEAN_RE = /(\/-[\s\S]*?-\/)|(--[^\n]*)|("(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z_0-9'.!?]*)|([\s\S])/g;
+
+  /** Tiny Lean 4 highlighter: comments, strings, numbers and keywords. No dependency, no parsing. */
+  function highlightLean(code) {
+    let out = '';
+    code.replace(LEAN_RE, (m, block, line, str, num, word) => {
+      const t = esc(m);
+      if (block) out += '<span class="lc-doc">' + t + '</span>';
+      else if (line) out += '<span class="lc-cmt">' + t + '</span>';
+      else if (str) out += '<span class="lc-str">' + t + '</span>';
+      else if (num) out += '<span class="lc-num">' + t + '</span>';
+      else if (word && LEAN_KEYWORDS.has(word)) out += '<span class="lc-kw">' + t + '</span>';
+      else out += t;
+      return '';
+    });
+    return out;
+  }
+
+  function leanUrl(sn) {
+    return LEAN.repo + '/blob/main/lean/' + sn.file + '#L' + sn.start + (sn.end > sn.start ? '-L' + sn.end : '');
+  }
+
+  function leanFold(id) {
+    const keys = LEAN.items[id] || [];
+    if (!keys.length) return '';
+    const blocks = keys
+      .map((k) => {
+        const sn = LEAN.snippets[k];
+        return (
+          '<pre class="lean-code"><code>' + highlightLean(sn.code) + '</code></pre>' +
+          '<a class="lean-src" href="' + esc(leanUrl(sn)) + '" target="_blank" rel="noopener">' +
+          esc(sn.file) + ', lines ' + sn.start + '&ndash;' + sn.end + ' on GitHub &rarr;</a>'
+        );
+      })
+      .join('');
+    return '<details class="lean-fold"><summary>Show Lean code</summary>' + blocks + '</details>';
+  }
+
   function fitchHtml(it) {
     if (!it.proof_lines || !it.proof_lines.length) return '';
     const rows = it.proof_lines
@@ -138,6 +186,7 @@
       (it.plain_summary ? '<p class="fsummary">' + esc(it.plain_summary) + '</p>' : '') +
       '<div class="fstatement">' + renderMath(it.latex_body, { selfId: it.id }) + '</div>' +
       '<div class="fmeta">' + leanPill(it.id, true) + (m ? '<code>' + esc(m.lean_decl) + '</code>' : '') + '</div>' +
+      leanFold(it.id) +
       fitchHtml(it) +
       '</article>'
     );
