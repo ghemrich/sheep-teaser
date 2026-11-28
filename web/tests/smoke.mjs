@@ -84,6 +84,15 @@ check(/Theorem 8\.1/.test(await card.innerText()) && /Verified in Lean 4/.test(a
 const box = await card.boundingBox();
 const vp = page.viewportSize();
 check(box.x >= 0 && box.y >= 0 && box.x + box.width <= vp.width && box.y + box.height <= vp.height, 'hover card stays inside the viewport');
+// Lean code inside the hover card: collapsed, expands, pins the card and keeps it inside the viewport
+check((await card.locator('details.lean-fold').count()) === 1 && !(await card.locator('details.lean-fold').evaluate((d) => d.open)), 'hover card has a collapsed Lean code fold');
+await card.locator('details.lean-fold summary').click();
+check(/theorem no_equivariant_scheduler/.test(await card.innerText()) && (await card.locator('pre.lean-code .lc-kw').count()) > 3, 'hover card shows highlighted Lean source when expanded');
+check((await card.evaluate((c) => c.classList.contains('pinned'))), 'opening the Lean code pins the card');
+const box2 = await card.boundingBox();
+check(box2.y >= 0 && box2.y + box2.height <= vp.height && box2.x >= 0 && box2.x + box2.width <= vp.width, 'expanded hover card stays inside the viewport');
+check(/github\.com\/ghemrich\/sheep-teaser\/blob\/main\/lean\/WolvesSheep\/Impossibility\.lean#L\d+-L\d+$/.test(await card.locator('a.lean-src').first().getAttribute('href')), 'hover card Lean link points at the lines on GitHub');
+await card.locator('details.lean-fold summary').click();
 const chip = card.locator('.hc-deps .ref-link').first();
 await chip.hover();
 await page.waitForFunction(() => document.querySelectorAll('.hover-card:not([hidden])').length >= 2);

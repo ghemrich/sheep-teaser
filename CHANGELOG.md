@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Web reader: the hover cards have the same collapsed "Show Lean code" fold; opening it pins the card so it stays while the
+  code is read.
 - Web reader: every boxed item has a collapsed "Show Lean code" fold with its Lean declaration (syntax-highlighted by a
   tiny built-in tokenizer, no dependency) and a link to the exact lines on GitHub. `scripts/build_web_data.py` extracts the
   snippets; the smoke test checks the folds.

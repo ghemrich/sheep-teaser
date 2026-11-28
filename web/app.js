@@ -317,6 +317,7 @@
       '<div class="hc-body">' + renderMath(it.latex_body, { selfId: id }) + '</div>' +
       (it.plain_summary ? '<p class="hc-summary">' + esc(it.plain_summary) + '</p>' : '') +
       '<div class="hc-foot">' + leanPill(id, true) + (m ? '<code>' + esc(m.lean_decl) + '</code>' : '') + '</div>' +
+      leanFold(id) +
       deps + '<a class="hc-go" href="#item-' + id + '" data-go="' + id + '">Go to statement &rarr;</a>'
     );
   }
@@ -366,7 +367,7 @@
     closeFrom(level + 1, true);
     if (cards[level]) closeFrom(level, true);
     const el = cardElement(level);
-    cards[level] = { el, id, pinned: false };
+    cards[level] = { el, id, pinned: false, anchor };
     el.innerHTML = cardContent(id);
     place(el, anchor);
   }
@@ -426,6 +427,18 @@
       if (!e.target.closest('.hover-card')) closeFrom(0, true);
     });
   }
+
+  // Opening the Lean code inside a hover card pins the card, so it does not vanish while the code is read,
+  // and re-places it because its height changed. `toggle` does not bubble, hence the capture phase.
+  document.addEventListener('toggle', (e) => {
+    const fold = e.target;
+    if (!fold.matches || !fold.matches('details.lean-fold')) return;
+    const host = fold.closest('.hover-card');
+    const c = host && cards.find((x) => x && x.el === host);
+    if (!c) return;
+    if (fold.open) { c.pinned = true; host.classList.add('pinned'); }
+    place(host, c.anchor);
+  }, true);
 
   function togglePin(id, anchor) {
     showCard(id, anchor);

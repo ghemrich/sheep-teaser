@@ -185,7 +185,10 @@ pre.lean-code {
   margin: 0.3rem 0; padding: 0.6rem 0.8rem; overflow-x: auto; background: var(--panel); border: 1px solid var(--border);
   border-radius: 4px; font: 0.78rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--fg); tab-size: 2;
 }
-#reader pre.lean-code code { font: inherit; background: none; padding: 0; white-space: pre; }
+#reader pre.lean-code code, .hover-card pre.lean-code code { font: inherit; background: none; padding: 0; white-space: pre; }
+.hover-card details.lean-fold { margin: 0.4rem 0 0; }
+.hover-card pre.lean-code { font-size: 0.72rem; max-height: 14rem; overflow: auto; }
+.hover-card a.lean-src { font-size: 0.75rem; margin-bottom: 0.2rem; }
 a.lean-src { display: inline-block; margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--link); }
 .lc-kw { color: #7c3aed; font-weight: 600; }
 .lc-doc { color: #0f766e; }
