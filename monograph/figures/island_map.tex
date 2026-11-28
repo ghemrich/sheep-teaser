@@ -1,0 +1,20 @@
+\sketchseed
+\begin{tikzpicture}
+  % the island
+  \draw[pencildraw, fill=SageGreen!12] (-4.2,-1.0) .. controls (-4.4,1.2) and (-2.5,2.4) .. (-0.5,2.1)
+    .. controls (1.5,2.5) and (4.0,1.8) .. (4.2,-0.2)
+    .. controls (4.5,-1.9) and (2.0,-2.4) .. (0,-2.0)
+    .. controls (-2.2,-2.5) and (-4.0,-2.2) .. (-4.2,-1.0);
+  \wolf{-2.6,0.6}{Alpha}
+  \wolf{-0.4,1.2}{Beta}
+  \wolf{1.9,0.5}{Gamma}
+  \sheep{0.0,-0.9}{Woolly}
+  \node[notefont] at (2.4,-1.2) {$\ldots$ and 96 more};
+  \node[notefont] at (2.4,-1.55) {very logical wolves};
+  \foreach \x in {-3.4,-3.15,-2.9} {\draw[pen, SageGreen!70!black] (\x,-1.45) -- (\x+0.07,-1.1);}
+  \node[tag, rotate=3] at (-3.3,2.45) {Magic Island};
+  \draw[sketcharrow, PencilGray] (-3.0,-2.9) to[bend left=15] (-0.8,-1.2);
+  \node[notefont, anchor=east] at (-3.0,-2.9) {the sheep (for now)};
+  \draw[sketcharrow, PencilGray] (-4.6,-0.6) to[bend left=10] (-3.3,-1.25);
+  \node[notefont, anchor=east] at (-4.6,-0.6) {grass};
+\end{tikzpicture}

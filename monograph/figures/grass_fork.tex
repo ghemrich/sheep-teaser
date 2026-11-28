@@ -1,0 +1,12 @@
+\sketchseed
+\begin{tikzpicture}
+  \node[sketchnode, align=center] (root) at (0,2.6) {everyone waits for everyone};
+  \node[sketchnode, align=center, text width=3.6cm] (g) at (-3.4,0.6) {\textbf{grass:} waiting is free};
+  \node[sketchnode, align=center, text width=3.6cm] (n) at (3.4,0.6) {\textbf{no grass:} waiting means starving};
+  \draw[sketcharrow] (root) -- (g); \draw[sketcharrow] (root) -- (n);
+  \node[sketchnode, draw=CrimsonRed, align=center, text width=3.6cm] (e) at (-3.4,-1.5) {waits forever: eternal deadlock};
+  \node[sketchnode, align=center, text width=3.2cm] (s) at (1.3,-1.5) {all starve together: sheep lives};
+  \node[sketchnode, draw=CrimsonRed, align=center, text width=3.2cm] (c) at (5.5,-1.5) {all eat at once: collision};
+  \draw[sketcharrow] (g) -- (e); \draw[sketcharrow] (n) -- (s); \draw[sketcharrow] (n) -- (c);
+  \node[notefont] at (-3.4,-2.4) {zzz $\ldots$};
+\end{tikzpicture}

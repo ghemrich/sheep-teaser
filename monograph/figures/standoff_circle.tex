@@ -1,0 +1,11 @@
+\sketchseed
+\begin{tikzpicture}
+  \coordinate (a) at (90:2.0); \coordinate (b) at (210:2.0); \coordinate (c) at (330:2.0);
+  \foreach \p/\q in {a/b, b/a, b/c, c/b, c/a, a/c} {
+    \draw[sketcharrow, CrimsonRed, bend left=16, shorten <=0.9cm, shorten >=0.9cm] (\p) to (\q);
+  }
+  \wolf{a}{} \node[inkfont] at ($(a)+(0,0.95)$) {Alpha};
+  \wolf{b}{Beta} \wolf{c}{Gamma}
+  \node[notefont, text width=2cm, align=center] at (0,-0.1) {everyone waits for everyone};
+  \node[notefont] at (0,-3.0) {an arrow means ``waits for''};
+\end{tikzpicture}

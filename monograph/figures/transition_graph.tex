@@ -1,0 +1,18 @@
+\sketchseed
+\begin{tikzpicture}[node distance=1.6cm]
+  \node[sketchnode] (s0) at (0,3.2) {\st{W}{W}{S}};
+  \node[sketchnode] (s1) at (-3.2,1.6) {\st{S}{W}{E}};
+  \node[sketchnode] (s2) at (3.2,1.6) {\st{W}{S}{E}};
+  \node[sketchnode] (s3) at (-3.2,0) {\st{E}{S}{E}};
+  \node[sketchnode] (s4) at (3.2,0) {\st{S}{E}{E}};
+  \draw[sketcharrow] (s0) -- node[notefont, above left] {$\mathtt{eat}(\mathrm{Alpha})$} (s1);
+  \draw[sketcharrow] (s0) -- node[notefont, above right] {$\mathtt{eat}(\mathrm{Beta})$} (s2);
+  \draw[sketcharrow] (s1) -- node[notefont, left] {$\mathtt{eat}(\mathrm{Beta})$} (s3);
+  \draw[sketcharrow] (s2) -- node[notefont, right] {$\mathtt{eat}(\mathrm{Alpha})$} (s4);
+  \draw[ghost, CrimsonRed, -{Stealth}] (s1.east) -- (-0.7,1.6);
+  \draw[CrimsonRed, line width=1.4pt, line cap=round] (-0.9,1.45) -- (-0.5,1.75) (-0.9,1.75) -- (-0.5,1.45);
+  \node[notefont, text=CrimsonRed, text width=3.6cm, align=center] at (0,0.8) {$\mathtt{eat}(\mathrm{Alpha})$ is not allowed: Alpha is the sheep now, not a wolf};
+  \node[notefont] at (-3.2,-0.7) {no wolf left};
+  \node[notefont] at (3.2,-0.7) {no wolf left};
+  \node[notefont] at (0,4.0) {(Alpha, Beta, Woolly) \ \ \textcolor{FountainInk}{W}\,wolf \ \textcolor{SageGreen}{S}\,sheep \ \textcolor{CrimsonRed}{E}\,eaten};
+\end{tikzpicture}

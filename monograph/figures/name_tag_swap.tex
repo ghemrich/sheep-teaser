@@ -1,0 +1,15 @@
+\sketchseed
+\begin{tikzpicture}
+  \foreach \x/\l/\r in {0/Alpha/Beta, 7/Beta/Alpha} {
+    \draw[pencildraw, fill=white] (\x-2.5,-2.0) rectangle (\x+2.5,2.2);
+    \wolf{\x-1.4,0.5}{} \wolf{\x+1.4,0.5}{} \sheep{\x,-1.1}{Woolly}
+    \node[tag] at (\x-1.4,-0.3) {\l};
+    \node[tag] at (\x+1.4,-0.3) {\r};
+  }
+  \node[notefont] at (0,2.5) {before};
+  \node[notefont] at (7,2.5) {after: tags swapped};
+  \draw[ghost, {Stealth}-{Stealth}, PencilGray] (-1.4,1.3) to[bend left=35] node[notefont, above] {swap} (1.4,1.3);
+  \node[font=\Large] at (3.5,0.5) {$=$};
+  \node[notefont, text width=2.4cm, align=center] at (3.5,-0.2) {same picture!};
+  \node[notefont, text width=7cm, align=center] at (3.5,-2.8) {$\pi=(\mathrm{Alpha}\ \mathrm{Beta})$: swap the name tags, nothing else changes};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+\sketchseed
+\begin{tikzpicture}
+  \foreach \x/\ring in {0/-1.0, 7/1.0} {
+    \draw[pencildraw, fill=white] (\x-2.2,-2.0) rectangle (\x+2.2,1.9);
+    \wolf{\x-1.0,0.3}{} \wolf{\x+1.0,0.3}{} \sheep{\x,-0.7}{Woolly}
+    \draw[hl] (\x+\ring,0.3) ellipse (0.55 and 0.8);
+  }
+  \node[notefont] at (0,2.2) {the rule picks the left wolf $\ldots$};
+  \node[notefont] at (7,2.2) {$\ldots$ and the right wolf?};
+  \node[font=\Large] at (3.5,0.3) {$=$};
+  \node[notefont, text width=3cm, align=center] at (3.5,-0.5) {identical pictures};
+  \draw[CrimsonRed, line width=1.4pt, line cap=round] (3.1,1.2) -- (3.9,1.6) -- (3.3,1.55) -- (4.0,2.1);
+  \node[notefont, text width=8cm, align=center] at (3.5,-2.6) {A rule that sees only the picture must give one answer to both. Then it picks both wolves, or neither: no first mover.};
+\end{tikzpicture}
