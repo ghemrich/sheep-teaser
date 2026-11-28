@@ -1,5 +1,10 @@
 # sheep-teaser
 
+> [!WARNING]
+> **Heavily work in progress.** So far a human has reviewed only chapter 1 of the book. Everything else (the other chapters,
+> the drawings, the Lean statements, the reader) is unreviewed output of an AI-assisted process, and the chapters are still
+> being rewritten one step at a time. Expect mistakes.
+
 [![CI](https://github.com/ghemrich/sheep-teaser/actions/workflows/ci.yml/badge.svg)](https://github.com/ghemrich/sheep-teaser/actions/workflows/ci.yml)
 
 **Live reader:** https://ghemrich.github.io/sheep-teaser/
@@ -11,6 +16,9 @@ A formal reconstruction of the *"99 Wolves and 1 Sheep"* (and *"100 Tigers and 1
 This is a **hobby experiment**: a person with a little background in math and software, trying out his wings
 and checking what an AI assistant (GitHub Copilot) can do. Nearly all text, code, figures and proofs here were produced
 together with the AI, and reviewed only by me, an enthusiastic amateur.
+
+It is also **heavily work in progress**: so far a human has reviewed only chapter 1 of the book; all other chapters, the
+drawings, the Lean statements and the reader are unreviewed.
 
 Please do **not** read it as a high-end, strict or professional work. It has not been peer-reviewed, the prose and the
 pedagogy are an experiment in tone, and there are surely mistakes, rough edges and questionable choices. The Lean

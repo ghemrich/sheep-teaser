@@ -37,7 +37,7 @@ check((await page.locator('#reader .katex').count()) > 500, 'math is rendered');
 const raw = await page.evaluate(() => /\$[^$\s][^$]*\$/.test(document.getElementById('reader').innerText));
 check(!raw, 'no unrendered $...$ in the text');
 
-check((await page.locator('#about-banner a').count()) === 1 && /experiment/.test(await page.locator('#about-banner').innerText()), 'experiment disclaimer banner is visible');
+check((await page.locator('#about-banner a').count()) === 1 && /experiment/.test(await page.locator('#about-banner').innerText()) && /work in progress/.test(await page.locator('#about-banner').innerText()) && /chapter 1/.test(await page.locator('#about-banner').innerText()), 'disclaimer banner says experiment, work in progress and what is reviewed');
 
 // 1b. sketches: every figure loads and has alt text; boxes and hints render
 const nfig = data.content.chapters.flatMap((c) => c.blocks).filter((b) => b.t === 'figure').length;
