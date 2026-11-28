@@ -4,6 +4,9 @@ Issues and pull requests are welcome.
 
 ## Workflow
 
+Pipeline work (see `docs/pipeline/`) goes **one step at a time**: do the step, stop at its checkpoint, report, and wait for
+the go-ahead before the next one.
+
 1. Open or pick an issue. Work on a branch named `feat/<topic>`, `fix/<topic>` or `docs/<topic>`.
 2. Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`).
 3. Open a pull request against `main`. CI must pass; PRs are squash-merged.
