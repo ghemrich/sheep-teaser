@@ -1,0 +1,19 @@
+\sketchseed
+\begin{tikzpicture}
+  \foreach \x/\t in {0/{Frame $s_0$}, 4.2/{the meal}, 8.4/{Frame $s_1$}} {
+    \draw[pencildraw, fill=white] (\x-1.8,-1.5) rectangle (\x+1.8,1.5);
+    \node[tag] at (\x-1.0,1.5) {\t};
+  }
+  % panel 1
+  \wolf{-1.1,0.2}{Alpha} \wolf{0,0.2}{Beta} \sheep{1.1,0.1}{Woolly}
+  % panel 2
+  \wolf{3.0,0.2}{Alpha} \sheep{5.0,0.1}{Woolly}
+  \node[starburst, draw=HighlighterGold!80!black, fill=HighlighterGold!40, inner sep=0pt, minimum width=1.2cm, line width=0.8pt, font=\sffamily\bfseries\scriptsize] at (4.0,0.6) {CHOMP!};
+  % panel 3
+  \sheep{7.3,0.1}{}
+  \eatensheep{9.5,0.1}{Woolly} \wolf{8.5,0.2}{Beta}
+  \node[inkfont, below=-1pt] at (7.3,-0.4) {Alpha};
+  \draw[sketcharrow, PencilGray] (1.95,-1.0) to[bend right=15] (2.4,-1.0);
+  \draw[sketcharrow, PencilGray] (6.15,-1.0) to[bend right=15] (6.6,-1.0);
+  \node[notefont] at (4.2,-2.05) {$\mathtt{eat}(\mathrm{Alpha})$: one meal, one change of costume};
+\end{tikzpicture}

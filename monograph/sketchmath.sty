@@ -1,0 +1,102 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sketchmath}[2026/11/28 v0.1 Hand-drawn notebook sketches for math books]
+
+% Napkin-sketch look for TikZ figures: warm paper, fountain-pen ink, slightly wobbly strokes.
+% Palette and archetypes follow the intuitive-formalism visual grammar.
+
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{adjustbox}
+\usetikzlibrary{decorations.pathmorphing,calc,positioning,arrows.meta,shapes.geometric,shapes.symbols,fit,backgrounds}
+
+\definecolor{PaperCream}{RGB}{253,251,247}
+\definecolor{FountainInk}{RGB}{30,41,59}
+\definecolor{PencilGray}{RGB}{100,116,139}
+\definecolor{HighlighterGold}{RGB}{245,158,11}
+\definecolor{SageGreen}{RGB}{16,185,129}
+\definecolor{CrimsonRed}{RGB}{239,68,68}
+
+% ---------------------------------------------------------------- pen strokes
+% A fixed seed keeps every figure identical from build to build.
+\newcommand{\sketchseed}{\pgfmathsetseed{20261128}}
+
+\tikzset{
+  pencildraw/.style={draw=FountainInk, line width=0.8pt, line cap=round, line join=round,
+    decorate, decoration={random steps, segment length=4pt, amplitude=0.6pt}},
+  % random steps misbehaves on very short strokes (TeX 'Dimension too large'), so details use plain pen
+  pen/.style={draw=FountainInk, line width=0.8pt, line cap=round, line join=round},
+  sketcharrow/.style={pencildraw, -{Stealth[round,length=5pt,width=4pt]}, shorten >=1pt},
+  ghost/.style={draw=PencilGray, dashed, line width=0.6pt, line cap=round},
+  hl/.style={draw=HighlighterGold, line width=2.2pt, opacity=0.85, line cap=round},
+  inkfont/.style={font=\sffamily\small\itshape, text=FountainInk},
+  notefont/.style={font=\sffamily\scriptsize\itshape, text=PencilGray},
+  % clouds are already organic; random steps on cloud arcs overflows TeX dimensions
+  cloudset/.style={cloud, cloud puffs=11, cloud puff arc=110, aspect=2.2, draw=FountainInk,
+    line width=0.8pt, fill=PaperCream, inner sep=3pt},
+  sketchnode/.style={pencildraw, fill=PaperCream, inkfont,
+    inner sep=3pt, minimum height=0.6cm},
+  tag/.style={draw=FountainInk, fill=HighlighterGold!25, rounded corners=1.5pt, inkfont,
+    inner sep=1.6pt, font=\sffamily\scriptsize\itshape},
+  marginnote/.style={notefont, rotate=-1.5, text width=3cm, align=left},
+}
+
+% ---------------------------------------------------------------- doodle animals
+% \wolf{x,y}{Name}, \sheep{x,y}{Name}, \eatensheep{x,y}{Name}: unit size about 1cm.
+\newcommand{\wolf}[2]{\begin{scope}[shift={(#1)}]
+  \draw[pencildraw, fill=PaperCream] (-0.28,0.2) -- (-0.34,0.58) -- (-0.1,0.38);
+  \draw[pencildraw, fill=PaperCream] (0.28,0.2) -- (0.34,0.58) -- (0.1,0.38);
+  \draw[pencildraw, fill=PaperCream] (0,0.1) ellipse (0.3 and 0.28);
+  \fill[FountainInk] (-0.1,0.16) circle (0.025) (0.1,0.16) circle (0.025);
+  \fill[FountainInk] (0,0.04) -- (-0.05,0.09) -- (0.05,0.09) -- cycle;
+  \draw[pen] (-0.08,-0.04) -- (0,-0.07) -- (0.08,-0.04);
+  \draw[pencildraw, fill=PaperCream] (-0.2,-0.18) -- (0.2,-0.18) -- (0.26,-0.52) -- (-0.26,-0.52) -- cycle;
+  \node[inkfont, below=-1pt] at (0,-0.5) {#2};
+\end{scope}}
+
+\newcommand{\sheep}[2]{\begin{scope}[shift={(#1)}]
+  \draw[pen] (-0.22,-0.28) -- (-0.22,-0.5) (0.1,-0.28) -- (0.1,-0.5);
+  \node[cloud, cloud puffs=9, cloud puff arc=120, aspect=1.5, minimum width=1.0cm, minimum height=0.62cm,
+    draw=SageGreen, line width=0.9pt, fill=white, inner sep=0pt] at (0,0) {};
+  \draw[pen, fill=FountainInk!85] (0.55,-0.05) ellipse (0.14 and 0.17);
+  \fill[white] (0.58,-0.01) circle (0.022);
+  \node[inkfont, below=-1pt] at (0,-0.5) {#2};
+\end{scope}}
+
+\newcommand{\eatensheep}[2]{\begin{scope}[shift={(#1)}]
+  \node[cloud, cloud puffs=9, cloud puff arc=120, aspect=1.5, minimum width=1.0cm, minimum height=0.62cm,
+    ghost, draw=CrimsonRed, inner sep=0pt] at (0,0) {};
+  \draw[CrimsonRed, line width=1.3pt, line cap=round] (-0.2,0.2) -- (0.2,-0.2) (-0.2,-0.2) -- (0.2,0.2);
+  \node[inkfont, text=CrimsonRed, below=-1pt] at (0,-0.5) {#2};
+\end{scope}}
+
+% a three-animal state, e.g. \st{W}{W}{S}: wolf (ink), sheep (green), eaten (red)
+\newcommand{\sk@tok}[1]{\ifx#1W\textcolor{FountainInk}{\textbf{W}}\else\ifx#1S\textcolor{SageGreen}{\textbf{S}}\else\textcolor{CrimsonRed}{\textbf{E}}\fi\fi}
+\newcommand{\st}[3]{\texttt{\sk@tok{#1}\,\sk@tok{#2}\,\sk@tok{#3}}}
+
+% ---------------------------------------------------------------- boxes
+% A notebook page: cream paper, graphite frame, caption below.
+\newtcolorbox{sketchbox}[1]{enhanced, colback=PaperCream, colframe=PencilGray!70, boxrule=0.5pt,
+  arc=3pt, left=6pt, right=6pt, top=6pt, bottom=4pt, halign=center, before skip=10pt, after skip=10pt,
+  fontlower=\sffamily\footnotesize\itshape, title={}, #1}
+
+% \sketchfig{file}{caption}{alt text for the web reader}
+\newcommand{\sketchfig}[3]{%
+  \begin{center}\begin{tcolorbox}[enhanced, colback=PaperCream, colframe=PencilGray!70, boxrule=0.5pt,
+    arc=3pt, left=6pt, right=6pt, top=6pt, bottom=4pt, width=\linewidth, nobeforeafter, halign=center]
+  \adjustbox{max width=0.94\linewidth}{\input{figures/#1}}\par\smallskip
+  {\sffamily\footnotesize\itshape\color{PencilGray} Sketch: #2}
+  \end{tcolorbox}\end{center}}
+
+% "Grab a pencil" activity box
+\newcommand{\sketchalong}[1]{%
+  \par\medskip\noindent\begin{tcolorbox}[enhanced, colback=HighlighterGold!12, colframe=HighlighterGold,
+    boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt, fontupper=\small, title={\sffamily\footnotesize\bfseries Grab a pencil},
+    coltitle=FountainInk, colbacktitle=HighlighterGold!35, attach boxed title to top left={yshift=-2mm, xshift=4mm},
+    boxed title style={arc=2pt, boxrule=0pt}]
+  #1
+  \end{tcolorbox}\par\medskip}
+
+% A short, kind remark before a dense formal block
+\newcommand{\proofhint}[1]{%
+  \par\medskip\noindent{\small\sffamily\itshape\color{PencilGray}$\blacktriangleright$\ #1}\par\nopagebreak[4]\smallskip}

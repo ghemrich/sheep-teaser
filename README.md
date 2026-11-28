@@ -38,7 +38,10 @@ Requires a TeX Live installation with `pdflatex`, `tcolorbox` and `hyperref`, an
 make -C monograph            # builds monograph/main.pdf
 python3 scripts/audit_monograph.py   # definition-before-use, no prose in formal boxes, four beats
 python3 scripts/build_registry.py    # regenerates data/registry.json (needs main.aux from the build)
+python3 scripts/build_figures.py     # TikZ figures -> web/figures/*.svg (needs the standalone class and pdftocairo)
 ```
+
+The style rules for the prose and the figures are in [docs/STYLE.md](docs/STYLE.md).
 
 ## Build the Lean proofs
 

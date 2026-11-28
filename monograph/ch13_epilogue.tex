@@ -3,9 +3,10 @@
 
 \section{Where the ideas in this book live}
 
+You climbed the mountain. This chapter is the view from the top, and a map of where to go next.
 The island was small, but the tools you used to understand it belong to large, well-explored
-fields. This chapter is a map: for each field, what you met here, and where to go next. There
-are no boxed items in this chapter; everything above stands on its own.
+fields. For each, here is what you met and where to go next. There are no boxes in this chapter;
+everything above stands on its own.
 
 \begin{center}
 \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
@@ -26,7 +27,9 @@ Formal verification & The accompanying Lean~4 development & Every boxed item has
 
 The textbook answer to the puzzle is correct for a game that the puzzle does not describe. Add
 an order of the wolves and the ability to count them, and the odd/even rule is a theorem
-(Theorems~12.1 and~12.2). Remove the order, and no turn rule that ignores name tags exists
+(Theorems~12.1 and~12.2).
+
+Remove the order, and no turn rule that ignores name tags exists
 (Theorem~8.1), so the wolves can only freeze or collide (Chapter~10). Keep the order but weaken
 the senses, and a careful wolf adopts the last-wolf rule (Theorem~9.1), or, if blind, never eats.
 Theorem~11.1 says that these are the only two ingredients that matter.
@@ -34,35 +37,52 @@ Theorem~11.1 says that these are the only two ingredients that matter.
 \section{Honest limits}
 
 Two modelling choices deserve a second look. First, a wolf that waits ends the game in the
-internal induction (Chapter~12); this is justified because the next wolf in the queue sees the same
+internal induction (Chapter~12). This is justified because the next wolf in the queue sees the same
 head-count and reaches the same conclusion. Second, without grass we let waiting wolves starve
 \emph{simultaneously} (Definition~\ref{def:grassless_model}), because starvation, like eating, is
-a global event, and without a queue nothing can sequence it. If starvation is sequenced by an order, the
-last survivor sees no other wolf and eats, which is the last-wolf rule at work. Neither choice
-affects the main theorems, but both are choices.
+a global event, and without a queue nothing can sequence it.
 
-\section{Further reading}
+If starvation is sequenced by an order, the last survivor sees no other wolf and eats, which is the
+last-wolf rule at work. Neither choice affects the main theorems, but both are choices, and it is
+good to know which ones you are making.
 
-\paragraph{Logic and proof.}
-D.~van Dalen, \emph{Logic and Structure}, for natural deduction. F.~B.~Fitch,
-\emph{Symbolic Logic: An Introduction} (1952), for the vertical-bar proof style used here.
+\section{If you loved a chapter, read this next}
 
-\paragraph{Sets, orders, symmetry.}
-P.~R.~Halmos, \emph{Naive Set Theory}. B.~A.~Davey and H.~A.~Priestley,
-\emph{Introduction to Lattices and Order}. M.~A.~Armstrong, \emph{Groups and Symmetry}.
+\paragraph{If you loved the sketches and the toy islands (Chapters 1 to 6).}
+George Pólya, \emph{How to Solve It}, is the patient detective's handbook: always try the small case
+first. Raymond Smullyan, \emph{What Is the Name of This Book?}, is the same spirit with more jokes and
+more knights who lie.
 
-\paragraph{Deadlock.}
-E.~G.~Coffman, M.~J.~Elphick and A.~Shoshani, ``System Deadlocks'', \emph{ACM Computing Surveys}
+\paragraph{If you loved the Fitch proofs (Chapters 3 and 4).}
+D.~van Dalen, \emph{Logic and Structure}, and F.~B.~Fitch, \emph{Symbolic Logic: An Introduction} (1952), for the
+vertical-bar style used here. For the feeling of proofs as programs, Benjamin Pierce et al.,
+\emph{Software Foundations}, is a free, friendly book whose proofs a machine checks as you read.
+
+\paragraph{If you loved the name-tag swap (Chapters 6 and 8).}
+M.~A.~Armstrong, \emph{Groups and Symmetry}, is the gentlest route into permutation groups. P.~R.~Halmos,
+\emph{Naive Set Theory}, and B.~A.~Davey and H.~A.~Priestley, \emph{Introduction to Lattices and Order},
+cover sets and queues.
+
+\paragraph{If you loved the traffic jam (Chapter 10).}
+E.~G.~Coffman, M.~J.~Elphick and A.~Shoshani, ``System Deadlocks,'' \emph{ACM Computing Surveys}
 3(2), 1971, where the four conditions were stated.
 
-\paragraph{Game theory and knowledge.}
-M.~J.~Osborne and A.~Rubinstein, \emph{A Course in Game Theory}. H.~W.~Kuhn, ``Extensive Games and
-the Problem of Information'' (1953). R.~Fagin, J.~Y.~Halpern, Y.~Moses and M.~Y.~Vardi,
-\emph{Reasoning About Knowledge}.
+\paragraph{If you loved the fog and the game trees (Chapters 9, 11 and 12).}
+M.~J.~Osborne and A.~Rubinstein, \emph{A Course in Game Theory}; H.~W.~Kuhn, ``Extensive Games and
+the Problem of Information'' (1953); and R.~Fagin, J.~Y.~Halpern, Y.~Moses and M.~Y.~Vardi,
+\emph{Reasoning About Knowledge}, which is all about what agents can and cannot see.
 
-\paragraph{The puzzle.}
+\paragraph{If you loved the idea of a mental movie behind a proof.}
+William Thurston's essay ``On Proof and Progress in Mathematics'' (1994) argues that proofs exist to
+transfer understanding, not just to certify truth. The channel \emph{3Blue1Brown} shows what
+that looks like on screen.
+
+\paragraph{If you want to play with machine-checked proofs yourself.}
+Kevin Buzzard's \emph{Natural Number Game} teaches Lean~4 through a puzzle game in your browser. After it, J.~Avigad
+and P.~Massot, \emph{Mathematics in Lean}, and the Lean~4 documentation, will take you to the
+formalization that accompanies this book.
+
+\paragraph{The puzzle itself.}
 X.~Zhou, \emph{A Practical Guide to Quantitative Finance Interviews}, for the tiger-and-sheep version.
 
-\paragraph{Machine-checked proofs.}
-J.~Avigad and P.~Massot, \emph{Mathematics in Lean}, and the Lean~4 documentation, for the language
-used in the accompanying formalization.
+\medskip\noindent Thank you for climbing with me. Go draw something wobbly.

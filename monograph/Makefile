@@ -4,7 +4,7 @@ PDFLATEX = pdflatex -interaction=nonstopmode -halt-on-error
 
 all: main.pdf
 
-main.pdf: main.tex macros.tex $(wildcard ch*.tex)
+main.pdf: main.tex macros.tex sketchmath.sty $(wildcard ch*.tex) $(wildcard figures/*.tex)
 	$(PDFLATEX) main.tex
 	$(PDFLATEX) main.tex
 

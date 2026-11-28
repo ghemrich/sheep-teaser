@@ -1,0 +1,15 @@
+\sketchseed
+\begin{tikzpicture}
+  \wolf{0,0}{Gamma}
+  \draw[pencildraw] (-0.14,0.16) circle (0.07) (0.14,0.16) circle (0.07);
+  \node[tag] at (0.0,1.0) {another wolf: yes};
+  \node[cloudset, minimum width=7.4cm, minimum height=2.4cm, fill=PencilGray!12] (fog) at (5.6,0.1) {};
+  \node[notefont] at (5.6,1.55) {fog: all the situations that look the same};
+  \foreach \x/\l in {3.6/{$|W|=2$}, 5.6/{$|W|=3$}, 7.6/{$|W|=99$}} {
+    \node[sketchnode] at (\x,0.1) {\l};
+  }
+  \node[notefont, text width=3.6cm, align=center] at (5.6,-1.5) {$\mathcal K_w(1)$: ``yes'' fits $2$, $3$, $\ldots$, $99$ wolves};
+  \node[cloudset, minimum width=2.2cm, minimum height=1.2cm, draw=SageGreen] at (10.6,0.1) {$|W|=1$};
+  \node[notefont, text width=3cm, align=center] at (10.6,-1.0) {$\mathcal K_w(0)$: ``no'' means I am alone};
+  \draw[sketcharrow, PencilGray] (0.6,0.2) -- (2.0,0.1);
+\end{tikzpicture}

@@ -37,6 +37,17 @@ check((await page.locator('#reader .katex').count()) > 500, 'math is rendered');
 const raw = await page.evaluate(() => /\$[^$\s][^$]*\$/.test(document.getElementById('reader').innerText));
 check(!raw, 'no unrendered $...$ in the text');
 
+// 1b. sketches: every figure loads and has alt text; boxes and hints render
+const nfig = data.content.chapters.flatMap((c) => c.blocks).filter((b) => b.t === 'figure').length;
+check(nfig >= 15 && (await page.locator('figure.sketch img').count()) === nfig, `${nfig} sketch figures rendered`);
+const figState = await page.$$eval('figure.sketch img', (imgs) =>
+  Promise.all(imgs.map((img) => (img.complete ? Promise.resolve(img) : new Promise((r) => { img.onload = r; img.onerror = r; })).then(() => img.complete && img.naturalWidth > 0 && img.alt.split(' ').length >= 8))));
+check(figState.every(Boolean), 'every figure loads (non-zero size) and has descriptive alt text');
+check((await page.locator('aside.sketchalong').count()) >= 7, 'grab-a-pencil boxes rendered');
+check((await page.locator('p.proofhint').count()) >= 10, 'proof hints rendered');
+const beatCount = await page.$$eval('#reader section', (secs) => secs.map((s) => [...s.querySelectorAll('h3')].filter((h) => /^Beat \d/.test(h.textContent)).length));
+check(beatCount.slice(2, 13).every((n) => n === 5), 'chapters 2 to 12 show five beats');
+
 // 2. references resolve
 const refs = await page.$$eval('.ref-link[data-ref-id]', (els) => els.map((e) => e.dataset.refId));
 check(refs.length > 300 && refs.every((r) => ids.has(r)), `${refs.length} reference links all resolve`);

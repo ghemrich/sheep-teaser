@@ -162,6 +162,15 @@
           b.rows.map((r) => '<tr>' + r.map((c) => '<td>' + renderMath(c, { unescape: true }) + '</td>').join('') + '</tr>').join('') +
           '</tbody></table></div>'
         );
+      case 'figure':
+        return (
+          '<figure class="sketch"><img src="' + esc(b.src) + '" alt="' + esc(b.alt) + '">' +
+          '<figcaption>Sketch: ' + renderMath(b.caption, { unescape: true }) + '</figcaption></figure>'
+        );
+      case 'sketch':
+        return '<aside class="sketchalong"><strong>Grab a pencil</strong> ' + renderMath(b.html, { unescape: true }) + '</aside>';
+      case 'hint':
+        return '<p class="proofhint">&#9656; ' + renderMath(b.html, { unescape: true }) + '</p>';
       case 'formal': return formalHtml(b);
       default: return '';
     }

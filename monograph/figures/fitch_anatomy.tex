@@ -1,0 +1,16 @@
+\sketchseed
+\begin{tikzpicture}[y=-0.62cm]
+  \foreach \i/\f/\r in {1/{P\to Q}/{Prem}, 2/{Q\to R}/{Prem}, 3/{P}/{Hyp}, 4/{Q}/{MP 1,3}, 5/{R}/{MP 2,4}, 6/{P\to R}/{CP 3--5}} {
+    \node[anchor=east, font=\ttfamily\scriptsize] at (0.4,\i) {\i.};
+    \node[anchor=west] at (1.6,\i) {$\f$};
+    \node[anchor=east, font=\ttfamily\footnotesize] at (6.2,\i) {\r};
+  }
+  \draw[pencildraw, line width=1.2pt, FountainInk] (1.35,2.5) -- (1.35,5.5);
+  
+  \draw[sketcharrow, CrimsonRed] (8.6,2.5) -- (1.45,2.5);
+  \node[notefont, anchor=west, text width=3.4cm] at (8.7,2.5) {the assumption opens a scope bar};
+  \draw[sketcharrow, SageGreen] (8.6,4.5) to[bend left=10] (6.3,4.5);
+  \node[notefont, anchor=west, text width=3.4cm] at (8.7,4.5) {rule + line numbers: the receipt};
+  \draw[sketcharrow, HighlighterGold!80!black] (8.6,5.5) -- (1.45,5.5);
+  \node[notefont, anchor=west, text width=3.4cm] at (8.7,5.5) {the bar closes: what we learned is an implication};
+\end{tikzpicture}

@@ -15,8 +15,14 @@ Issues and pull requests are welcome.
 | Monograph | `python3 scripts/audit_monograph.py && make -C monograph` | no forward references, no prose in formal boxes, PDF builds |
 | Registry | `python3 scripts/build_registry.py` | `data/registry.json` is up to date |
 | Lean | `cd lean && lake build` then `python3 scripts/build_lean_manifest.py --axioms --check` | no `sorry`/`axiom`, standard axioms only, every registry item mapped |
+| Formal layer | `python3 scripts/check_formal_frozen.py v0.1.0` | prose changes must not touch a single formal block (run locally when editing prose) |
+| Figures | `python3 scripts/build_figures.py` | every TikZ figure compiles; `web/figures/*.svg` committed |
 | Reader | `python3 scripts/build_dependency_graph.py && python3 scripts/build_web_data.py` | graph is a DAG, generated files are up to date |
 | Browser | `node web/tests/smoke.mjs` (needs Playwright) | zero console errors, all references resolve |
+
+## Writing prose and figures
+
+Follow [docs/STYLE.md](docs/STYLE.md): five beats per chapter, the voice rules, and the figure conventions.
 
 ## Adding or changing a formal item
 

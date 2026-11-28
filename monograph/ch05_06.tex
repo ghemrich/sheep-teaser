@@ -3,20 +3,33 @@
 
 \section{The only thing that can happen}
 
-\beat{Beat 1 --- Intuition}{beat:trans1}
+\beat{Beat 1 --- The Human Hook}{beat:trans1}
 On this island the world changes in exactly one way: a wolf eats the sheep. The sheep becomes
-\emph{eaten}, the eater becomes the new \emph{sheep}. Everything else stays as it was. Writing
-this down as an operator on photographs lets us prove things about every possible future
-without drawing every possible future.
+\emph{eaten}, the eater becomes the new \emph{sheep}, and everything else stays as it was.
+It is the most boring soap opera in history: one plot twist, repeated.
 
-\beat{Beat 2 --- Toy island ($n=3$)}{beat:trans2}
-Alpha, Beta, Gamma and Woolly. Initially Woolly is the sheep and three wolves remain. Suppose
-Gamma eats Woolly. Now Woolly is eaten, Gamma is the sheep, and Alpha and Beta are the two wolves
-left. The sheep is not Woolly any more; ``$n-1$ wolves and one sheep'' is a summary of the new
-photograph. Two facts are visible: only an animal that is currently a wolf can eat, and after
-the meal the number of wolves has dropped by exactly one.
+Writing that twist down as an operator on frames lets us prove things about \emph{every} possible
+future without drawing every possible future.
 
-\beat{Beat 3 --- Dictionary}{beat:trans3}
+\beat{Beat 2 --- The Napkin Sketch}{beat:trans2}
+The whole $n=2$ island as a map. Green S is the sheep, red E is eaten, black W is a wolf. Arrows are legal meals; the dashed red arrow is an illegal one.
+
+\sketchfig{transition_graph}{every legal move on the two-wolf island}{A graph of five states written as triples of W, S and E for Alpha, Beta and Woolly. From the start state each wolf may eat, giving two states, and from each of those the remaining wolf may eat. A dashed red arrow marked with a cross shows that Alpha cannot eat once Alpha has become the sheep.}
+
+\beat{Beat 3 --- The Toy Sandbox}{beat:trans3}
+Now three wolves: Alpha, Beta, Gamma and Woolly. Woolly is the sheep and three wolves remain.
+
+Suppose Gamma eats Woolly. Woolly is eaten, Gamma is the sheep, and Alpha and Beta are the two
+wolves left. Two facts are visible: only a current wolf can eat, and after the meal the number of
+wolves has dropped by exactly one.
+
+\sketchalong{Draw the three-wolf island's first move. How many different first meals are there? (Three.)}
+
+\beat{Beat 4 --- The Friendly Translation}{beat:trans4}
+Instead of ``the frame after wolf $w$ eats,'' we write $\apply(s,\eatact{w})$. The operator
+is \emph{partial}: it is defined only when the eater is actually a wolf, which is what the
+dashed arrow in the sketch means.
+
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
@@ -31,7 +44,11 @@ a wolf prefers outcome $x$ to $y$ & $x\succ_{w}y$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 4 --- Formal statements}{beat:trans4}
+\beat{Beat 5 --- The Formal Summit}{beat:trans5}
+Four definitions, then Lemma~5.1, the star of this chapter: one meal, one wolf fewer.
+
+\proofhint{How to read this proof like code: lines 2--9 check that the new state is a legal frame (a type check); lines 10--12 read off its fields.}
+
 \begin{formalbox}{Actions}
 \begin{definition}[Action alphabet]\label{def:action_alphabet}
 \syms{A|\eatact{w}}
@@ -111,24 +128,34 @@ s(e) & e\notin\{\sigma(s),w\}
 \end{fitchproof}
 \end{formalbox}
 
+
 \chapter{The Mirror Test: Permutation Symmetry}
 \label{ch:symmetry}
 
 \section{Wolves with no name tags}
 
-\beat{Beat 1 --- Intuition}{beat:sym1}
-Imagine the wolves are identical twins who have swapped name tags overnight. If nobody can tell
-the difference, then any rule that is stated \emph{only in terms of the island} must give the same
-answer after the swap. A rule that says ``Alpha goes first'' is not stated in terms of the island:
-it refers to a name tag. Symmetry is the mathematics of ``swap the tags and see what changes''.
+\beat{Beat 1 --- The Human Hook}{beat:sym1}
+At a costume party, two identical twins swap name tags in the cloakroom. If nobody can tell them
+apart, then any rule stated \emph{only in terms of the party} has to give the same answer after the
+swap. A rule that says ``Alpha goes first'' is not such a rule: it refers to a name tag.
+Symmetry is the mathematics of ``swap the tags and see what changes.''
 
-\beat{Beat 2 --- Toy island ($n=2$)}{beat:sym2}
-Swap Alpha and Beta. The initial photograph (Alpha$\mapsto\WOLF$, Beta$\mapsto\WOLF$,
-Woolly$\mapsto\SHEEP$) is carried to itself: the swapped photograph is identical. If Alpha eating
-leads to some photograph, then Beta eating leads to the swapped photograph. The island itself
-has no preferred wolf.
+\beat{Beat 2 --- The Napkin Sketch}{beat:sym2}
+Two photographs of the island, before and after the swap. Spot the difference. (There is none.)
 
-\beat{Beat 3 --- Dictionary}{beat:sym3}
+\sketchfig{name_tag_swap}{swapping Alpha's and Beta's name tags gives the same picture}{Two panels, before and after. Each shows two identical wolves and the sheep Woolly. In the first the left wolf wears the tag Alpha and the right wolf the tag Beta, in the second the tags are exchanged. A dashed arc labelled swap joins the two tags, and an equals sign says the pictures are the same.}
+
+\beat{Beat 3 --- The Toy Sandbox}{beat:sym3}
+Swap Alpha and Beta. The initial frame (Alpha$\mapsto\WOLF$, Beta$\mapsto\WOLF$, Woolly$\mapsto\SHEEP$)
+is carried to itself: the swapped frame is identical.
+
+And if Alpha eating leads to some frame, then Beta eating leads to the swapped frame. The island
+itself has no favourite wolf, only name tags have favourites.
+
+\beat{Beat 4 --- The Friendly Translation}{beat:sym4}
+Mathematicians call a reshuffling of the name tags a \emph{permutation}, and the collection of all
+of them $\Sym(W)$. It is just a name for ``every way to swap tags around.''
+
 \begin{center}
 \begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
@@ -143,7 +170,11 @@ the reshuffled set of wolves & $\pi[X]$\\
 \end{tabularx}
 \end{center}
 
-\beat{Beat 4 --- Formal statements}{beat:sym4}
+\beat{Beat 5 --- The Formal Summit}{beat:sym5}
+Two definitions and two lemmas. The last one, Lemma~6.2, is the formal version of ``the island has no favourite wolf.''
+
+\proofhint{How to read this proof like code: it is a long checklist, each line verifying one field of the swapped state, and the last line collects them into one claim.}
+
 \begin{formalbox}{Symmetric group and its action}
 \begin{definition}[Symmetric group action]\label{def:sym_action}
 \syms{\Sym(W)|\pi\cdot s|\pi\cdot a|\hat\pi}

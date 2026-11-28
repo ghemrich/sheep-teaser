@@ -90,6 +90,8 @@ class Converter:
                         continue
                     if name in ("ldots", "dots"):
                         res.append("…")
+                    elif name in ("medskip", "smallskip", "bigskip", "noindent", "par"):
+                        pass
                     elif name in ("label", "addcontentsline"):
                         k = j
                         while k < len(s) and s[k] == "{":
@@ -209,9 +211,31 @@ def convert(registry: dict) -> list[dict]:
                     "blocks": [],
                 }
                 chapters.append(cur)
-            elif re.match(r"\\section\{", line):
+            elif re.match(r"\\section\*?\{", line):
                 flush()
                 add({"t": "h2", "html": conv.inline(read_group(line, line.index("{"))[0])})
+            elif re.match(r"\\(sketchfig|sketchalong|proofhint)\{", line):
+                flush()
+                cmd = re.match(r"\\(\w+)", line).group(1)
+                j, joined = i, line
+                while True:
+                    try:
+                        groups, pos = [], joined.index("{")
+                        for _ in range(3 if cmd == "sketchfig" else 1):
+                            g, pos = read_group(joined, pos)
+                            groups.append(g)
+                            if len(groups) < (3 if cmd == "sketchfig" else 1):
+                                pos = joined.index("{", pos)
+                        break
+                    except ValueError:
+                        j += 1
+                        joined += " " + lines[j].strip()
+                i = j
+                if cmd == "sketchfig":
+                    name, cap, alt = groups
+                    add({"t": "figure", "src": f"figures/{name}.svg", "caption": conv.inline(" ".join(cap.split())), "alt": " ".join(alt.split())})
+                else:
+                    add({"t": "sketch" if cmd == "sketchalong" else "hint", "html": conv.inline(" ".join(groups[0].split()))})
             elif re.match(r"\\paragraph\{", line):
                 flush()
                 add({"t": "h4", "html": conv.inline(read_group(line, line.index("{"))[0])})
