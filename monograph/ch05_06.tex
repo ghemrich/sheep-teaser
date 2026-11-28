@@ -49,7 +49,7 @@ A:=\{\,\eatact{w}\mid w\in W\,\}
 \plain{A wolf eats the sheep: the sheep becomes eaten and the eater becomes the sheep.}
 \uses{def:action_alphabet,def:projections}
 \[
-\apply(s,\eatact{w})\ \text{defined}\;:\Longleftrightarrow\;s\in\St\ \wedge\ w\in W(s)
+(s,\eatact{w})\in\mathrm{dom}(\apply)\;:\Longleftrightarrow\;s\in\St\ \wedge\ w\in W(s)
 \]
 \[
 \apply(s,\eatact{w})(e):=\begin{cases}
@@ -89,9 +89,10 @@ s(e) & e\notin\{\sigma(s),w\}
 \begin{lemma}[Wolf-count decrement]\label{lem:wolf_count_decrement}
 \plain{After a legal meal the state is still valid, the eater is the sheep, and exactly one wolf is gone.}
 \uses{def:apply,lem:sheep_not_wolf,def:cardinality,def:projections}
-\[
-\forall s\in\St\;\forall w\in W(s)\;\Bigl(s':=\apply(s,\eatact{w})\ \rightarrow\ s'\in\St\ \wedge\ \sigma(s')=w\ \wedge\ W(s')=W(s)\setminus\{w\}\ \wedge\ \card{W(s')}=\card{W(s)}-1\Bigr)
-\]
+\begin{multline*}
+\forall s\in\St\;\forall w\in W(s)\;\Bigl(s':=\apply(s,\eatact{w})\ \rightarrow\ s'\in\St\ \wedge\ \sigma(s')=w\\
+\wedge\ W(s')=W(s)\setminus\{w\}\ \wedge\ \card{W(s')}=\card{W(s)}-1\Bigr)
+\end{multline*}
 \end{lemma}
 \begin{fitchproof}
 \fline{1}{s\in\St\wedge w\in W(s)\wedge s'=\apply(s,\eatact{w})}{Prem}
@@ -192,7 +193,8 @@ the reshuffled set of wolves & $\pi[X]$\\
 \begin{align*}
 \forall\pi\in\Sym(W)\;\Bigl[\;&\forall s\in\St\;\bigl(\pi\cdot s\in\St\ \wedge\ W(\pi\cdot s)=\pi[W(s)]\ \wedge\ \sigma(\pi\cdot s)=\hat\pi(\sigma(s))\bigr)\\
 \wedge\;&\pi\cdot s_0=s_0\\
-\wedge\;&\forall s\in\St\;\forall w\in W(s)\;\bigl(\pi(w)\in W(\pi\cdot s)\ \wedge\ \apply(\pi\cdot s,\pi\cdot\eatact{w})=\pi\cdot\apply(s,\eatact{w})\bigr)\;\Bigr]
+\wedge\;&\forall s\in\St\;\forall w\in W(s)\;\bigl(\pi(w)\in W(\pi\cdot s)\\
+&\qquad\wedge\ \apply(\pi\cdot s,\pi\cdot\eatact{w})=\pi\cdot\apply(s,\eatact{w})\bigr)\;\Bigr]
 \end{align*}
 \end{lemma}
 \begin{fitchproof}
@@ -211,6 +213,6 @@ the reshuffled set of wolves & $\pi[X]$\\
 \fline{13}{\pi(w)\in W(\pi\cdot s)}{8,12}
 \fline{14}{\forall e\in E\,(\apply(\pi\cdot s,\pi\cdot\eatact{w})(e)=(\pi\cdot\apply(s,\eatact{w}))(e))}{D\ref{def:apply}; 4,9,12; Cases}
 \fline{15}{\apply(\pi\cdot s,\pi\cdot\eatact{w})=\pi\cdot\apply(s,\eatact{w})}{D\ref{def:function_space}; UG 14}
-\fline{16}{\text{all claims}}{$\wedge$I 7,8,9,11,13,15; UG}
+\fline{16}{(7)\wedge(8)\wedge(9)\wedge(11)\wedge(13)\wedge(15)}{$\wedge$I; UG}
 \end{fitchproof}
 \end{formalbox}

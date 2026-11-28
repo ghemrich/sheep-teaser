@@ -1,0 +1,297 @@
+\chapter{Two Missing Ingredients: Turn Tickets and Wolf Vision}
+\label{ch:ingredients}
+
+\section{What the textbook solution borrows without asking}
+
+\beat{Beat 1 --- Intuition}{beat:ing1}
+A queue at a bakery works because everyone holds a numbered ticket: the number says \emph{who is
+next}. Remove the tickets and a crowd of equally hungry customers can only freeze or stampede.
+That is the first missing ingredient: a \textbf{turn ticket}, mathematically a strict total order
+$\ordW$ on the wolves.
+
+Even with tickets, a customer must be able to see something. A wolf might be blind, might only
+notice whether another wolf is alive, or might see the exact head-count. That is the second
+missing ingredient: a \textbf{view} of the island, mathematically an \emph{observation class}.
+
+\beat{Beat 2 --- Toy island ($n=3$)}{beat:ing2}
+Give the wolves tickets Alpha $\prec$ Beta $\prec$ Gamma. With all three alive, Alpha is the
+smallest, so it moves first; after Alpha has eaten, it is a sheep, and Beta is the smallest wolf.
+Now the views. Gamma, in the initial state, sees
+\begin{itemize}
+  \item nothing at all ($\Oemp$),
+  \item ``yes, another wolf is alive'' ($\Oex$: the value is $1$),
+  \item ``three wolves'' ($\Ocnt$: the value is $3$).
+\end{itemize}
+After Alpha's meal, Gamma sees nothing / ``yes'' / ``two wolves''. Only the third class tells
+the two situations apart in numbers; the second class tells them apart only once a single wolf
+remains.
+
+\beat{Beat 3 --- Dictionary}{beat:ing3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+$u$ comes before $v$ in the queue & $u\ordW v$\\
+the wolf at the front of the queue & $\tau(s)=\min_{\prec_W}W(s)$\\
+the wolf sees nothing & $\Oemp$\\
+the wolf sees whether another wolf lives & $\Oex$\\
+the wolf sees the exact head-count & $\Ocnt$\\
+what wolf $w$ sees in state $s$ & $\mathrm{view}_w(s)$\\
+the island with queue and vision added & $\Mm^{*}=(\Mm,\ordW,\mathcal O)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:ing4}
+\begin{formalbox}{Order axioms}
+\begin{axiom}[Irreflexivity]\label{ax:o1}
+\syms{\ordW}
+\plain{No wolf is in front of itself in the queue.}
+\uses{def:entity_set}
+\[
+\forall w\in W\;\neg(w\ordW w)
+\]
+\end{axiom}
+\end{formalbox}
+
+\begin{formalbox}{Order axioms}
+\begin{axiom}[Transitivity]\label{ax:o2}
+\plain{If u is ahead of v and v is ahead of w, then u is ahead of w.}
+\uses{ax:o1}
+\[
+\forall u,v,w\in W\;\bigl(u\ordW v\wedge v\ordW w\rightarrow u\ordW w\bigr)
+\]
+\end{axiom}
+\end{formalbox}
+
+\begin{formalbox}{Order axioms}
+\begin{axiom}[Totality]\label{ax:o3}
+\plain{Any two different wolves are comparable: one is ahead of the other.}
+\uses{ax:o2}
+\[
+\forall u,v\in W\;\bigl(u\neq v\rightarrow u\ordW v\vee v\ordW u\bigr)
+\]
+\end{axiom}
+\end{formalbox}
+
+\begin{formalbox}{Strict total order}
+\begin{definition}[Strict total order]\label{def:sto}
+\syms{\mathrm{STO}(W,\ordW)}
+\plain{A queue: all three order axioms hold.}
+\uses{ax:o1,ax:o2,ax:o3}
+\[
+\mathrm{STO}(W,\ordW)\;:\Longleftrightarrow\;\mathrm{O1}\wedge\mathrm{O2}\wedge\mathrm{O3}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Scheduler}
+\begin{definition}[Scheduler]\label{def:scheduler}
+\syms{\tau(s)|\min_{\prec_W}}
+\plain{The wolf at the front of the queue among the wolves that are still wolves.}
+\uses{def:sto,def:projections,def:definite_description}
+\[
+\tau(s)\;:=\;\iota\,w\in W(s)\;\forall v\in W(s)\,\bigl(v\neq w\rightarrow w\ordW v\bigr)\qquad(W(s)\neq\emptyset)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Observation classes}
+\begin{definition}[Observation classes]\label{def:observation_classes}
+\syms{\Oemp|\Oex|\Ocnt|\mathrm{view}_w(s)|g_{\mathcal O}}
+\plain{Three kinds of wolf vision: nothing, whether another wolf lives, or the exact wolf count.}
+\uses{def:projections,def:iverson,def:cardinality}
+\begin{align*}
+\Oemp:\quad & V=\{\star\},\ \ \mathrm{view}_w(s):=\star,\ \ g_{\emptyset}(k):=\star\\
+\Oex:\quad & V=\{0,1\},\ \ \mathrm{view}_w(s):=\iv{W(s)\setminus\{w\}\neq\emptyset},\ \ g_{\mathrm{exist}}(k):=\iv{k\geq2}\\
+\Ocnt:\quad & V=\mathbb N,\ \ \mathrm{view}_w(s):=\card{W(s)},\ \ g_{\mathrm{count}}(k):=k
+\end{align*}
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Extended model}
+\begin{definition}[Extended model]\label{def:extended_model}
+\syms{\Mm^{*}}
+\plain{The island together with either no queue or a queue, and one kind of wolf vision.}
+\uses{def:sto,def:observation_classes,def:state_space}
+\[
+\Mm^{*}:=(\Mm,\mathrm{ord},\mathcal O)\qquad
+\mathrm{ord}\in\{\bot\}\cup\{\,\ordW\mid\mathrm{STO}(W,\ordW)\,\}\qquad
+\mathcal O\in\{\Oemp,\Oex,\Ocnt\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{A queue always has a front}
+\begin{lemma}[Scheduler exists and is unique]\label{lem:scheduler_exists_unique}
+\plain{In a queue, every non-empty group of wolves has exactly one wolf at the front, so the scheduler is well defined.}
+\uses{def:sto,def:scheduler,def:cardinality,ax:o1,ax:o2,ax:o3}
+\[
+\mathrm{STO}(W,\ordW)\ \vdash\ \forall X\subseteq W\,\bigl(X\neq\emptyset\rightarrow\exists!\,x\in X\;\forall y\in X\,(y\neq x\rightarrow x\ordW y)\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{\mathrm{STO}(W,\ordW)}{Prem}
+\fline{2}{\mathrm{Min}(x,X):\Leftrightarrow x\in X\wedge\forall y\in X\,(y\neq x\rightarrow x\ordW y)}{Def}
+\fline{3}{\fa\,\card{X}=1}{Hyp}
+\fline{4}{\fa\,X=\{a\}}{D\ref{def:cardinality}; EE 3}
+\fline{5}{\fa\,\mathrm{Min}(a,X)}{4}
+\fline{6}{\forall X\subseteq W\,(\card{X}=1\rightarrow\exists x\,\mathrm{Min}(x,X))}{CP 3--5; UG}
+\fline{7}{\fa\,\forall X\subseteq W\,(\card{X}=k\rightarrow\exists x\,\mathrm{Min}(x,X))}{Hyp (IH), $k\geq1$}
+\fline{8}{\fa\,\fa\,\card{X}=k+1}{Hyp}
+\fline{9}{\fa\,\fa\,a\in X\wedge X'=X\setminus\{a\}\wedge\card{X'}=k}{D\ref{def:cardinality}; EE 8}
+\fline{10}{\fa\,\fa\,\mathrm{Min}(m,X')}{EE 7,9}
+\fline{11}{\fa\,\fa\,a\neq m}{9,10}
+\fline{12}{\fa\,\fa\,a\ordW m\vee m\ordW a}{Ax\,\ref{ax:o3}; 11}
+\fline{13}{\fa\,\fa\,\fa\,a\ordW m}{Hyp}
+\fline{14}{\fa\,\fa\,\fa\,\forall y\in X\,(y\neq a\rightarrow a\ordW y)}{Ax\,\ref{ax:o2}; 10,13}
+\fline{15}{\fa\,\fa\,\fa\,\exists x\,\mathrm{Min}(x,X)}{EI 14}
+\fline{16}{\fa\,\fa\,\fa\,m\ordW a}{Hyp}
+\fline{17}{\fa\,\fa\,\fa\,\forall y\in X\,(y\neq m\rightarrow m\ordW y)}{10,16}
+\fline{18}{\fa\,\fa\,\fa\,\exists x\,\mathrm{Min}(x,X)}{EI 17}
+\fline{19}{\fa\,\fa\,\exists x\,\mathrm{Min}(x,X)}{Cases 12,13--15,16--18}
+\fline{20}{\fa\,\forall X\subseteq W\,(\card{X}=k+1\rightarrow\exists x\,\mathrm{Min}(x,X))}{CP 8--19; UG}
+\fline{21}{\forall k\geq1\,\forall X\subseteq W\,(\card{X}=k\rightarrow\exists x\,\mathrm{Min}(x,X))}{IND 6,7--20}
+\fline{22}{\fa\,\mathrm{Min}(x,X)\wedge\mathrm{Min}(x',X)\wedge x\neq x'}{Hyp}
+\fline{23}{\fa\,x\ordW x'\wedge x'\ordW x}{$\wedge$E 22}
+\fline{24}{\fa\,x\ordW x}{Ax\,\ref{ax:o2}; 23}
+\fline{25}{\fa\,\bot}{Ax\,\ref{ax:o1}; 24}
+\fline{26}{\forall x,x'\,(\mathrm{Min}(x,X)\wedge\mathrm{Min}(x',X)\rightarrow x=x')}{RAA 22--25}
+\fline{27}{\forall X\subseteq W\,(X\neq\emptyset\rightarrow\exists!\,x\in X\,\forall y\in X\,(y\neq x\rightarrow x\ordW y))}{D\ref{def:unique_exists}; 21,26}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Views depend on the count only}
+\begin{lemma}[Views factor through the wolf count]\label{lem:views_count}
+\plain{What a wolf sees is a fixed function of how many wolves remain, the same for all wolves.}
+\uses{def:observation_classes,def:cardinality,def:iverson,def:projections}
+\[
+\forall\mathcal O\in\{\Oemp,\Oex,\Ocnt\}\;\forall s\in\St\;\forall w\in W(s)\;\bigl(\mathrm{view}^{\mathcal O}_w(s)=g_{\mathcal O}(\card{W(s)})\bigr)
+\]
+\end{lemma}
+\begin{fitchproof}
+\fline{1}{s\in\St\wedge w\in W(s)}{Prem}
+\fline{2}{\mathrm{view}^{\emptyset}_w(s)=\star=g_{\emptyset}(\card{W(s)})}{D\ref{def:observation_classes}}
+\fline{3}{\card{W(s)\setminus\{w\}}=\card{W(s)}-1}{D\ref{def:cardinality}; 1}
+\fline{4}{W(s)\setminus\{w\}\neq\emptyset\leftrightarrow\card{W(s)}\geq2}{D\ref{def:cardinality}; 3}
+\fline{5}{\mathrm{view}^{\mathrm{exist}}_w(s)=g_{\mathrm{exist}}(\card{W(s)})}{D\ref{def:observation_classes},\ref{def:iverson}; 4}
+\fline{6}{\mathrm{view}^{\mathrm{count}}_w(s)=g_{\mathrm{count}}(\card{W(s)})}{D\ref{def:observation_classes}}
+\fline{7}{\forall\mathcal O\,\forall s\,\forall w\,(\mathrm{view}^{\mathcal O}_w(s)=g_{\mathcal O}(\card{W(s)}))}{Cases 2,5,6; UG}
+\end{fitchproof}
+\end{formalbox}
+
+\chapter{The Structural Roadblock: Why Unordered Sets Cannot Schedule Turns}
+\label{ch:roadblock}
+
+\section{Nobody can be chosen}
+
+\beat{Beat 1 --- Intuition}{beat:road1}
+Ask a room of identical twins to pick one of them ``in a way that does not depend on who is
+who''. Whatever rule they invent, the twin picked would have to be picked \emph{because} of
+something that distinguishes them. If nothing does, the rule cannot exist. This is the whole
+argument of the chapter; the mathematics only makes it airtight.
+
+\beat{Beat 2 --- Toy island ($n=2$)}{beat:road2}
+Suppose a rule $\tau$ picked Alpha in the initial photograph. Swap Alpha and Beta. The photograph
+is unchanged (Chapter~6), so the rule must pick the same animal as before, yet the swap says it
+must now pick the swapped animal, Beta. Alpha and Beta are the same animal; contradiction. Now
+let both wolves follow the \emph{same} eat-or-wait rule on the \emph{same} view: either both eat
+or both wait. Nobody is selected.
+
+\beat{Beat 3 --- Dictionary}{beat:road3}
+\begin{center}
+\begin{tabularx}{0.92\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{English} & \textbf{Symbol}\\
+\midrule
+states in which someone can still eat & $\St^{+}$\\
+a turn rule that ignores name tags & $\mathrm{Equiv}(\tau)$\\
+a rule shared by all wolves & $\rho:V\to\{\EAT,\WAIT\}$\\
+the wolves that decide to eat in state $s$ & $\Eat(s)$\\
+nobody or everybody & $\Eat(s)=\emptyset\ \vee\ \Eat(s)=W(s)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\beat{Beat 4 --- Formal statements}{beat:road4}
+\begin{formalbox}{Equivariant scheduler}
+\begin{definition}[Equivariant scheduler]\label{def:equivariant_scheduler}
+\syms{\St^{+}|\mathrm{Equiv}(\tau)}
+\plain{A turn rule that commutes with every reshuffling of the wolves.}
+\uses{def:sym_action,def:projections,lem:automorphism_invariance}
+\[
+\St^{+}:=\{\,s\in\St\mid W(s)\neq\emptyset\,\}\qquad
+\mathrm{Equiv}(\tau)\;:\Longleftrightarrow\;\tau\in W^{\St^{+}}\wedge\forall\pi\in\Sym(W)\;\forall s\in\St^{+}\;\bigl(\tau(\pi\cdot s)=\pi(\tau(s))\bigr)
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{Impossibility}
+\begin{theorem}[No equivariant scheduler]\label{thm:no_equivariant_scheduler}
+\plain{With two or more wolves, no turn rule can be independent of name tags.}
+\uses{def:equivariant_scheduler,lem:transposition_perm,lem:automorphism_invariance,lem:initial_valid}
+\[
+\card{W}\geq2\ \rightarrow\ \neg\exists\tau\;\mathrm{Equiv}(\tau)
+\]
+\end{theorem}
+\begin{fitchproof}
+\fline{1}{\card{W}\geq2}{Prem}
+\fline{2}{\fa\,\exists\tau\;\mathrm{Equiv}(\tau)}{Hyp}
+\fline{3}{\fa\,\fa\,\mathrm{Equiv}(\tau)}{Hyp (EE 2)}
+\fline{4}{\fa\,\fa\,s_0\in\St^{+}}{L\ref{lem:initial_valid}; 1}
+\fline{5}{\fa\,\fa\,w:=\tau(s_0)}{Def}
+\fline{6}{\fa\,\fa\,\exists w'\in W\,(w'\neq w)}{1}
+\fline{7}{\fa\,\fa\,\fa\,w'\in W\wedge w'\neq w}{Hyp (EE 6)}
+\fline{8}{\fa\,\fa\,\fa\,\pi:=(w\,w')\in\Sym(W)\wedge\pi(w)=w'}{L\ref{lem:transposition_perm}}
+\fline{9}{\fa\,\fa\,\fa\,\pi\cdot s_0=s_0}{L\ref{lem:automorphism_invariance}; 8}
+\fline{10}{\fa\,\fa\,\fa\,\tau(\pi\cdot s_0)=\pi(\tau(s_0))}{3,4,8}
+\fline{11}{\fa\,\fa\,\fa\,\tau(s_0)=\pi(w)=w'}{Subst 5,9,10}
+\fline{12}{\fa\,\fa\,\fa\,w=w'}{5,11}
+\fline{13}{\fa\,\fa\,\fa\,\bot}{7,12}
+\fline{14}{\fa\,\fa\,\bot}{EE 6,7--13}
+\fline{15}{\fa\,\bot}{EE 2,3--14}
+\fline{16}{\neg\exists\tau\;\mathrm{Equiv}(\tau)}{RAA 2--15}
+\end{fitchproof}
+\end{formalbox}
+
+\begin{formalbox}{Shared rules}
+\begin{definition}[Anonymous policy]\label{def:anonymous_policy}
+\syms{\rho|\Eat(s)}
+\plain{All wolves use one decision rule on what they see; the eaters are the wolves whose rule says eat.}
+\uses{def:observation_classes,def:projections}
+\[
+\rho\in\{\EAT,\WAIT\}^{V_{\mathcal O}}\qquad
+\Eat(s):=\{\,w\in W(s)\mid\rho(\mathrm{view}^{\mathcal O}_w(s))=\EAT\,\}
+\]
+\end{definition}
+\end{formalbox}
+
+\begin{formalbox}{All or nothing}
+\begin{corollary}[All-or-nothing dichotomy]\label{cor:all_or_nothing}
+\plain{Under a shared rule either nobody eats or every wolf wants to eat, so two or more wolves can never pick a unique eater by themselves.}
+\uses{def:anonymous_policy,lem:views_count,thm:no_equivariant_scheduler,lem:initial_valid}
+\begin{align*}
+\forall\mathcal O\in\{\Oemp,\Oex,\Ocnt\}\;\forall\rho\;\Bigl[\;&\forall s\in\St\;\bigl(\Eat(s)=\emptyset\vee\Eat(s)=W(s)\bigr)\\
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2\bigr)\\
+\wedge\;&\bigl(\card{W}\geq2\rightarrow\neg\exists\tau\,(\mathrm{Equiv}(\tau)\wedge\forall s\in\St^{+}\,(\Eat(s)\neq\emptyset\rightarrow\tau(s)\in\Eat(s)))\bigr)\;\Bigr]
+\end{align*}
+\end{corollary}
+\begin{fitchproof}
+\fline{1}{s\in\St}{Prem}
+\fline{2}{\forall w,u\in W(s)\,(\mathrm{view}_w(s)=\mathrm{view}_u(s))}{L\ref{lem:views_count}; 1}
+\fline{3}{\Eat(s)\subseteq W(s)}{D\ref{def:anonymous_policy}}
+\fline{4}{\fa\,\Eat(s)\neq\emptyset}{Hyp}
+\fline{5}{\fa\,w\in\Eat(s)}{EE 4}
+\fline{6}{\fa\,\forall u\in W(s)\,(\rho(\mathrm{view}_u(s))=\rho(\mathrm{view}_w(s))=\EAT)}{2,5; Subst}
+\fline{7}{\fa\,W(s)\subseteq\Eat(s)}{D\ref{def:anonymous_policy}; 6}
+\fline{8}{\fa\,\Eat(s)=W(s)}{3,7}
+\fline{9}{\Eat(s)=\emptyset\vee\Eat(s)=W(s)}{Cases 4--8}
+\fline{10}{\fa\,\card{W}\geq2}{Hyp}
+\fline{11}{\fa\,W(s_0)=W}{L\ref{lem:initial_valid}}
+\fline{12}{\fa\,\Eat(s_0)=\emptyset\vee\card{\Eat(s_0)}\geq2}{9,10,11; Cases}
+\fline{13}{\fa\,\neg\exists\tau\,\mathrm{Equiv}(\tau)}{T\ref{thm:no_equivariant_scheduler}; MP 10}
+\fline{14}{\fa\,\neg\exists\tau\,(\mathrm{Equiv}(\tau)\wedge\ldots)}{13; MT}
+\fline{15}{\text{(a)}\wedge\text{(b)}\wedge\text{(c)}}{$\wedge$I 9,12,14; UG}
+\end{fitchproof}
+\end{formalbox}
