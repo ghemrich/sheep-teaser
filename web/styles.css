@@ -177,6 +177,26 @@ article.formal > header { display: flex; flex-wrap: wrap; align-items: baseline;
 .fsummary + .fmeta, .fmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.3rem 0; font-size: 0.8rem; font-family: system-ui, sans-serif; }
 .fmeta code { font-size: 0.78rem; }
 
+/* Lean code fold: collapsed by default, so reading is not interrupted */
+details.lean-fold { margin: 0.4rem 0 0.2rem; font-family: system-ui, sans-serif; }
+details.lean-fold > summary { cursor: pointer; font-size: 0.8rem; color: var(--link); display: inline-block; }
+details.lean-fold[open] > summary { margin-bottom: 0.3rem; }
+pre.lean-code {
+  margin: 0.3rem 0; padding: 0.6rem 0.8rem; overflow-x: auto; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 4px; font: 0.78rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: var(--fg); tab-size: 2;
+}
+#reader pre.lean-code code { font: inherit; background: none; padding: 0; white-space: pre; }
+a.lean-src { display: inline-block; margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--link); }
+.lc-kw { color: #7c3aed; font-weight: 600; }
+.lc-doc { color: #0f766e; }
+.lc-cmt { color: var(--muted); font-style: italic; }
+.lc-str { color: #b45309; }
+.lc-num { color: #1d4ed8; }
+:root[data-theme="dark"] .lc-kw { color: #c4b5fd; }
+:root[data-theme="dark"] .lc-doc { color: #5eead4; }
+:root[data-theme="dark"] .lc-str { color: #fbbf24; }
+:root[data-theme="dark"] .lc-num { color: #93c5fd; }
+
 /* Fitch proofs: crisp vertical scope bars and right-aligned monospace citations */
 .fitch { margin: 0.7rem 0 0.2rem; font-size: 0.86rem; }
 .fitch .fline { display: flex; align-items: stretch; min-height: 1.75rem; }

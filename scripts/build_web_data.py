@@ -13,6 +13,7 @@ import re
 import sys
 from pathlib import Path
 
+from build_lean_manifest import scan_sources
 from texparse import chapter_files, read_group, strip_comments
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -295,6 +296,32 @@ def convert(registry: dict) -> list[dict]:
     return chapters
 
 
+REPO_URL = "https://github.com/ghemrich/sheep-teaser"
+
+
+def lean_snippets() -> dict:
+    """Source of every Lean declaration that carries a [LaTeX: id] tag, for the reader's 'Show Lean code' fold.
+
+    A snippet is the blank-line-delimited block around the declaration (doc comment, signature and proof);
+    several ids may share one block (for example the three order axioms are fields of one structure)."""
+    lines: dict[str, list[str]] = {}
+    snippets: dict[str, dict] = {}
+    items: dict[str, list[str]] = {}
+    for d in sorted(scan_sources(), key=lambda d: (d["file"], d["line"])):
+        src = lines.setdefault(d["file"], (ROOT / "lean" / d["file"]).read_text().splitlines())
+        start = d["line"] - 1
+        while start > 0 and src[start - 1].strip():
+            start -= 1
+        end = d["line"] - 1
+        while end + 1 < len(src) and src[end + 1].strip():
+            end += 1
+        key = f"{d['file']}:{start + 1}"
+        snippets[key] = {"file": d["file"], "start": start + 1, "end": end + 1, "code": "\n".join(src[start : end + 1])}
+        if key not in items.setdefault(d["latex_id"], []):
+            items[d["latex_id"]].append(key)
+    return {"repo": REPO_URL, "snippets": snippets, "items": items}
+
+
 def main() -> None:
     registry = json.loads((DATA / "registry.json").read_text())
     for it in registry["items"]:
@@ -313,6 +340,7 @@ def main() -> None:
         "graph": graph,
         "mermaid": (DATA / "dependency_graph.mmd").read_text(),
         "macros": registry["katex_macros"],
+        "lean": lean_snippets(),
         "content": {"chapters": convert(registry)},
     }
     out = ROOT / "web" / "data.js"
