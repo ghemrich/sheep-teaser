@@ -5,6 +5,22 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Chapter 2 rebuilt as "From Everyday Words to Exact Symbols": six short rounds (the same sentence three ways, sets,
+  predicates and quantifiers, functions, "the", counting and 1/0), each from an everyday sentence through a drawing and a
+  small island case to a dictionary, and the five exact definitions at the end, each followed by a "Read aloud" line.
+  The meta/object-language remark no longer uses an unexplained notation and says what it means.
+- Chapter 10 retitled "When Nobody Moves" (the old title promised four things and listed three).
+- Chapter mentions are now `\ref` links: clickable in the PDF and in the reader, including every number in
+  "Chapters 4 and 5" (the reader used to link only the first).
+
+### Added
+- 8 new drawings for chapter 2 (round trip, sets, predicate, quantifiers, four situations, functions, "the", counting).
+- Plain-words hover cards for symbols without a formal box (for all, exists, element of, subset, predicate, ...),
+  from `monograph/notation.json`.
+- `scripts/check_pdf_web_sync.py`: every piece of reader text must appear in the PDF (run in CI).
+- Audit accepts chapters that run several rounds before the exact statements.
+
 ### Added
 - Web reader: the hover cards have the same collapsed "Show Lean code" fold; opening it pins the card so it stays while the
   code is read.

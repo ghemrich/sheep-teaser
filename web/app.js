@@ -39,6 +39,8 @@
       if (s.replace(/\s/g, '').length >= 3 && !SYM_MAP.has(s)) SYM_MAP.set(s, it.id);
     });
   });
+  const NOTATION = D.notation || {};
+  Object.entries(NOTATION).forEach(([id, n]) => { if (!SYM_MAP.has(n.tex)) SYM_MAP.set(n.tex, id); });
   const SYM_RE = SYM_MAP.size
     ? new RegExp(
         [...SYM_MAP.keys()]
@@ -194,7 +196,7 @@
 
   function blockHtml(b) {
     switch (b.t) {
-      case 'h2': return '<h2>' + renderMath(b.html, { unescape: true }) + '</h2>';
+      case 'h2': return '<h2' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>' + renderMath(b.html, { unescape: true }) + '</h2>';
       case 'h3': return '<h3>' + renderMath(b.html, { unescape: true }) + '</h3>';
       case 'h4': return '<h4>' + renderMath(b.html, { unescape: true }) + '</h4>';
       case 'p': return '<p>' + renderMath(b.html, { unescape: true }) + '</p>';
@@ -304,7 +306,21 @@
     return el;
   }
 
+  function notationCard(id) {
+    const n = NOTATION[id];
+    const example = n.example ? '<p class="hc-summary">For example: ' + renderMath(esc(n.example), { unescape: true, selfId: id }) + '</p>' : '';
+    return (
+      '<div class="hc-head"><span class="hc-type">Notation</span>' +
+      '<span class="hc-title">' + renderMath('$' + n.tex + '$', { selfId: id }) + ' &nbsp;' + esc(n.name) + '</span>' +
+      '<button type="button" class="hc-close" aria-label="Close">&times;</button></div>' +
+      '<div class="hc-body hc-plain">' + renderMath(esc(n.meaning), { unescape: true, selfId: id }) + '</div>' +
+      example +
+      '<a class="hc-go" href="#' + esc(n.see) + '">Where the book explains it: section ' + esc(n.see_number) + ' &rarr;</a>'
+    );
+  }
+
   function cardContent(id) {
+    if (NOTATION[id]) return notationCard(id);
     const it = byId[id];
     const deps = it.dependencies.length
       ? '<div class="hc-deps">Depends on: ' + it.dependencies.map(refLink).join('') + '</div>'
@@ -361,7 +377,7 @@
   }
 
   function showCard(id, anchor) {
-    if (!byId[id]) return;
+    if (!byId[id] && !NOTATION[id]) return;
     const level = levelOf(anchor);
     if (cards[level] && cards[level].id === id && !cards[level].el.hidden) { place(cards[level].el, anchor); return; }
     closeFrom(level + 1, true);

@@ -233,6 +233,7 @@ a.lean-src { display: inline-block; margin: 0 0 0.5rem; font-size: 0.78rem; colo
 .hc-close { border: none; background: transparent; color: var(--muted); font-size: 1.2rem; cursor: pointer; line-height: 1; }
 .hc-body { margin: 0.3rem 0; background: var(--box-bg); border-radius: 4px; padding: 0.1rem 0.5rem; overflow-x: auto; }
 .hc-body .katex-display { margin: 0.4em 0; }
+.hc-plain { padding: 0.4rem 0.6rem; }
 .hc-summary { margin: 0.3rem 0; color: var(--muted); font-style: italic; }
 .hc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.3rem; font: 0.78rem system-ui, sans-serif; }
 .hc-foot code { word-break: break-all; }

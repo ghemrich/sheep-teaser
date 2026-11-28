@@ -28,13 +28,56 @@ TYPE_WORD = {
 }
 
 
+def section_numbers() -> dict[str, str]:
+    """Map each section label (\\label{sec:...} right after a \\section) to its printed number, e.g. "2.3"."""
+    out: dict[str, str] = {}
+    chap = sec = 0
+    for path in chapter_files():
+        lines = strip_comments(path.read_text()).split("\n")
+        for i, line in enumerate(lines):
+            m = re.match(r"\\chapter(\*?)", line.strip())
+            if m:
+                if not m.group(1):
+                    chap += 1
+                    sec = 0
+            elif re.match(r"\\section\{", line.strip()):
+                sec += 1
+                nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+                lab = re.match(r"\\label\{(sec:[^}]+)\}", nxt)
+                if lab:
+                    out[lab.group(1)] = f"{chap}.{sec}"
+    return out
+
+
+def chapter_numbers() -> dict[str, int]:
+    """Map each chapter label (\\label{ch:...}) to its printed chapter number."""
+    out: dict[str, int] = {}
+    n = 0
+    for path in chapter_files():
+        text = strip_comments(path.read_text())
+        for m in re.finditer(r"\\chapter(\*?)(?:\[[^\]]*\])?\{|\\label\{(ch:[^}]+)\}", text):
+            if m.group(0).startswith("\\chapter"):
+                if not m.group(1):
+                    n += 1
+            else:
+                out[m.group(2)] = n
+    return out
+
+
 class Converter:
     def __init__(self, registry: dict):
+        self.chapters = chapter_numbers()
+        self.sections = section_numbers()
         self.items = {i["id"]: i for i in registry["items"]}
         self.by_number = {(i["type"], i["number"]): i["id"] for i in registry["items"]}
 
     # -- references -------------------------------------------------------------------------
     def ref(self, label: str) -> str:
+        if label in self.chapters:
+            n = self.chapters[label]
+            return f'<a class="chap-link" href="#ch-{n}">{n}</a>'
+        if label.startswith("sec:"):
+            return f'<a class="chap-link" href="#{label}">{self.sections.get(label, "?")}</a>'
         item = self.items.get(label)
         if not item:
             return f'<span class="unresolved">{html.escape(label)}</span>'
@@ -71,7 +114,6 @@ class Converter:
 
     def text(self, s: str) -> str:
         s = self.linkify_numbers(s)
-        s = re.sub(r"Chapters?~(\d+)", lambda m: m.group(0), s)
         res, i = [], 0
         while i < len(s):
             ch = s[i]
@@ -119,7 +161,6 @@ class Converter:
         t = "".join(res)
         t = t.replace("~", "\u00a0").replace("---", "—").replace("--", "–")
         t = t.replace("``", "“").replace("''", "”")
-        t = re.sub(r"Chapters?\u00a0(\d+)", lambda m: re.sub(r"(\d+)", r'<a class="chap-link" href="#ch-\1">\1</a>', m.group(0)), t)
         return t
 
     # -- tables -----------------------------------------------------------------------------
@@ -214,7 +255,12 @@ def convert(registry: dict) -> list[dict]:
                 chapters.append(cur)
             elif re.match(r"\\section\*?\{", line):
                 flush()
-                add({"t": "h2", "html": conv.inline(read_group(line, line.index("{"))[0])})
+                block = {"t": "h2", "html": conv.inline(read_group(line, line.index("{"))[0])}
+                nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+                lab = re.match(r"\\label\{(sec:[^}]+)\}", nxt)
+                if lab:
+                    block["id"] = lab.group(1)
+                add(block)
             elif re.match(r"\\(sketchfig|sketchalong|proofhint)\{", line):
                 flush()
                 cmd = re.match(r"\\(\w+)", line).group(1)
@@ -243,7 +289,12 @@ def convert(registry: dict) -> list[dict]:
             elif re.match(r"\\beat\{", line):
                 flush()
                 pos = read_group(line, line.index("{"))[1]
-                add({"t": "h3", "html": conv.inline(read_group(line, line.index("{", pos))[0])})
+                heading = read_group(line, line.index("{", pos))[0]
+                rest = line[line.index("{", pos) + len(heading) + 2:].strip()
+                if heading.strip():
+                    add({"t": "h3", "html": conv.inline(heading)})
+                if rest:
+                    para.append(rest)
             elif line.startswith("\\addcontentsline") or line.startswith("\\label") or not line:
                 if not line:
                     flush()
@@ -322,6 +373,17 @@ def lean_snippets() -> dict:
     return {"repo": REPO_URL, "snippets": snippets, "items": items}
 
 
+def notation_cards() -> dict:
+    """Plain-words cards for the primitive symbols (forall, in, ...) that have no formal box of their own."""
+    sections = section_numbers()
+    cards = json.loads((ROOT / "monograph" / "notation.json").read_text())
+    for c in cards:
+        if c["see"] not in sections:
+            sys.exit(f"notation {c['id']}: unknown section label {c['see']}")
+        c["see_number"] = sections[c["see"]]
+    return {f"notation:{c['id']}": c for c in cards}
+
+
 def main() -> None:
     registry = json.loads((DATA / "registry.json").read_text())
     for it in registry["items"]:
@@ -341,6 +403,7 @@ def main() -> None:
         "mermaid": (DATA / "dependency_graph.mmd").read_text(),
         "macros": registry["katex_macros"],
         "lean": lean_snippets(),
+        "notation": notation_cards(),
         "content": {"chapters": convert(registry)},
     }
     out = ROOT / "web" / "data.js"

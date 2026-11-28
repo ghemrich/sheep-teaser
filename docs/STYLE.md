@@ -35,7 +35,12 @@ The reference for the register is [reference/wolves_and_sheep_stage1_foundations
 ## What every chapter does (the five parts)
 
 Each chapter from 2 to 12 has five parts, in this order. Mark them in the source with `\beat{n}{Heading}`; the number
-is for the audit, only the heading is printed.
+is for the audit, only the heading is printed. The heading may be empty (`\beat{2}{}`), then the part flows on under
+the section title without one.
+
+**A chapter that needs several tools is split into rounds.** Each round is a `\section` (with a `\label{sec:...}` on the
+next line) that runs parts 1 to 4 for one tool; the exact statements come once, at the end, as part 5. The audit accepts
+`1 2 3 4` repeated, then `5`. Chapter 2 does this (sets, predicates, functions, "the", counting).
 
 1. **A reason to care.** A small, concrete situation that shows why anyone would need the idea. The reader should
    want the tool before it is named. A naive attempt is allowed to fail here (Lakatos): the wolves bump heads, the
@@ -58,6 +63,14 @@ Also, throughout:
 - **Pacing.** No prose paragraph longer than 95 words (audited), no unbroken run of paragraphs without an example,
   a picture, a line of dialogue or a short sentence to breathe.
 - **"Grab a pencil" boxes** ask for one small concrete thing (draw, list, guess) before reading on.
+- **A symbol is never first met in a box.** Sets, elements, predicates, quantifiers, pairs and functions get their own
+  round before they appear in a definition. After each exact box, a line that begins "Read aloud:" says it in words.
+- **Hovering must explain.** Symbols that have no formal box (for all, exists, element of, predicate, ...) get a
+  plain-words card in `monograph/notation.json` (name, meaning, example, and the section that explains it). The reader
+  shows it on hover; the `see` label must exist.
+- **Words that mislead.** Do not call a situation a "choice", or a case a "decision": use situation, case, plan.
+- **Chapter and section mentions are always references:** write `Chapter~\ref{ch:island}`, never a bare number. LaTeX
+  then makes a link and the number cannot go stale; the reader turns it into a link too.
 
 ## Voice and humor
 
@@ -78,11 +91,18 @@ Also, throughout:
 - Pitfall: TikZ's `random steps` decoration fails ("Dimension too large") on very short strokes and small
   ellipses. Use the plain `pen` style for details below about 0.3 cm, and never decorate clouds.
 
+## The PDF and the reader are one text
+
+Both are generated from `monograph/*.tex`. Nothing is edited in `web/data.js` by hand; `python3 scripts/build_web_data.py`
+regenerates it, and CI fails if the committed file is stale. `python3 scripts/check_pdf_web_sync.py` additionally
+checks that every paragraph, heading, list item, table cell and caption of the reader appears in the PDF.
+
 ## Checks before a pull request
 
 ```
 python3 scripts/check_formal_frozen.py v0.1.0   # formal blocks byte-identical to the release
 python3 scripts/audit_monograph.py              # parts, figures, lightness, meta-talk, no prose in boxes
+python3 scripts/check_pdf_web_sync.py           # the reader and the PDF carry the same text
 make -C monograph && python3 scripts/build_registry.py && git diff --exit-code data/
 ```
 

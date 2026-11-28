@@ -33,6 +33,8 @@ jobs:
         run: make -C monograph
       - name: Compile the TikZ figures
         run: python3 scripts/build_figures.py
+      - name: Check that the reader and the PDF carry the same text
+        run: python3 scripts/check_pdf_web_sync.py
       - name: Check that registry.json is up to date
         run: |
           python3 scripts/build_registry.py

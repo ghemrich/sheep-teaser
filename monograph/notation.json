@@ -1,0 +1,92 @@
+[
+  {
+    "id": "forall",
+    "tex": "\\forall",
+    "name": "for all",
+    "also": "universal quantifier",
+    "meaning": "$\\forall x\\in X\\;\\varphi(x)$ says that $\\varphi(x)$ is true for every single element $x$ of the set $X$, with no exception. If $X$ has no elements at all, the statement is true, because there is nothing that could break it.",
+    "example": "$\\forall w\\in W\\;(w\\ \\text{eats})$: every wolf eats.",
+    "see": "sec:predicates"
+  },
+  {
+    "id": "exists",
+    "tex": "\\exists",
+    "name": "there exists",
+    "also": "existential quantifier",
+    "meaning": "$\\exists x\\in X\\;\\varphi(x)$ says that at least one element $x$ of the set $X$ has the property $\\varphi$. It does not say how many: one, several or all of them all count. For \"exactly one\" see $\\exists!$.",
+    "example": "$\\exists w\\in W\\;(w\\ \\text{eats})$: at least one wolf eats.",
+    "see": "sec:predicates"
+  },
+  {
+    "id": "in",
+    "tex": "\\in",
+    "name": "is an element of",
+    "also": "set membership",
+    "meaning": "$x\\in X$ says that $x$ is one of the members of the set $X$. Read it as \"$x$ belongs to $X$\".",
+    "example": "$\\mathrm{Alpha}\\in W$: Alpha is one of the wolves.",
+    "see": "sec:sets"
+  },
+  {
+    "id": "notin",
+    "tex": "\\notin",
+    "name": "is not an element of",
+    "also": "negated membership",
+    "meaning": "$x\\notin X$ says that $x$ is not a member of the set $X$. It is the opposite of $x\\in X$.",
+    "example": "$\\mathrm{Woolly}\\notin W$: the sheep is not one of the wolves.",
+    "see": "sec:sets"
+  },
+  {
+    "id": "subseteq",
+    "tex": "\\subseteq",
+    "name": "is a subset of",
+    "also": "inclusion",
+    "meaning": "$A\\subseteq B$ says that every element of $A$ is also an element of $B$. Every set is a subset of itself, and the set with no elements is a subset of every set.",
+    "example": "If $A$ is the set of wolves that eat, then $A\\subseteq W$.",
+    "see": "sec:sets"
+  },
+  {
+    "id": "times",
+    "tex": "\\times",
+    "name": "product of two sets",
+    "also": "Cartesian product",
+    "meaning": "$X\\times Y$ is the set of all pairs $(x,y)$ with $x$ taken from $X$ and $y$ taken from $Y$. The order inside a pair matters: $(x,y)$ is not the same as $(y,x)$.",
+    "example": "With $W=\\{\\mathrm{Alpha},\\mathrm{Beta}\\}$ and $Y=\\{\\mathrm{eat},\\mathrm{wait}\\}$, the product $W\\times Y$ has four pairs, such as $(\\mathrm{Alpha},\\mathrm{wait})$.",
+    "see": "sec:functions"
+  },
+  {
+    "id": "varphi",
+    "tex": "\\varphi",
+    "name": "a predicate",
+    "also": "a statement with a blank",
+    "meaning": "A predicate is a statement with a blank in it, written $\\varphi(x)$. Put a concrete object in place of $x$ and you get an ordinary statement that is either true or false. The letter $\\varphi$ (phi) is only a name for the statement-with-a-blank; any other letter would do.",
+    "example": "Let $\\varphi(x)$ be \"$x$ eats\". Then $\\varphi(\\mathrm{Beta})$ is the statement \"Beta eats\".",
+    "see": "sec:predicates"
+  },
+  {
+    "id": "wedge",
+    "tex": "\\wedge",
+    "name": "and",
+    "also": "conjunction",
+    "meaning": "$P\\wedge Q$ is true exactly when both $P$ and $Q$ are true.",
+    "example": "\"Alpha waits and Beta eats\" is true only if both parts are true.",
+    "see": "sec:predicates"
+  },
+  {
+    "id": "rightarrow",
+    "tex": "\\rightarrow",
+    "name": "if ... then",
+    "also": "implication",
+    "meaning": "$P\\rightarrow Q$ says: if $P$ is true, then $Q$ is true. It is false only in one situation, when $P$ is true and $Q$ is false. If $P$ is false the statement is true, whatever $Q$ is.",
+    "example": "\"If Alpha eats, then Alpha is a sheep afterwards.\"",
+    "see": "sec:predicates"
+  },
+  {
+    "id": "iff",
+    "tex": "\\Longleftrightarrow",
+    "name": "if and only if",
+    "also": "equivalence, or definition when written with a colon",
+    "meaning": "$P\\Longleftrightarrow Q$ says that $P$ and $Q$ are true in exactly the same situations. With a colon in front, $P:\\Longleftrightarrow Q$ introduces a definition: the left side is defined to mean the right side.",
+    "example": "\"Exactly one wolf eats\" is defined to mean \"some wolf eats, and any wolf that eats is that wolf\".",
+    "see": "sec:predicates"
+  }
+]

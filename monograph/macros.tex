@@ -37,5 +37,6 @@
 \newcommand{\fb}{\mid\,\mid\,}
 \newcommand{\fc}{\mid\,\mid\,\mid\,}
 
-% Part marker: #1 is the part number (read by the audit, never printed), #2 the printed heading
-\newcommand{\beat}[2]{\subsection*{#2}}
+\RequirePackage{etoolbox}
+% Part marker: #1 is the part number (read by the audit, never printed), #2 the printed heading (may be empty: the part then flows on without one)
+\newcommand{\beat}[2]{\ifblank{#2}{}{\subsection*{#2}}}
