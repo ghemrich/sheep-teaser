@@ -23,6 +23,8 @@ The stage specs name their outputs relative to a flat repository root. The files
 | `lean_proof_manifest.json` | `data/lean_proof_manifest.json` |
 | `dependency_graph.json`, `dependency_graph.mmd` | `data/` |
 | `web_reader/*` | `web/` |
+| `sketchmath.sty` (spec 01B, from the ecosystem repo) | `monograph/sketchmath.sty` (vendored copy) |
+| figures (spec 01B `sketchbox` diagrams) | `monograph/figures/*.tex`, built to `web/figures/*.svg` |
 
 ## Data flow
 
@@ -41,6 +43,14 @@ Each milestone is one GitHub issue, developed on a feature branch and merged thr
 3. **M2 Lean:** LEAN_STEP_01..06 (project, symmetry, impossibility, deadlock, parity and regimes, manifest). *Done.*
 4. **M3 Web reader:** WEB_STEP_01..04 (DAG with cycle validation, shell, hover engine, audit). *Done.*
 5. **M4 Release:** CI for all stages, GitHub Pages deployment of `web/`, tagged `v0.1.0`. *Done.*
+6. **M5 Warm upgrade:** [pipeline/01B_latex_monograph_warm_upgrade.md](pipeline/01B_latex_monograph_warm_upgrade.md): five beats, humor and hand-drawn
+   figures in the PDF and the reader, formal layer frozen. Style rules: [STYLE.md](STYLE.md). *Done, released as v0.2.0.*
+
+## Related repository
+
+The pedagogy, the hand-drawn visual system and a brainteaser generator are developed in the separate repository
+`intuitive-formalism` (private for now). This repository is its flagship: it vendors `sketchmath.sty` and will
+adopt the shared package once a release exists.
 
 ## Conventions
 
